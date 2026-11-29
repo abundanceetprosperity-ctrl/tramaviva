@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tramaviva · de guion a vídeo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<meta name="description" content="Del guion al vídeo: voz, imágenes, música, subtítulos y editor, todo en tu navegador. Prueba gratis con vídeos de 1 minuto.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tramaviva">
+<meta property="og:title" content="Tramaviva · del guion al vídeo">
+<meta property="og:description" content="Del guion al vídeo: voz, imágenes, música, subtítulos y editor, todo en tu navegador. Prueba gratis con vídeos de 1 minuto.">
+<meta property="og:image" content="https://abundanceetprosperity-ctrl.github.io/tramaviva/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="fonts/fuentes.css?v=20261129" rel="stylesheet">
 <style>
 /* VOICE: cercano y directo, de tú; un taller de montaje sin jerga.
    IDEA: una mesa de montaje: el guion a la izquierda, la tira de escenas como película, el monitor arriba.
@@ -122,7 +132,7 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
 .tl-v.sel{background:rgba(43,212,255,.14)}
 .tl-v.est{background:repeating-linear-gradient(90deg,#3a4170 0 4px,transparent 4px 8px) center/100% 1px no-repeat}
 .tl-v.est.sel{background:repeating-linear-gradient(90deg,#3a4170 0 4px,transparent 4px 8px) center/100% 1px no-repeat,rgba(43,212,255,.14)}
-.tl-empty{margin:0;padding:11px 10px;font-size:12px;color:#7d84b0}
+.tl-empty{margin:0;padding:11px 10px;font-size:12px;color:#8a91bd}
 .tl-mlab{position:absolute;left:8px;top:3px;font-size:11px;color:#fff;background:rgba(13,15,28,.75);border-radius:5px;padding:0 6px;pointer-events:none;z-index:2}
 #tlMus canvas{display:block;height:100%}
 .tl-s{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:#2f7d9a;border-radius:4px;border:1px solid #14161f;cursor:pointer;overflow:hidden;white-space:nowrap;box-sizing:border-box}
@@ -624,7 +634,7 @@ dialog.wide{max-width:min(920px,94vw)}
 </section>
 </main>
 <footer style="max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 40px;font-size:13px;color:var(--muted)">
-  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a></p>
+  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 29/11/2026</span></p>
   <details><summary style="cursor:pointer">Créditos y licencias</summary>
   <p>Voces: modelos «carlfm» (español, datos de dominio público) y «lessac» (inglés, datos del Blizzard Challenge 2013) de <a href="https://github.com/rhasspy/piper">Piper</a> (MIT), comprimidos a 8 bits para que quepan en la página. Pronunciación: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3) mediante <a href="https://github.com/rhasspy/piper-phonemize">piper-phonemize</a>. Motor: <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> (MIT). Vídeo: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a> (MIT). Paquetes: <a href="https://github.com/Stuk/jszip">JSZip</a> (MIT). Todo se ejecuta en tu navegador.</p>
   </details>
@@ -839,7 +849,7 @@ function parseScript(text) {
   return out;
 }
 const SENT = /(?:[^.!?…]|\.(?=\d))+[.!?…]+["»”)]*|(?:[^.!?…]|\.(?=\d))+$/g;
-/* Por tiempo (como Cinema Flow): duración ÷ segundos por escena = nº de escenas; se agrupan frases enteras. */
+/* Por tiempo: duración ÷ segundos por escena = nº de escenas; se agrupan frases enteras. */
 function parseByTime(text, n) {
   const sents = []; let cap = null, capNew = false, para = [];
   const flush = () => { const t = para.join(' ').replace(/\s+/g, ' ').trim(); para = []; if (!t) return; for (const s0 of (t.match(SENT) || [t])) { const x = s0.trim(); if (x) { sents.push({ s: x, cap, capNew }); capNew = false; } } };
@@ -3068,7 +3078,7 @@ async function mixAudio(tl, rate) {
   } else vg.connect(oac.destination);
   let any = false;
   if (a.voz === 'tv' || a.voz === 'escenas') {
-    any = true; /* como en el original: siempre hay pista de audio, aunque sea en silencio */
+    any = true; /* siempre hay pista de audio, aunque sea en silencio: algunos reproductores fallan sin ella */
     for (const it of tl.items) { if (!it.pcm) continue; const b = oac.createBuffer(1, it.pcm.length, it.sr); b.copyToChannel(it.pcm, 0); const s = oac.createBufferSource(); s.buffer = b; s.connect(vg); s.start(it.start); }
   } else if (a.voz === 'propia') {
     const buf = await decodeOwn(); if (buf) { any = true; const s = oac.createBufferSource(); s.buffer = buf; s.connect(vg); s.start(0); }
