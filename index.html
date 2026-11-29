@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tramaviva</title>
-<meta name="description" content="De la idea al vídeo: guion con IA, voz, clips de Pexels y Pixabay, música y subtítulos. Prueba gratis con vídeos de 1 minuto; la versión completa llega a 30.">
+<meta name="description" content="De la idea al vídeo: guion con IA, voz, imágenes de bancos libres, música, subtítulos y un editor con línea de tiempo. Prueba gratis con vídeos de 1 minuto; la versión completa llega a 30.">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta property="og:type" content="website">
@@ -104,7 +104,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* piezas de vídeo (canvas) */
 .tile{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(200,210,255,.16);box-shadow:0 24px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5) inset;aspect-ratio:16/9}
-.tile canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile canvas,.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.side .tile img{animation:kb 16s ease-in-out infinite alternate}.side .tile:nth-child(2) img{animation-delay:-5s}.side .tile:nth-child(3) img{animation-delay:-10s}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+.vid{cursor:pointer}
+.vid .play{position:absolute;left:50%;top:40%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:#2a1200;background:linear-gradient(180deg,var(--orange2),var(--orange));box-shadow:0 10px 40px -8px rgba(255,138,61,.8);transition:transform .2s}
+.vid:hover .play{transform:scale(1.1)}.vid img{transition:transform .5s}.vid:hover img{transform:scale(1.04)}
+.vid.on{cursor:default}.vid.on .play,.vid.on .cap,.vid.on .tag,.vid.on img{display:none}
+.tl{display:grid;gap:6px;position:relative}.tl div{display:flex;gap:4px;height:18px}.tl i{border-radius:5px;flex:1}.tl div:nth-child(2) i{opacity:.75}.tl div:nth-child(3) i{opacity:.55}
+.tl b{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;box-shadow:0 0 10px #fff;left:0;animation:ph 6s linear infinite}
+@keyframes ph{to{left:100%}}
+@media(prefers-reduced-motion:reduce){.side .tile img,.tl b{animation:none}}
 .tile .tag{position:absolute;left:10px;top:10px;font:700 11px var(--mono);letter-spacing:.06em;color:#fff;background:rgba(5,7,26,.7);border:1px solid rgba(255,255,255,.18);padding:3px 8px;border-radius:7px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(5,7,26,.88));font-weight:600;font-size:14.5px;line-height:1.3}
 .tile .cap b{display:block;font:700 11px var(--mono);letter-spacing:.08em;color:var(--cyan2);margin-bottom:3px;text-transform:uppercase}
@@ -225,21 +235,21 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <!-- PORTADA -->
 <section class="hero" id="hero">
   <div class="side l" aria-hidden="true">
-    <div class="tile spot"><canvas data-scene="rio"></canvas><span class="tag">ESCENA 02</span></div>
-    <div class="tile spot"><canvas data-scene="mercado"></canvas><span class="tag">ESCENA 03</span></div>
-    <div class="tile spot"><canvas data-scene="museo"></canvas><span class="tag">ESCENA 04</span></div>
+    <div class="tile spot"><img src="ejemplos/f-londres-25.jpg" alt="" decoding="async"><span class="tag">LONDRES</span></div>
+    <div class="tile spot"><img src="ejemplos/f-animales-11.jpg" alt="" decoding="async"><span class="tag">ANIMALES</span></div>
+    <div class="tile spot"><img src="ejemplos/f-alhambra-3.jpg" alt="" decoding="async"><span class="tag">ALHAMBRA</span></div>
   </div>
   <div class="side r" aria-hidden="true">
-    <div class="tile spot"><canvas data-scene="noche"></canvas><span class="tag">ESCENA 05</span></div>
-    <div class="tile spot"><canvas data-scene="parque"></canvas><span class="tag">ESCENA 06</span></div>
-    <div class="tile spot"><canvas data-scene="titulo"></canvas><span class="tag">ESCENA 01</span></div>
+    <div class="tile spot"><img src="ejemplos/f-londres-29.jpg" alt="" decoding="async"><span class="tag">LONDRES</span></div>
+    <div class="tile spot"><img src="ejemplos/f-animales-4.jpg" alt="" decoding="async"><span class="tag">ANIMALES</span></div>
+    <div class="tile spot"><img src="ejemplos/f-alhambra-9.jpg" alt="" decoding="async"><span class="tag">ALHAMBRA</span></div>
   </div>
 
   <div class="wrap">
     <div class="center" id="crear">
       <span class="badge"><i></i>Prueba gratis · vídeos de 1 minuto</span>
       <h1><span class="chrome">De la idea</span><span class="l2">al vídeo.</span></h1>
-      <p class="lead">Guion con IA, voz, clips de Pexels y Pixabay, música y subtítulos palabra a palabra. Se monta en tu navegador y sale un MP4 listo para subir.</p>
+      <p class="lead">Guion con IA, voz, imágenes de bancos libres, música y subtítulos palabra a palabra. Retócalo en la línea de tiempo y sale un MP4 listo para subir. Todo en tu navegador.</p>
       <form class="prompt" id="fHero" action="app.html" method="get">
         <label class="sr" for="tema" style="position:absolute;left:-9999px">Tema del vídeo</label>
         <input id="tema" name="tema" type="text" maxlength="160" placeholder="¿De qué va tu vídeo?" autocomplete="off">
@@ -248,7 +258,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </form>
-      <div class="ideas" aria-label="Ideas de ejemplo"><button type="button">Qué ver en Lisboa en un fin de semana</button><button type="button">Los animales más rápidos del mundo</button><button type="button">La historia de la Alhambra</button></div>
+      <div class="ideas" aria-label="Ideas de ejemplo"><button type="button">Qué ver en Londres</button><button type="button">Los animales más rápidos del mundo</button><button type="button">La historia de la Alhambra</button></div>
       <p class="hint" id="hMsg">La prueba crea vídeos de 1 minuto. Crea tu cuenta gratis para que la IA escriba el guion; si ya tienes el tuyo, no hace falta.</p>
     </div>
   </div>
@@ -259,7 +269,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="facts">
       <div class="fact"><div class="odo" data-to="30" role="img" aria-label="30"></div><span>minutos por vídeo en la versión completa</span></div>
-      <div class="fact"><div class="odo" data-to="7" role="img" aria-label="7"></div><span>estilos visuales para las escenas</span></div>
+      <div class="fact"><div class="odo" data-to="7" role="img" aria-label="7"></div><span>looks que se pueden combinar</span></div>
       <div class="fact"><div class="odo" data-to="5" role="img" aria-label="5"></div><span>transiciones entre escenas</span></div>
       <div class="fact"><div class="odo" data-to="2" role="img" aria-label="2"></div><span>formatos: horizontal y vertical</span></div>
     </div>
@@ -274,17 +284,14 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <section class="sec" id="cine" style="padding-top:0">
   <div class="wrap">
     <div class="big rv">
-      <span class="eyebrow">Del guion a la pantalla</span>
+      <span class="eyebrow">Hecho con Tramaviva</span>
       <h2><span class="chrome">1–30<br>minutos</span></h2>
-      <p class="lead">Escribe o pega el guion y Tramaviva lo parte en escenas. Cada una lleva su imagen, su voz y sus subtítulos. Estas seis las ha dibujado tu navegador ahora mismo. La prueba gratuita hace vídeos de 1 minuto; la versión completa, hasta 30.</p>
+      <p class="lead">Estos tres vídeos están hechos con Tramaviva de principio a fin: guion, voz en inglés, imágenes de bancos libres, música, rótulos de capítulo y subtítulos palabra a palabra. Dale al play. La prueba gratuita hace vídeos de 1 minuto; la versión completa, hasta 30.</p>
       <div class="row2"><a class="btn go" href="app.html">Abrir Tramaviva</a><a class="btn" href="#pasos">Ver cómo funciona</a></div>
       <div class="mosaic">
-        <div class="tile spot"><canvas data-scene="titulo"></canvas><span class="tag">INTRODUCCIÓN</span><div class="cap"><b>Escena 1</b>Londres en tres días: sin prisas, sin colas.</div></div>
-        <div class="tile spot"><canvas data-scene="rio"></canvas><span class="tag">DÍA 1 · EL RÍO</span><div class="cap"><b>Escena 2</b>Empieza junto al Támesis, al amanecer.</div></div>
-        <div class="tile spot"><canvas data-scene="mercado"></canvas><span class="tag">DÍA 1 · EL RÍO</span><div class="cap"><b>Escena 3</b>El mercado de Borough huele a pan recién hecho.</div></div>
-        <div class="tile spot"><canvas data-scene="museo"></canvas><span class="tag">DÍA 2 · MUSEOS</span><div class="cap"><b>Escena 4</b>Museos gratis, de la Tate al Museo Británico.</div></div>
-        <div class="tile spot"><canvas data-scene="noche"></canvas><span class="tag">DÍA 2 · MUSEOS</span><div class="cap"><b>Escena 5</b>Al caer la tarde, la ciudad se enciende.</div></div>
-        <div class="tile spot"><canvas data-scene="parque"></canvas><span class="tag">DÍA 3 · PARQUES</span><div class="cap"><b>Escena 6</b>Hyde Park en bicicleta, sin mapa y sin reloj.</div></div>
+        <div class="tile spot vid" data-v="ejemplos/londres.mp4"><img src="ejemplos/londres.jpg" alt="Fotograma del vídeo «Londres, una ciudad de pueblos»" loading="lazy" decoding="async"><span class="tag">VIAJES</span><button type="button" class="play" aria-label="Ver el vídeo «Londres, una ciudad de pueblos» (2:28)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Guía de viaje · 2:28</b>Londres, una ciudad de pueblos</div></div>
+        <div class="tile spot vid" data-v="ejemplos/alhambra.mp4"><img src="ejemplos/alhambra.jpg" alt="Fotograma del vídeo «La historia de la Alhambra»" loading="lazy" decoding="async"><span class="tag">HISTORIA</span><button type="button" class="play" aria-label="Ver el vídeo «La historia de la Alhambra» (1:00)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Divulgación · 1:00</b>La historia de la Alhambra</div></div>
+        <div class="tile spot vid" data-v="ejemplos/animales.mp4"><img src="ejemplos/animales.jpg" alt="Fotograma del vídeo «Los animales más rápidos del mundo»" loading="lazy" decoding="async"><span class="tag">NATURALEZA</span><button type="button" class="play" aria-label="Ver el vídeo «Los animales más rápidos del mundo» (0:50)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Curiosidades · 0:50</b>Los animales más rápidos del mundo</div></div>
       </div>
     </div>
   </div>
@@ -294,8 +301,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <section class="sec" id="estilos" style="padding-top:0">
   <div class="wrap">
     <div class="shead rv">
-      <div><span class="eyebrow">Estilos visuales</span><h2 style="margin-top:16px"><span class="chrome">Siete looks.</span><br>Un solo guion.</h2></div>
-      <p class="lead" style="margin:0;max-width:42ch">Cambia el estilo y cambian las tarjetas, la miniatura y cómo dibuja la IA las escenas.</p>
+      <div><span class="eyebrow">Looks del vídeo</span><h2 style="margin-top:16px"><span class="chrome">Siete looks.</span><br>Un solo guion.</h2></div>
+      <p class="lead" style="margin:0;max-width:42ch">Actívalos con un clic en «Voz y estilo» y se aplican a todo el vídeo. Se pueden combinar: Noticiero con VHS, Documental con Datos animados.</p>
     </div>
     <div class="wall" id="wall"></div>
   </div>
@@ -304,16 +311,18 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <!-- PASOS -->
 <section class="sec" id="pasos" style="padding-top:0">
   <div class="wrap">
-    <div class="rv"><span class="eyebrow">Cómo funciona</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Cuatro pasos.<br><span class="chrome">Cero instalaciones.</span></h2></div>
+    <div class="rv"><span class="eyebrow">Cómo funciona</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Cinco pasos.<br><span class="chrome">Cero instalaciones.</span></h2></div>
     <div class="rail">
       <article class="rc rv"><span class="n">1</span><h3>Guion</h3><p>Escríbelo, pégalo o pide a la IA que lo escriba por capítulos. Tramaviva lo parte en escenas.</p>
-        <div class="viz mono"><em>## Día 1 · El río</em><br>Empieza junto al Támesis, al amanecer<span class="caret"></span></div></article>
-      <article class="rc rv"><span class="n">2</span><h3>Voz y estilo</h3><p>Voz IA en español o inglés, o la tuya. Música que baja sola cuando se habla, y subtítulos palabra a palabra.</p>
+        <div class="viz mono"><em>## Fuego y renacer</em><br>En 1666, un pequeño fuego arrasó Londres<span class="caret"></span></div></article>
+      <article class="rc rv"><span class="n">2</span><h3>Voz y estilo</h3><p>Voz IA en español o inglés, o la tuya. Subtítulos palabra a palabra o texto cinético, música que baja sola cuando se habla y looks como Documental, VHS o Noticiero.</p>
         <div class="viz"><div class="wave" id="wave" aria-hidden="true"></div></div></article>
-      <article class="rc rv"><span class="n">3</span><h3>Escenas</h3><p>Rellena todas con vídeos de Pexels y Pixabay de un golpe, con el crédito de cada autor. Cambia las que quieras.</p>
+      <article class="rc rv"><span class="n">3</span><h3>Escenas</h3><p>Rellena todas de un golpe con vídeos y fotos de Pexels, Pixabay, Wikimedia y la NASA, con el crédito de cada autor. Cambia las que quieras.</p>
         <div class="viz"><div class="mini" id="mini" aria-hidden="true"></div></div></article>
-      <article class="rc rv"><span class="n">4</span><h3>Exportar</h3><p>El MP4 se crea en tu ordenador. Descarga también título, descripción con capítulos, etiquetas, .srt y miniatura.</p>
-        <div class="viz"><div class="mono" style="margin-bottom:10px">Montando el vídeo…</div><div class="bar2"><i></i></div><div class="mono" style="margin-top:10px"><em>MP4 · 1:03 · 22 MB</em></div></div></article>
+      <article class="rc rv"><span class="n">4</span><h3>Editor</h3><p>Línea de tiempo como en un editor de vídeo: alarga o acorta escenas, divide, clona, reordena, añade textos y ajusta zoom, filtro y velocidad. Reproduce, pausa y para cuando quieras.</p>
+        <div class="viz"><div class="tl" aria-hidden="true"><div><i style="background:#2EC4B6"></i><i style="background:#3a86ff;flex:1.6"></i><i style="background:#2EC4B6;flex:.7"></i><i style="background:#8FF3E8;flex:1.2"></i></div><div><i style="background:#FF8A3D;flex:3"></i><i style="background:#FFB06B"></i></div><div><i style="background:#9BA2C9;flex:2"></i><i style="background:transparent"></i><i style="background:#9BA2C9"></i></div><b></b></div></div></article>
+      <article class="rc rv"><span class="n">5</span><h3>Exportar</h3><p>El MP4 se crea en tu ordenador. Descarga también título, descripción con capítulos, etiquetas, .srt y miniatura.</p>
+        <div class="viz"><div class="mono" style="margin-bottom:10px">Montando el vídeo…</div><div class="bar2"><i></i></div><div class="mono" style="margin-top:10px"><em>MP4 · 2:28 · 17 MB</em></div></div></article>
     </div>
   </div>
 </section>
@@ -357,7 +366,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
       <details><summary>¿Tengo que instalar algo?</summary><p>No. Tramaviva funciona en el navegador. La primera vez que uses la voz IA se descarga una vez (unos 30 MB en español o 42 MB en inglés) y después va rápida.</p></details>
       <details><summary>¿Cuánto puede durar un vídeo?</summary><p>En la prueba gratuita, 1 minuto. En la versión completa, de 1 a 30 minutos: los guiones de más de 10 minutos la IA los escribe por partes, cada una continuando la anterior. Para vídeos muy largos, mejor con el ordenador enchufado y la pestaña visible.</p></details>
       <details><summary>¿Para qué necesito una cuenta?</summary><p>Solo para que la IA escriba el guion: con tu cuenta gratuita tienes 5 guiones al día. Si escribes o pegas tu propio guion, no necesitas cuenta.</p></details>
-      <details><summary>¿De dónde salen los vídeos y las fotos?</summary><p>De Pexels y Pixabay, dos bancos gratuitos. Pega tu clave gratuita de Pixabay y Tramaviva busca y coloca un clip para cada escena, con el crédito del autor. También puedes subir tus propias fotos y vídeos.</p></details>
+      <details><summary>¿De dónde salen los vídeos y las fotos?</summary><p>De bancos libres: Pexels y Pixabay (con tu clave gratuita), y Wikimedia Commons, Openverse y la NASA (sin clave). Tramaviva busca y coloca una imagen o un clip para cada escena, con el crédito del autor. También puedes subir tus propias fotos y vídeos.</p></details>
+      <details><summary>¿Puedo retocar el vídeo antes de exportarlo?</summary><p>Sí. El paso «Editor» tiene una línea de tiempo con pistas de vídeo, voz, música y textos: cambia la duración de cada escena, divide, clona o borra, añade rótulos y ajusta zoom, filtro y velocidad. Lo que ves al reproducir es lo que sale en el MP4.</p></details>
       <details><summary>¿Puedo usar mi propia voz?</summary><p>Sí. Sube una grabación con todo el guion, o graba tu voz escena por escena dentro de Tramaviva.</p></details>
       <details><summary>¿Dónde se guardan mis proyectos?</summary><p>En tu navegador. Desde «Mis proyectos» puedes guardar una copia .zip con todo y abrirla en otro ordenador.</p></details>
     </div>
@@ -385,95 +395,89 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- escenas dibujadas en directo (1280×720, escaladas a cada pieza) ---------- */
+  /* ---------- los siete looks de la app, pintados en directo sobre fotogramas de los vídeos de ejemplo (1280×720, escalados) ---------- */
   const W = 1280, H = 720; let c;
-  const cielo = (a, b) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, W, H); };
-  const circ = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
-  const rnd = (s => () => (s = (s * 9301 + 49297) % 233280) / 233280)(11);
-  const ventanas = Array.from({ length: 140 }, () => [rnd(), rnd(), rnd()]);
-  const arboles = Array.from({ length: 16 }, (_, k) => [k / 15, .55 + rnd() * .2, 40 + rnd() * 50]);
-  const SC = {
-    titulo(t) {
-      c.fillStyle = '#1E2340'; c.fillRect(0, 0, W, H);
-      circ(W * .84 - t * 10, H * .2, 230, '#2EC4B6'); circ(W * .1 + t * 6, H * .95, 160, '#FF8A3D');
-      c.save(); c.globalAlpha = .14; c.strokeStyle = '#fff'; c.lineWidth = 9;
-      for (let k = -6; k < 16; k++) { const x = k * 88 + (t * 14 % 88); c.beginPath(); c.moveTo(x, H); c.lineTo(x + H * .6, 0); c.stroke(); }
-      c.restore(); c.fillStyle = '#fff'; c.font = '900 92px Unbounded, sans-serif'; c.textBaseline = 'middle';
-      c.fillText('Londres', 100, 260); c.fillText('en 3 días', 100, 370);
-    },
-    rio(t) {
-      cielo('#ffb27a', '#5aa9b8'); circ(W * .7, H * .42 - t * 6, 70, '#ffe9a8');
-      c.fillStyle = '#244b63'; c.fillRect(0, H * .58, W, H * .42);
-      c.fillStyle = 'rgba(255,233,168,.35)'; for (let k = 0; k < 9; k++) c.fillRect(W * .62 + Math.sin(t * 2 + k) * 14, H * .62 + k * 22, 120 - k * 9, 4);
-      c.fillStyle = '#1E2340'; c.fillRect(0, H * .5, W, 26);
-      for (let k = 0; k < 7; k++) { c.beginPath(); c.arc(90 + k * 190, H * .5 + 26, 74, Math.PI, 0); c.fillStyle = '#244b63'; c.fill(); }
-      c.fillStyle = '#1E2340'; c.fillRect(W * .18, H * .18, 54, H * .32); c.beginPath(); c.moveTo(W * .18 - 6, H * .18); c.lineTo(W * .18 + 27, H * .08); c.lineTo(W * .18 + 60, H * .18); c.fill();
-      circ(W * .18 + 27, H * .25, 16, '#ffe9a8');
-    },
-    mercado(t) {
-      cielo('#2b2118', '#4a3524'); const tol = ['#d1495b', '#edae49', '#00798c', '#e9dcc3'];
-      for (let k = 0; k < 6; k++) { const x = k * 220 - 30; for (let j = 0; j < 6; j++) { c.fillStyle = tol[(j + k) % 4]; c.beginPath(); c.moveTo(x + j * 36, 170); c.lineTo(x + j * 36 + 36, 170); c.lineTo(x + j * 36 + 18, 230); c.fill(); } c.fillStyle = '#e9dcc3'; c.fillRect(x + 10, 360, 190, 24); }
-      for (let k = 0; k < 6; k++) { const x = 90 + k * 210, y = 120 + Math.sin(t * 2 + k) * 6; c.strokeStyle = '#e9dcc3'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, y); c.stroke(); circ(x, y + 10, 14, '#ffd27a'); }
-      for (let k = 0; k < 18; k++) circ(60 + k * 66, 340 + (k % 3) * 8, 22, ['#edae49', '#d1495b', '#c9a36b'][k % 3]);
-    },
-    museo(t) {
-      cielo('#e9dcc3', '#c9b48f'); c.fillStyle = '#f6efe0'; c.beginPath(); c.moveTo(W * .2, H * .32); c.lineTo(W * .5, H * .14); c.lineTo(W * .8, H * .32); c.fill(); c.fillRect(W * .2, H * .32, W * .6, 24);
-      for (let k = 0; k < 8; k++) { c.fillStyle = '#efe5cf'; c.fillRect(W * .22 + k * W * .078, H * .36, 34, H * .36); c.fillStyle = 'rgba(0,0,0,.08)'; c.fillRect(W * .22 + k * W * .078 + 24, H * .36, 10, H * .36); }
-      c.fillStyle = '#d8c9a8'; c.fillRect(W * .16, H * .72, W * .68, 26); c.fillRect(W * .12, H * .76, W * .76, 26);
-      for (let k = 0; k < 5; k++) circ(W * (.25 + k * .13) + Math.sin(t + k) * 20, H * .9, 18, '#2b2118');
-    },
-    noche(t) {
-      cielo('#0b1440', '#3a2a6b'); for (let k = 0; k < 40; k++) circ((k * 137) % W, (k * 61) % (H * .4), 1.6, 'rgba(255,255,255,.7)');
-      c.fillStyle = '#0a0d26'; let x = 0, i = 0; while (x < W) { const w = 90 + (i * 53) % 90, h = 180 + (i * 97) % 260; c.fillRect(x, H - h, w - 8, h); i++; x += w; }
-      ventanas.forEach(([a, b, d], k) => { const on = (Math.sin(t * 3 + k) > .2) || d > .55; if (!on) return; c.fillStyle = d > .8 ? '#FF8A3D' : '#ffd27a'; c.fillRect(a * W, H - 60 - b * 380, 10, 14); });
-    },
-    parque(t) {
-      cielo('#a8e6ff', '#e8fbe9'); circ(W * .2, H * .2, 54, '#fff6c9');
-      c.fillStyle = '#7fd3a0'; c.beginPath(); c.moveTo(0, H * .62); c.quadraticCurveTo(W * .3, H * .48, W * .6, H * .6); c.quadraticCurveTo(W * .8, H * .68, W, H * .56); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-      c.fillStyle = '#4cb07a'; c.fillRect(0, H * .74, W, H);
-      c.strokeStyle = '#e9dcc3'; c.lineWidth = 24; c.beginPath(); c.moveTo(-20, H * .95); c.quadraticCurveTo(W * .5, H * .7, W + 20, H * .82); c.stroke();
-      arboles.forEach(([a, b, r], k) => { c.fillStyle = '#6b4f3a'; c.fillRect(a * W - 5, H * b, 10, 60); circ(a * W + Math.sin(t * 1.5 + k) * 3, H * b, r, k % 2 ? '#2f9e62' : '#3fb571'); });
-      const bx = ((t * 120) % (W + 200)) - 100, by = H * .8; c.strokeStyle = '#1E2340'; c.lineWidth = 5;
-      c.beginPath(); c.arc(bx, by, 22, 0, 7); c.moveTo(bx + 82, by); c.arc(bx + 60, by, 22, 0, 7); c.moveTo(bx, by); c.lineTo(bx + 30, by - 30); c.lineTo(bx + 60, by); c.lineTo(bx + 30, by - 30); c.lineTo(bx + 20, by - 50); c.stroke();
-      circ(bx + 20, by - 66, 10, '#FF8A3D');
-    }
+  const IMG = {};
+  const foto = n => { if (!IMG[n]) { IMG[n] = new Image(); IMG[n].decoding = 'async'; IMG[n].src = 'ejemplos/f-' + n + '.jpg'; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };
+  /* fondo: el fotograma sin la franja de subtítulos de abajo, con un zoom lento */
+  const fondo = (n, t, filtro) => {
+    const im = foto(n); c.fillStyle = '#05071A'; c.fillRect(0, 0, W, H); if (!im) return;
+    const iw = im.naturalWidth, ih = im.naturalHeight, sw = iw * .8, sh = ih * .8, z = 1 + .05 * (t / PER);
+    c.save(); if (filtro) c.filter = filtro;
+    c.translate(W / 2, H / 2); c.scale(z, z); c.drawImage(im, (iw - sw) / 2, 0, sw, sh, -W / 2, -H / 2, W, H); c.restore();
   };
-  /* los siete estilos de la app: tarjeta + subtítulo con su color de realce */
-  const ESTILOS = [
-    { n: 'Plano de marca', bg: '#1E2340', a: '#2EC4B6', b: '#FF8A3D', fg: '#fff', hi: '#FF8A3D', f: '900 84px Unbounded' },
-    { n: 'Pizarra y tiza', bg: '#21402f', a: '#f2d46b', b: '#e9a3b5', fg: '#f4f1e8', hi: '#f2d46b', f: '700 120px Caveat', st: 1 },
-    { n: 'Cinematográfico', bg: '#0e0f13', a: '#e8a33d', b: '#2a6f7a', fg: '#f1ece2', hi: '#e8a33d', f: '600 76px Unbounded' },
-    { n: 'Colores vivos', bg: '#ff3d7f', a: '#ffd23f', b: '#3a86ff', fg: '#fff', hi: '#ffd23f', f: '900 84px Unbounded' },
-    { n: 'Línea minimalista', bg: '#ffffff', a: '#ff5a36', b: '#ececea', fg: '#111', hi: '#ff5a36', f: '600 76px Unbounded', st: 1 },
-    { n: 'Papel recortado', bg: '#e9dcc3', a: '#d1495b', b: '#00798c', fg: '#2b2118', hi: '#d1495b', f: '900 84px Unbounded' },
-    { n: 'Libre · la IA elige', libre: 1, f: '900 84px Unbounded' }
+  const grano = (n, a) => { for (let k = 0; k < n; k++) { c.fillStyle = Math.random() < .5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`; c.fillRect(Math.random() * W, Math.random() * H, 3, 3); } };
+  const vineta = f => { const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${f})`); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+  const caja = (x, y, w, h, r, col) => { c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); c.fill(); };
+  const LOOKS = [
+    { n: 'Documental de cine', d(t) {
+      fondo('londres-13', t, 'sepia(.28) saturate(1.15) contrast(1.06)'); vineta(.75); grano(500, .07);
+      c.fillStyle = '#000'; c.fillRect(0, 0, W, 88); c.fillRect(0, H - 88, W, 88);
+      const a = Math.min(1, Math.max(0, (t - .6) / 1.2)) * Math.min(1, Math.max(0, (PER - .4 - t) / 1)); c.globalAlpha = a; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#e8c98a'; c.font = '700 26px JetBrains Mono, monospace'; c.fillText('CAPÍTULO 2', W / 2, H / 2 - 52);
+      c.fillStyle = '#f5efe2'; c.font = '600 70px Unbounded, sans-serif'; c.fillText('Fuego y renacer', W / 2, H / 2 + 20);
+      c.fillStyle = '#e8c98a'; c.fillRect(W / 2 - 60, H / 2 + 82, 120, 3); c.globalAlpha = 1;
+    } },
+    { n: 'VHS', d(t) {
+      fondo('londres-25', t, 'saturate(1.5) contrast(1.15) blur(1px)');
+      const im = foto('londres-25'); if (im) { c.save(); c.globalAlpha = .22; c.globalCompositeOperation = 'lighter'; c.filter = 'sepia(1) hue-rotate(-50deg) saturate(4)'; const iw = im.naturalWidth, ih = im.naturalHeight; c.drawImage(im, iw * .1, 0, iw * .8, ih * .8, 9, 0, W, H); c.restore(); }
+      c.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < H; y += 4) c.fillRect(0, y, W, 2);
+      const by = ((t * 170) % (H + 120)) - 60; c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(0, by, W, 26); grano(260, .1);
+      c.textBaseline = 'top'; c.textAlign = 'left'; c.font = '700 40px JetBrains Mono, monospace'; c.fillStyle = '#fff'; c.shadowColor = '#000'; c.shadowBlur = 6;
+      c.fillText('▶ PLAY', 54, 46); c.textAlign = 'right'; const s = Math.floor(t * 3) % 60; c.fillText('SP 0:12:' + String(10 + s % 50).padStart(2, '0'), W - 54, H - 96); c.shadowBlur = 0;
+    } },
+    { n: 'Super 8', d(t) {
+      const fl = .92 + Math.random() * .1; fondo('alhambra-0', t, `sepia(.6) saturate(.8) contrast(1.1) brightness(${fl})`); grano(700, .09); vineta(.85);
+      c.strokeStyle = 'rgba(255,245,220,.35)'; c.lineWidth = 2; for (let k = 0; k < 3; k++) { if (Math.random() < .5) continue; const x = Math.random() * W; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + Math.random() * 10 - 5, H); c.stroke(); }
+      c.strokeStyle = '#000'; c.lineWidth = 40; c.beginPath(); c.roundRect ? c.roundRect(0, 0, W, H, 70) : c.rect(0, 0, W, H); c.stroke();
+    } },
+    { n: 'Noticiero', d(t) {
+      fondo('londres-29', t);
+      caja(W - 300, 40, 250, 56, 10, 'rgba(5,7,26,.78)'); c.fillStyle = '#ff3b3b'; c.beginPath(); c.arc(W - 270, 68, 10, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.font = '800 24px Figtree, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText('MUNDO AL DÍA', W - 248, 69);
+      const x0 = 60, y0 = H - 230, a = Math.min(1, t / .6);
+      c.fillStyle = '#FF8A3D'; c.fillRect(x0, y0, 250 * a, 50); c.fillStyle = '#2a1200'; c.font = '900 26px Figtree, sans-serif'; if (a > .9) c.fillText('ÚLTIMA HORA', x0 + 18, y0 + 26);
+      c.fillStyle = 'rgba(255,255,255,.96)'; c.fillRect(x0, y0 + 50, (W - 120) * a, 84); c.fillStyle = '#0A0E2A'; c.font = '800 46px Figtree, sans-serif'; if (a > .9) c.fillText('Londres, una ciudad de pueblos', x0 + 22, y0 + 93);
+      c.fillStyle = '#2EC4B6'; c.fillRect(0, H - 66, W, 66); c.fillStyle = '#05071A'; c.font = '700 28px Figtree, sans-serif';
+      const tk = 'Más de 300 idiomas en sus calles  ·  El metro más antiguo del mundo, de 1863  ·  Museos gratis  ·  '; const tw = c.measureText(tk).width, off = (t * 160) % tw;
+      c.fillText(tk + tk + tk, -off, H - 33);
+    } },
+    { n: 'Álbum de viaje', d(t) {
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#7a5232'); g.addColorStop(1, '#4e331d'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 3; for (let y = 40; y < H; y += 90) { c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(W * .3, y + 14, W * .6, y - 14, W, y + 6); c.stroke(); }
+      [['londres-0', 'Londres', 250, 330, -.12, 0], ['londres-5', 'Greenwich', 650, 300, .07, 1.6], ['londres-17', 'Camden', 1010, 380, -.05, 3.2]].forEach(([n, txt, x, y, r, t0]) => {
+        const k = Math.max(0, Math.min(1, (t - t0) / .7)); if (!k) return; const e = 1 - Math.pow(1 - k, 3), s = 1.5 - .5 * e;
+        c.save(); c.translate(x, y); c.rotate(r * e); c.scale(s, s); c.globalAlpha = e;
+        c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#fbf8f1'; c.fillRect(-200, -170, 400, 380); c.shadowColor = 'transparent';
+        const im = foto(n); if (im) { const iw = im.naturalWidth, ih = im.naturalHeight; c.drawImage(im, iw * .18, 0, iw * .64, ih * .8, -180, -150, 360, 280); }
+        c.fillStyle = '#2b2118'; c.font = '700 58px Caveat, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 0, 170); c.restore();
+      });
+    } },
+    { n: 'Datos animados', d(t) {
+      fondo('animales-11', t, 'brightness(.62)');
+      const k = Math.min(1, Math.max(0, (t - .5) / 2.2)), v = Math.round(100 * (1 - Math.pow(1 - k, 3)));
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 24;
+      c.fillStyle = '#fff'; c.font = '900 190px Unbounded, sans-serif'; c.textAlign = 'right'; c.fillText(String(v), W / 2 + 90, H / 2 - 10);
+      c.fillStyle = '#FFB06B'; c.font = '900 76px Unbounded, sans-serif'; c.textAlign = 'left'; c.fillText('km/h', W / 2 + 110, H / 2 + 26);
+      c.shadowBlur = 0; c.textAlign = 'center'; c.fillStyle = '#8FF3E8'; c.font = '700 34px Figtree, sans-serif'; c.fillText('el guepardo, en unos segundos', W / 2, H / 2 + 118);
+    } },
+    { n: 'Texto cinético', d(t) {
+      fondo('animales-16', t, 'brightness(.5) saturate(.9)');
+      const P = ['NO GANA', 'AL GUEPARDO,', 'PERO AGUANTA', 'MUCHO MÁS'], i = Math.min(P.length - 1, Math.floor(t / 1.6)), f = (t - i * 1.6) / 1.6, e = Math.min(1, f / .25);
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.save(); c.translate(W / 2, H / 2); const z = .6 + .4 * (1 - Math.pow(1 - e, 3)) + f * .06; c.scale(z, z); c.globalAlpha = e;
+      c.fillStyle = i % 2 ? '#FFB06B' : '#fff'; c.font = '900 120px Unbounded, sans-serif'; c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 20; c.fillText(P[i], 0, 0); c.restore();
+    } }
   ];
-  const FR = 'Así se verán tus subtítulos'.split(' ');
-  function estilo(t, e) {
-    let bg = e.bg, a = e.a, b = e.b, fg = e.fg, hi = e.hi;
-    if (e.libre) { const h = (t * 28) % 360; bg = `hsl(${h} 55% 16%)`; a = `hsl(${(h + 150) % 360} 80% 60%)`; b = `hsl(${(h + 60) % 360} 90% 62%)`; fg = '#fff'; hi = `hsl(${(h + 150) % 360} 90% 70%)`; }
-    c.fillStyle = bg; c.fillRect(0, 0, W, H);
-    circ(W * .86 - t * 8, H * .18, 230, a); circ(W * .1 + t * 5, H * .95, 160, b);
-    if (!e.st) { c.save(); c.globalAlpha = .16; c.strokeStyle = fg; c.lineWidth = 9; for (let k = -6; k < 16; k++) { const x = k * 88 + (t * 14 % 88); c.beginPath(); c.moveTo(x, H); c.lineTo(x + H * .6, 0); c.stroke(); } c.restore(); }
-    c.fillStyle = fg; c.font = e.f + ', sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(e.n, 90, 300);
-    c.font = '700 44px Figtree, sans-serif'; const idx = Math.floor(t * 2.2) % FR.length, tw = c.measureText(FR.join(' ')).width + 56, bx = 90, by = 440;
-    c.fillStyle = 'rgba(8,10,30,.82)'; c.beginPath(); c.roundRect ? c.roundRect(bx, by, tw, 76, 18) : c.rect(bx, by, tw, 76); c.fill();
-    let x = bx + 28; FR.forEach((w, k) => { c.fillStyle = k === idx ? hi : '#fff'; c.fillText(w, x, by + 39); x += c.measureText(w + ' ').width; });
-  }
   const PER = 7;
-  const fabrica = cv => {
-    const n = cv.dataset.scene, k = cv.dataset.estilo;
-    if (k != null) { const e = ESTILOS[+k]; return t => estilo(t, e); }
-    return t => { const z = 1.02 + .06 * (t / PER); c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); SC[n](t); c.restore(); };
-  };
+  const fabrica = cv => { const e = LOOKS[+cv.dataset.estilo]; return t => e.d(t); };
 
   /* ---------- muro de estilos ---------- */
   const wall = $('#wall');
-  ESTILOS.forEach((e, k) => { const d = document.createElement('div'); d.className = 'tile spot t' + k; d.innerHTML = `<canvas data-estilo="${k}"></canvas><span class="tag">${String(k + 1).padStart(2, '0')} · ${e.n.toUpperCase()}</span>`; wall.appendChild(d); });
+  LOOKS.forEach((e, k) => { const d = document.createElement('div'); d.className = 'tile spot t' + k; d.innerHTML = `<canvas data-estilo="${k}" role="img" aria-label="Look ${e.n}"></canvas><span class="tag">${String(k + 1).padStart(2, '0')} · ${e.n.toUpperCase()}</span>`; wall.appendChild(d); });
 
   /* ---------- motor de dibujo: solo pinta lo que se ve ---------- */
   const tiles = new Map();
-  $$('canvas[data-scene],canvas[data-estilo]').forEach((cv, i) => { cv.width = 480; cv.height = 270; tiles.set(cv, { cv, x: cv.getContext('2d'), draw: fabrica(cv), off: i * 1.3, vis: false }); });
+  $$('canvas[data-estilo]').forEach((cv, i) => { cv.width = 480; cv.height = 270; tiles.set(cv, { cv, x: cv.getContext('2d'), draw: fabrica(cv), off: i * 1.3, vis: false }); });
   const pinta = (t, T) => { c = t.x; c.save(); c.scale(480 / W, 480 / W); t.draw((T + t.off) % PER); c.restore(); };
   const io = new IntersectionObserver(es => es.forEach(e => { const t = tiles.get(e.target); t.vis = e.isIntersecting; if (e.isIntersecting && quieto) pinta(t, 2.5); }), { rootMargin: '80px' });
   tiles.forEach(t => io.observe(t.cv));
@@ -495,14 +499,23 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   });
 
   /* ---------- cintas ---------- */
-  const A = ['Guion con IA', 'Voz en español', 'Voz en inglés', 'Tu propia voz', 'Pexels', 'Pixabay', 'Música de fondo', 'Subtítulos karaoke', 'Capítulos de YouTube', 'Miniatura', 'Archivo .srt', 'Vídeo MP4', 'Horizontal', 'Vertical'];
-  const B = ['Hasta 30 minutos', 'Fundido', 'Deslizar', 'Barrido', 'Zoom', 'Corte', 'Revisar el montaje', 'Copia .zip del proyecto', 'Personaje fijo', 'Biblia visual', 'Créditos de autor', 'Sin instalar nada', 'Tu navegador', 'Prueba gratis'];
+  const A = ['Guion con IA', 'Voz en español', 'Voz en inglés', 'Tu propia voz', 'Pexels', 'Pixabay', 'Wikimedia', 'NASA', 'Música de fondo', 'Subtítulos palabra a palabra', 'Texto cinético', 'Capítulos de YouTube', 'Miniatura', 'Archivo .srt', 'Vídeo MP4', 'Horizontal', 'Vertical'];
+  const B = ['Hasta 30 minutos', 'Línea de tiempo', 'Dividir y clonar', 'Textos en pantalla', 'Filtros', 'Velocidad', 'Documental de cine', 'VHS', 'Super 8', 'Noticiero', 'Álbum de viaje', 'Datos animados', 'Fundido', 'Barrido', 'Copia .zip del proyecto', 'Créditos de autor', 'Sin instalar nada', 'Prueba gratis'];
   const rellena = (id, arr, cls) => { const html = arr.map((t, i) => `<span class="mc ${cls(i)}">${t}</span>`).join(''); $(id).innerHTML = html + html; };
   rellena('#m1', A, i => i % 5 === 0 ? 'hot' : i % 4 === 1 ? 'cy' : ''); rellena('#m2', B, i => i % 6 === 0 ? 'cy' : i % 5 === 2 ? 'hot' : '');
 
   /* ---------- piezas pequeñas ---------- */
   const wave = $('#wave'); for (let k = 0; k < 40; k++) { const i = document.createElement('i'); i.style.animationDelay = (-(k * 97) % 1100) + 'ms'; i.style.animationDuration = (800 + (k * 53) % 700) + 'ms'; wave.appendChild(i); }
   const mini = $('#mini'); ['#2a6f7a', '#e8a33d', '#3a86ff', '#d1495b', '#06d6a0', '#30638e'].forEach((col, k) => { const s = document.createElement('span'); s.style.background = `linear-gradient(${120 + k * 30}deg, ${col}, #0b0d26)`; mini.appendChild(s); });
+
+  /* ---------- vídeos de ejemplo: se cargan solo al pulsar ---------- */
+  $$('.vid').forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('on')) return;
+    $$('.vid.on video').forEach(v => v.pause());
+    const v = document.createElement('video'); v.src = b.dataset.v; v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = b.querySelector('img').src;
+    b.classList.add('on'); b.appendChild(v); v.play().catch(() => {});
+    v.addEventListener('play', () => $$('.vid.on video').forEach(o => o !== v && o.pause()));
+  }));
 
   /* ---------- formularios ---------- */
   const envia = (frm, t, m, msg) => frm.addEventListener('submit', ev => {
@@ -513,7 +526,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   envia($('#fHero'), '#tema', '#min', $('#hMsg')); envia($('#fCta'), '#tema2', '#min2');
   $$('.ideas button').forEach(b => b.onclick = () => { $('#tema').value = b.textContent; $('#tema').focus(); });
   /* texto que se escribe solo en el cuadro */
-  const frases = ['Qué ver en Lisboa en un fin de semana', 'Los 10 animales más rápidos del mundo', 'Cómo ahorrar en la compra semanal', 'La historia de la Alhambra', 'Hábitos para estudiar mejor'];
+  const frases = ['Qué ver en Londres', 'Los animales más rápidos del mundo', 'La historia de la Alhambra', 'Cómo ahorrar en la compra semanal', 'Hábitos para estudiar mejor'];
   if (!quieto) { let f = 0, k = 0, borrando = false; setInterval(() => { const i = $('#tema'); if (document.activeElement === i || i.value) return; const s = frases[f]; if (!borrando) { k++; if (k > s.length + 14) borrando = true; } else { k -= 2; if (k <= 0) { borrando = false; f = (f + 1) % frases.length; k = 0; } } i.placeholder = s.slice(0, Math.max(0, Math.min(k, s.length))) || '¿De qué va tu vídeo?'; }, 70); }
 
   /* ---------- grano, barra de avance, foco y 3D con el ratón ---------- */
