@@ -48,12 +48,18 @@ button{cursor:pointer}
 .rrow ul{margin:0 0 6px;padding-left:18px;font-size:15px}.rrow .acts{display:flex;gap:6px;flex-wrap:wrap}
 .rrow .acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 .auto{border:2px solid var(--orange);margin-bottom:6px}
-.auto-grid{display:grid;grid-template-columns:2fr repeat(4,minmax(140px,1fr));gap:12px;align-items:start}
+.auto-grid{display:grid;grid-template-columns:2fr repeat(5,minmax(120px,1fr));gap:12px;align-items:start}
 .auto-grid select,.auto-grid textarea{width:100%}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:6px}
 @media (max-width:900px){.auto-grid{grid-template-columns:1fr 1fr}.auto-tema{grid-column:1/-1}}
+.cola{margin-top:16px;border-top:1px solid var(--line,rgba(255,255,255,.12));padding-top:12px}.cola summary{cursor:pointer;font-weight:700}
+.cola textarea{width:100%;margin-top:8px}.cola ol{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}.cola li{line-height:1.4}
+.cola li .st{font-size:13px;opacity:.8;margin-left:6px}.cola li.ok .st{color:#2EC4B6;opacity:1}.cola li.err .st{color:#ff8a7a;opacity:1}.cola li a{margin-left:8px}
 .ext-opts{gap:14px;align-items:center}.ext-opts label,.ext select{font-size:15px}
 .ext select,.ext textarea{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;font:inherit}
+.nano{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.nano .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nano input[type=text],.nano select,.nano input[type=number]{width:100%}
+.nref{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.nref figure{position:relative;margin:0}.nref img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.nref button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:12px;cursor:pointer}
+@media (max-width:760px){.nano .grid3{grid-template-columns:1fr}}
 .xrow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .xrow b{font-size:18px;padding-top:6px}
 .xrow textarea{width:100%;min-height:170px;font-size:15px;line-height:1.45}
@@ -271,6 +277,7 @@ dialog.wide{max-width:min(920px,94vw)}
         <textarea id="auTema" rows="2" placeholder="Por ejemplo: qué ver en Londres en tres días"></textarea>
         <label class="chk"><input type="checkbox" id="auMio"> Ya tengo el guion: uso el que está escrito abajo</label>
       </div>
+      <div><label class="f" for="auPlan">Tipo de vídeo</label><select id="auPlan"><option value="normal">Vídeo con capítulos</option><option value="short">Short explicativo (45–60 s, vertical)</option></select></div>
       <div><label class="f" for="auVoz">Voz</label><select id="auVoz"><option value="tv-es">Voz Tramaviva en español</option><option value="tv-en">Voz Tramaviva en inglés</option><option value="ninguna">Sin voz, solo subtítulos</option></select></div>
       <div><label class="f" for="auMin">Duración</label><select id="auMin"><option value="1">1 minuto</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option><option value="8">8 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="25">25 minutos</option><option value="30">30 minutos</option></select></div>
       <div><label class="f" for="auEst">Estilo de los dibujos</label><select id="auEst"></select></div>
@@ -280,6 +287,13 @@ dialog.wide{max-width:min(920px,94vw)}
     <label class="chk" style="margin-top:10px"><input type="checkbox" id="auPj"> Con un presentador dibujado que aparece en todas las escenas</label>
     <div class="row" style="margin-top:14px"><button class="btn or" id="bAuto" type="button">Hazlo todo</button><button class="btn sm" id="bAutoStop" type="button" hidden>Parar</button><span class="meta" id="auMsg" aria-live="polite"></span></div>
     <div class="prog" id="auProg" hidden><div class="bar"><i></i></div><p></p></div>
+    <details class="cola" id="colaBox"><summary>Cola de vídeos: deja varios temas y se hacen uno detrás de otro</summary>
+      <label class="f" for="auCola" style="margin-top:8px">Un tema por línea (máximo 20). Se usan la voz, el tipo, el estilo y el formato de arriba.</label>
+      <textarea id="auCola" rows="4" placeholder="El día que Sony perdió su clave secreta&#10;Por qué el guepardo no puede correr más de 30 segundos&#10;Qué ver en Londres en tres días"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn or" id="bCola" type="button">Crear todos</button><button class="btn sm" id="bColaStop" type="button" hidden>Parar la cola</button><span class="meta" id="colaMsg" aria-live="polite"></span></div>
+      <p class="hint" style="margin:8px 0 0">Deja esta pestaña abierta mientras trabaja. Cada vídeo terminado queda en la lista para descargarlo; el último también se queda abierto en el editor.</p>
+      <ol id="colaList"></ol>
+    </details>
   </section>
   <p class="hint" style="margin:18px 0 8px">O hazlo paso a paso:</p>
   <div class="grid2">
@@ -393,7 +407,8 @@ dialog.wide{max-width:min(920px,94vw)}
     <p class="hint" style="margin-top:0">Pequeños retoques de audio, como los de un editor de vídeo. Se aplican al reproducir y al exportar.</p>
     <label class="choice" style="margin-top:8px"><input type="checkbox" id="vozClara"><div><strong>Voz más clara</strong><span>Quita el retumbe grave, realza la voz y empareja el volumen para que se entienda mejor, como el «aumentar claridad de la voz» de las apps de edición.</span></div></label>
     <label class="choice" style="margin-top:8px"><input type="checkbox" id="nivelar"><div><strong>Nivelar el volumen</strong><span>Sube todo el audio del vídeo a un volumen parejo y estándar para YouTube, sin que sature.</span></div></label>
-    <label class="choice" style="margin-top:8px"><input type="checkbox" id="sfx"><div><strong>Efectos de sonido automáticos</strong><span>Un «whoosh» suave en cada transición entre escenas y un «pop» cuando entra un texto en pantalla. Los crea Tramaviva, sin descargar nada.</span></div></label>
+    <label class="choice" style="margin-top:8px"><input type="checkbox" id="sfx"><div><strong>Efectos de sonido automáticos</strong><span>Un «whoosh» en los cambios de escena, una subida y un golpe grave en cada capítulo, un contador con «ding» en las cifras animadas, un «pop» cuando entra un texto y un golpe de arranque en los shorts. Los crea Tramaviva en tu navegador: sin descargas ni derechos de autor.</span></div></label>
+    <div id="sfxBox" style="margin:8px 0 0 30px"><label class="f" for="sfxVol">Volumen de los efectos: <span id="sfxVolV">80</span> %</label><input type="range" id="sfxVol" min="0.1" max="1.5" step="0.05" value="0.8"><div class="row" style="margin-top:8px"><button class="btn sm" id="bSfxTest" type="button">Escuchar los efectos</button><span class="meta" id="sfxMsg"></span></div></div>
   </div>
   <div class="card ai" id="bibliaCard" style="margin-top:20px">
     <h2>Biblia visual y personaje</h2>
@@ -472,7 +487,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <div class="seg" role="radiogroup" aria-label="Buscar en los bancos"><label><input type="radio" name="banco" value="videos">Buscar vídeos</label><label><input type="radio" name="banco" value="fotos">Buscar fotos</label></div>
       <button class="btn sm" id="bRebuild" type="button" title="Vuelve a partir el guion en escenas">Rehacer desde el guion</button>
       <button class="btn" id="bRev" type="button">Revisar el montaje</button>
-      <button class="btn cy" id="bExt" type="button" aria-expanded="false" aria-controls="extPanel">Clips con Flow, Gemini o ChatGPT</button>
+      <button class="btn cy" id="bExt" type="button" aria-expanded="false" aria-controls="extPanel">Dibujos con IA y clips con Flow</button>
     </div>
   </div>
   <section class="card ext" id="revPanel" hidden aria-labelledby="revH">
@@ -484,10 +499,27 @@ dialog.wide{max-width:min(920px,94vw)}
     <h2 style="margin-top:0">Clips de vídeo hechos fuera</h2>
     <p class="hint" style="margin:0 0 12px">Genera cada escena como vídeo en Google Flow, Gemini o ChatGPT. Copia los prompts, descarga los clips y súbelos aquí: Tramaviva coloca cada clip en su escena según el número del nombre del archivo y añade la voz, los subtítulos y la música.</p>
     <div class="row ext-opts">
-      <label>Herramienta <select id="extTool"><option value="flow">Google Flow (Omni, Veo)</option><option value="gemini">Gemini (Veo)</option><option value="chatgpt">ChatGPT</option></select></label>
+      <label>Herramienta <select id="extTool"><option value="nano">Tramaviva dibuja (Nano Banana, con tu llave de Gemini)</option><option value="flow">Google Flow (Omni, Veo)</option><option value="gemini">Gemini (Veo)</option><option value="chatgpt">ChatGPT</option></select></label>
       <a class="btn sm" id="extOpen" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Abrir la herramienta</a>
-      <label>Duración de cada clip <select id="extSeg"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option></select></label>
+      <label id="extSegL">Duración de cada clip <select id="extSeg"><option value="4">4 s</option><option value="6">6 s</option><option value="8">8 s</option></select></label>
       <label>Idioma de los prompts <select id="extLang"><option value="en">Inglés (recomendado)</option><option value="es">Español</option></select></label>
+    </div>
+    <div class="nano" id="nanoBox" hidden>
+      <p class="hint" style="margin:0 0 10px">Tramaviva dibuja cada escena con Nano Banana, la IA de imágenes de Google. Necesitas tu propia llave de Gemini, que es gratis: Google te cobra a ti cada dibujo, a tu nombre. Sin llave, elige «Google Flow» arriba: Tramaviva te prepara los prompts para pegarlos allí.</p>
+      <label class="f" for="kGemini">Tu llave de Gemini · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">conseguirla gratis</a></label>
+      <input type="text" id="kGemini" autocomplete="off" spellcheck="false" placeholder="Pégala aquí. Se guarda solo en este navegador y no va en las copias del proyecto.">
+      <div class="grid3" style="margin-top:10px">
+        <label>Modelo <select id="nanoModel"><option value="gemini-nano-banana-2.1">Nano Banana 2.1 · unos 0,03 $ por dibujo</option><option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite · unos 0,03 $, más rápido</option><option value="gemini-3-pro-image">Nano Banana Pro · unos 0,13 $, más detalle</option></select></label>
+        <label>Escenas a la vez <input type="number" id="nanoConc" min="1" max="4" value="2"></label>
+        <label>Empezar en la escena <input type="number" id="nanoIni" min="1" value="1"></label>
+      </div>
+      <div class="grid3" style="margin-top:12px">
+        <div><span class="f" style="display:block">Personaje (hasta 4)</span><div class="nref" data-nref="personaje"></div><label class="btn sm" for="fNrPj">Añadir</label><input type="file" id="fNrPj" data-tipo="personaje" accept="image/*" multiple hidden></div>
+        <div><span class="f" style="display:block">Objetos y lugares (hasta 6)</span><div class="nref" data-nref="objeto"></div><label class="btn sm" for="fNrOb">Añadir</label><input type="file" id="fNrOb" data-tipo="objeto" accept="image/*" multiple hidden></div>
+        <div><span class="f" style="display:block">Estilo (hasta 3)</span><div class="nref" data-nref="estilo"></div><label class="btn sm" for="fNrEs">Añadir</label><input type="file" id="fNrEs" data-tipo="estilo" accept="image/*" multiple hidden></div>
+      </div>
+      <p class="hint" style="margin:8px 0 0">Las referencias son opcionales: con ellas el personaje, los objetos y el estilo salen iguales en todas las escenas. Solo se dibujan las escenas que aún no tienen imagen; para cambiar una, usa «Dibujar otra vez» en su fila.</p>
+      <div class="row" style="margin-top:12px"><button class="btn or" id="bNano" type="button">Dibujar las escenas</button><button class="btn sm" id="bNanoStop" type="button" hidden>Detener</button><button class="btn" id="bNanoZip" type="button">Descargar storyboard (.zip)</button><span class="meta" id="nanoMsg" aria-live="polite"></span></div>
     </div>
     <label for="extBloque" style="display:block;margin-top:12px;font-weight:600">Bloque de coherencia <span class="hint" style="font-weight:400">· se añade a cada prompt para que el estilo y el personaje no cambien</span></label>
     <textarea id="extBloque" rows="4" style="width:100%" placeholder="Estilo visual, paleta y aspecto del protagonista. Si ya tienes una biblia visual, se parte de ella."></textarea>
@@ -782,7 +814,7 @@ Imagina que tienes que contárselo a un amigo que no sabe nada del tema. Si te a
 ## Para terminar
 Preguntarte, repartir el estudio y explicarlo con tus palabras. Pruébalo esta semana con un solo tema y nota la diferencia. Si te ha servido, suscríbete y nos vemos en el próximo vídeo.`;
 
-const defAjustes = () => ({ voz: 'tv', rate: 1, formato: 'h', subt: 'karaoke', mov: true, capCard: true, estilo: 'marca', banco: 'videos', autoIlus: true, desglose: 'frases', durTotal: 0, segEscena: 5, pjModo: 'siempre', vozLang: 'es', trans: 'fundido', musica: 'gen', musMood: 'calma', musVol: 0.5, musDuck: true, creditos: true, vozClara: true, nivelar: true, sfx: false });
+const defAjustes = () => ({ voz: 'tv', rate: 1, formato: 'h', subt: 'karaoke', mov: true, capCard: true, estilo: 'marca', banco: 'videos', autoIlus: true, desglose: 'frases', durTotal: 0, segEscena: 5, pjModo: 'siempre', vozLang: 'es', trans: 'fundido', musica: 'gen', musMood: 'calma', musVol: 0.5, musDuck: true, creditos: true, vozClara: true, nivelar: true, sfx: true, sfxVol: 0.8 });
 const newProject = (titulo = 'Vídeo sin título', guion = '') => ({ id: uid(), titulo, guion, ajustes: defAjustes(), narracion: null, escenas: [], yt: { titulo: '', descripcion: '', etiquetas: '', miniEscena: 0, miniTexto: '' }, demo: false, actualizado: Date.now() });
 let P = null; let saveTimer;
 /* ---------- deshacer / rehacer ---------- */
@@ -890,6 +922,7 @@ function rebuildScenes(keepVisuals = true) {
     const o = keepVisuals && old.get(s.texto);
     return { id: o ? o.id : uid(), texto: s.texto, cap: s.cap, capIni: s.capIni, visual: o ? o.visual : { tipo: 'tarjeta' }, prompt: o ? o.prompt : '' };
   });
+  aplicarBusquedas();
 }
 
 /* ---------- capacidades de Claude ---------- */
@@ -1568,6 +1601,45 @@ Formato obligatorio:
 - Sin emojis, sin listas, sin negritas, sin indicaciones de cámara ni texto entre corchetes.
 - Termina con una despedida breve que invite a suscribirse.
 Devuelve solo el guion.`;
+const PROMPT_SHORT = `Escribe el guion narrado de un short vertical (YouTube Shorts, Reels o TikTok) de 45 a 60 segundos, unas 130 palabras, en {idioma}.
+Tema: {tema}
+Público: {publico}
+Estructura obligatoria:
+1. Gancho en la primera frase, de 12 palabras como mucho: un hecho sorprendente o una pregunta que obligue a seguir mirando.
+2. Contexto en dos o tres frases: quién, dónde, cuándo.
+3. El giro o la explicación clave, con un ejemplo cotidiano o una comparación fácil de imaginar.
+4. Cierre con la consecuencia o un último dato que deje pensando. Sin despedida y sin pedir que se suscriban.
+Reglas:
+- Frases cortas, de 6 a 14 palabras, pensadas para leerse en voz alta.
+- Un párrafo por idea, separados por una línea en blanco. Sin capítulos: no uses "##".
+- Solo datos reales y comprobables; si no estás seguro de una cifra, no la pongas.
+- Sin emojis, sin listas, sin negritas, sin indicaciones de cámara ni texto entre corchetes.
+Devuelve solo el texto narrado.`;
+let aiShort = false;
+/* Búsquedas de imagen escritas por la IA en la misma petición del guion (no gasta cupo extra) */
+const INSTR_BUSQ = `
+
+BÚSQUEDAS DE IMAGEN (obligatorio): en la primera línea escribe [[tema: X]], donde X es el sujeto principal del vídeo en inglés, de 1 a 3 palabras (por ejemplo [[tema: cheetah]]). Después, al final de cada párrafo, en una línea aparte, escribe [[en: búsqueda]] con 2 a 4 palabras en inglés que describan una foto o un clip real que ilustre ese párrafo: algo que se pueda fotografiar o filmar (animales, lugares, objetos, personas haciendo algo), nunca ideas abstractas, y que incluya el sujeto del vídeo cuando tenga sentido (por ejemplo [[en: cheetah running grassland]]). Estas líneas no se leen en voz alta. No las pongas en las líneas de capítulo.`;
+const TAG_RE = /\[\[\s*(tema|en)\s*:\s*([^\]\n]{1,80})\]\]/gi;
+const limpiaTags = t => String(t || '').replace(TAG_RE, '').replace(/\[\[[^\]\n]*$/, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+const normBq = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+function sacarBusquedas(raw) {
+  let tema = ''; const lista = [];
+  for (const bloque of String(raw || '').replace(/\r/g, '').split(/\n\s*\n/)) {
+    let q = ''; bloque.replace(TAG_RE, (m, k, v) => { v = v.trim(); if (k.toLowerCase() === 'tema') { if (!tema) tema = v; } else q = v; return ''; });
+    const txt = limpiaTags(bloque).replace(/^\s*#{1,3}.*$/gm, '').trim();
+    if (q && txt) lista.push({ p: normBq(txt), q: q.slice(0, 60) });
+  }
+  return { texto: limpiaTags(raw), info: (tema || lista.length) ? { tema: tema.slice(0, 40), lista } : null };
+}
+function aplicarBusquedas() {
+  const bg = P.busqGuion; if (!bg || !bg.lista || !bg.lista.length) return;
+  for (const e of P.escenas) {
+    if (e.busqueda && !e.busquedaIA) continue;
+    const t = normBq(e.texto).slice(0, 50); if (!t) continue;
+    const hit = bg.lista.find(x => x.p.includes(t)); if (hit) { e.busqueda = hit.q; e.busquedaIA = true; }
+  }
+}
 (() => { let v = ''; try { v = localStorage.getItem('tv-prompt') || ''; } catch (e) { } $('#aiPrompt').value = v || PROMPT_GUION; })();
 $('#aiPrompt').oninput = e => { try { localStorage.setItem('tv-prompt', e.target.value); } catch (er) { } };
 $('#bAiPromptReset').onclick = () => { $('#aiPrompt').value = PROMPT_GUION; try { localStorage.removeItem('tv-prompt'); } catch (e) { } toast('Instrucciones restauradas'); };
@@ -1578,7 +1650,8 @@ $('#bAiGen').onclick = async () => {
   if (P.guion.trim() && !P.demo && !(await ask('¿Sustituir el guion?', 'La IA escribirá un guion nuevo en lugar del que tienes ahora.', 'Sustituir'))) return;
   const min = +$('#aiMin').value, lang = $('#aiLang').selectedOptions[0].textContent;
   const vars = { tema, palabras: min * 145, minutos: min, idioma: lang, tono: $('#aiTono').value, publico: $('#aiPub').value.trim() || 'público general' };
-  let prompt = ($('#aiPrompt').value.trim() || PROMPT_GUION).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+  let prompt = (aiShort ? PROMPT_SHORT : ($('#aiPrompt').value.trim() || PROMPT_GUION)).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+  prompt += INSTR_BUSQ;
   const ref = $('#aiRef').value.trim();
   if (ref) prompt += `\n\nGUION DE REFERENCIA: imita su ritmo, su manera de enganchar y su estructura, pero con contenido nuevo sobre el tema. No copies sus frases.\n«${ref.slice(0, 6000)}»`;
   /* Más de 10 minutos: se escribe por partes de unos 10 minutos, cada una continuando la anterior
@@ -1600,18 +1673,18 @@ $('#bAiGen').onclick = async () => {
       if (i > 1) $('#aiMsg').textContent = `Escribiendo la parte ${i} de ${partes}…`;
       const previo = hecho ? hecho + '\n\n' : '';
       try {
-        const r = await gen(promptParte(i, hecho), { onText: ({ text }) => { $('#guion').value = previo + text; }, signal: aiCtl.signal, modelTier: 'default' });
+        const r = await gen(promptParte(i, hecho), { onText: ({ text }) => { $('#guion').value = limpiaTags(previo + text); }, signal: aiCtl.signal, modelTier: 'default' });
         hecho = (previo + r.text.trim()).trim();
       } catch (e) { if (e && e.text) e.text = (previo + e.text).trim(); else if (hecho) e.text = hecho; if (e && hecho && partes > 1) e.partes = i - 1; throw e; }
-      $('#guion').value = hecho;
+      $('#guion').value = limpiaTags(hecho);
     }
     const r = { text: hecho };
-    P.guion = r.text.trim(); $('#guion').value = P.guion; P.demo = false;
+    const sb = sacarBusquedas(r.text); P.guion = sb.texto; P.busqGuion = sb.info; $('#guion').value = P.guion; P.demo = false;
     P.titulo = tema.charAt(0).toUpperCase() + tema.slice(1, 90); $('#ptitle').value = P.titulo; P.yt = { titulo: '', descripcion: '', etiquetas: '', miniEscena: 0, miniTexto: '' };
     P.ajustes.lang = $('#aiLang').value; if (P.ajustes.lang === 'en' || P.ajustes.lang === 'es') P.ajustes.vozLang = P.ajustes.lang; $('#aiMsg').textContent = 'Listo. Revísalo y cámbialo a tu gusto.'; gStats(); save();
   } catch (e) {
     $('#aiMsg').textContent = e && e.code === 'not_granted' ? 'No has dado permiso para usar Claude desde esta página.' : e && e.code === 'limite' ? `Has usado los ${e.limite || 'guiones'} guiones de hoy. Mañana podrás escribir más.` : e && e.code === 'no_sesion' ? 'Tu sesión ha caducado. Vuelve a entrar con tu cuenta.' : e && e.code === 'rechazo' ? 'La IA no ha querido escribir sobre ese tema. Plantéalo de otra forma.' : e && (e.code === 'ocupado' || e.code === 'rate_limited') ? 'Has hecho muchas peticiones seguidas. Espera un momento y vuelve a probar.' : (aiCtl.signal.aborted ? 'Parado.' : 'No se pudo escribir el guion. Inténtalo de nuevo.');
-    if (e && e.text) { $('#guion').value = e.text; P.guion = e.text; save(); }
+    if (e && e.text) { const sb = sacarBusquedas(e.text); $('#guion').value = sb.texto; P.guion = sb.texto; P.busqGuion = sb.info; save(); }
     if (e && e.partes) $('#aiMsg').textContent += ` Se ha guardado lo escrito (${e.partes} de ${partes} partes).`;
   } finally { $('#bAiGen').disabled = false; $('#bAiStop').hidden = true; aiCtl = null; }
 };
@@ -1772,6 +1845,7 @@ function autoInit() {
   else if (!sample && webGuion && /^Entra con tu cuenta/.test($('#auMsg').textContent)) $('#auMsg').textContent = '';
 }
 $('#auMio').onchange = e => { $('#auTema').disabled = e.target.checked; };
+$('#auPlan').onchange = () => { const sh = $('#auPlan').value === 'short'; if (sh) { $('#auFmt').value = 'v'; $('#auMin').value = '1'; } $('#auFmt').disabled = sh; $('#auMin').disabled = sh; };
 $('#bAutoStop').onclick = () => { autoStop = true; aiCtl && aiCtl.abort(); bibCtl && bibCtl.abort(); renderCtl && renderCtl.abort(); $('#auMsg').textContent = 'Parando…'; };
 $('#bAuto').onclick = async () => {
   const mio = $('#auMio').checked, tema = $('#auTema').value.trim();
@@ -1782,6 +1856,7 @@ $('#bAuto').onclick = async () => {
   a.voz = v === 'ninguna' ? 'ninguna' : 'tv'; a.vozLang = lang; a.estilo = $('#auEst').value; a.formato = $('#auFmt').value; a.autoIlus = true;
   a.desglose = 'frases'; a.pjModo = 'siempre'; save();
   const pr = $('#auProg'), step = (f, t) => { setProg(pr, f, t); $('#auMsg').textContent = ''; };
+  aiShort = $('#auPlan').value === 'short'; if (aiShort) { a.formato = 'v'; a.sfx = true; $('#auMin').value = '1'; save(); }
   autoStop = false; $('#bAuto').disabled = true; $('#bAutoStop').hidden = false;
   const stopped = () => { if (autoStop) throw new Error('parado'); };
   try {
@@ -1810,7 +1885,39 @@ $('#bAuto').onclick = async () => {
   } catch (e) {
     pr.hidden = true; const m = e && e.message === 'parado' ? 'Parado. Lo que ya estaba hecho se ha guardado.' : (e && e.message || 'Algo falló.');
     $('#auMsg').textContent = m; toast(m);
-  } finally { $('#bAuto').disabled = false; $('#bAutoStop').hidden = true; }
+  } finally { aiShort = false; $('#bAuto').disabled = false; $('#bAutoStop').hidden = true; }
+};
+
+/* ---------- cola: varios temas, uno detrás de otro ---------- */
+let colaOn = false, colaStop = false;
+$('#bColaStop').onclick = () => { colaStop = true; $('#colaMsg').textContent = 'La cola se parará al terminar el vídeo en curso.'; };
+$('#bCola').onclick = async () => {
+  if (colaOn) return;
+  const temas = $('#auCola').value.split('\n').map(t => t.trim()).filter(Boolean).slice(0, 20);
+  if (!temas.length) { $('#colaMsg').textContent = 'Escribe al menos un tema.'; $('#auCola').focus(); return; }
+  if (!sample && !webGuion) { abrirCuenta('entrar', 'Entra o crea tu cuenta para que la IA escriba los guiones.'); $('#colaMsg').textContent = 'Entra con tu cuenta para usar la cola.'; return; }
+  if (P.guion.trim() && !P.demo && !(await ask('¿Empezar la cola?', 'Cada vídeo de la cola sustituye al proyecto abierto. Si quieres conservarlo, guarda antes una copia.', 'Empezar'))) return;
+  const lista = $('#colaList'); lista.innerHTML = temas.map(t => `<li><span>${esc(t)}</span><span class="st">En cola</span></li>`).join('');
+  colaOn = true; colaStop = false; $('#bCola').disabled = true; $('#bColaStop').hidden = false; $('#bAuto').disabled = true;
+  let hechos = 0;
+  try {
+    for (let i = 0; i < temas.length; i++) {
+      const li = lista.children[i], st = li.querySelector('.st');
+      if (colaStop) { st.textContent = 'Sin hacer'; continue; }
+      st.textContent = 'Haciéndose…'; $('#colaMsg').textContent = `Vídeo ${i + 1} de ${temas.length}`;
+      $('#auMio').checked = false; $('#auTema').disabled = false; $('#auTema').value = temas[i]; P.demo = true; P.guion = ''; P.titulo = 'Vídeo sin título';
+      const prev = lastVideo; $('#bAuto').disabled = false;
+      await $('#bAuto').onclick();
+      $('#bAuto').disabled = true;
+      if (lastVideo && lastVideo !== prev) {
+        hechos++; const url = URL.createObjectURL(lastVideo.blob); li.className = 'ok'; st.textContent = 'Listo';
+        const aEl = document.createElement('a'); aEl.href = url; aEl.download = slug(temas[i]) + '.' + lastVideo.ext; aEl.textContent = 'Descargar'; li.appendChild(aEl);
+      } else { li.className = 'err'; st.textContent = $('#auMsg').textContent || 'No se pudo hacer'; if (autoStop) colaStop = true; }
+    }
+  } finally {
+    colaOn = false; $('#bCola').disabled = false; $('#bColaStop').hidden = true; $('#bAuto').disabled = false;
+    $('#colaMsg').textContent = `Cola terminada: ${hechos} de ${temas.length} vídeos listos.`; toast($('#colaMsg').textContent);
+  }
 };
 
 
@@ -1841,7 +1948,7 @@ function syncMusUI() {
   const a = P.ajustes, m = a.musica || 'no';
   $$('input[name=mus]').forEach(r => r.checked = r.value === m);
   $('#musGen').hidden = m !== 'gen'; $('#musPropia').hidden = m !== 'propia'; $('#musVolBox').hidden = m === 'no';
-  $('#vozClara').checked = a.vozClara !== false; $('#nivelar').checked = a.nivelar !== false; $('#sfx').checked = !!a.sfx;
+  $('#vozClara').checked = a.vozClara !== false; $('#nivelar').checked = a.nivelar !== false; $('#sfx').checked = !!a.sfx; $('#sfxBox').hidden = !a.sfx; $('#sfxVol').value = a.sfxVol == null ? 0.8 : a.sfxVol; $('#sfxVolV').textContent = Math.round((a.sfxVol == null ? 0.8 : a.sfxVol) * 100);
   $('#musMood').value = a.musMood || 'calma'; $('#musVol').value = a.musVol; $('#musVolV').textContent = Math.round(a.musVol * 100); $('#musDuck').checked = a.musDuck !== false;
   $('#musInfo').textContent = P.musica ? `Canción cargada: ${P.musica.name || 'música'} (${(P.musica.size / 1048576).toFixed(1)} MB). Se repite si el vídeo es más largo.` : 'Aún no has subido ninguna canción. Usa música que tengas derecho a publicar (por ejemplo, la biblioteca de audio de YouTube).';
 }
@@ -1851,7 +1958,20 @@ $('#musVol').oninput = e => { P.ajustes.musVol = +e.target.value; $('#musVolV').
 $('#musDuck').onchange = e => { P.ajustes.musDuck = e.target.checked; save(); };
 $('#vozClara').onchange = e => { P.ajustes.vozClara = e.target.checked; save(); };
 $('#nivelar').onchange = e => { P.ajustes.nivelar = e.target.checked; save(); };
-$('#sfx').onchange = e => { P.ajustes.sfx = e.target.checked; save(); };
+$('#sfx').onchange = e => { P.ajustes.sfx = e.target.checked; $('#sfxBox').hidden = !e.target.checked; save(); };
+$('#sfxVol').oninput = e => { P.ajustes.sfxVol = +e.target.value; $('#sfxVolV').textContent = Math.round(P.ajustes.sfxVol * 100); save(); };
+/* muestra de 6 segundos con todos los efectos, uno detrás de otro */
+$('#bSfxTest').onclick = async () => {
+  const b = $('#bSfxTest'); b.disabled = true; $('#sfxMsg').textContent = 'Whoosh · capítulo · contador · pop';
+  try {
+    const ac = new AudioContext(), rate = ac.sampleRate, oac = new OfflineAudioContext(1, rate * 6, rate), out = oac.createGain(); out.gain.value = P.ajustes.sfxVol == null ? 0.8 : P.ajustes.sfxVol; out.connect(oac.destination);
+    whoosh(oac, out, 0.2); whoosh(oac, out, 1.0, true); subida(oac, out, 2.6); golpe(oac, out, 2.6);
+    for (let k = 1; k < 10; k++) tic(oac, out, 3.7 + 1.3 * (1 - Math.cbrt(1 - k / 10))); ding(oac, out, 5.0); pop(oac, out, 5.7);
+    const buf = await oac.startRendering(), src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start();
+    await new Promise(r => { src.onended = r; }); ac.close();
+  } catch (e) { toast('Tu navegador no ha podido reproducir la muestra.'); }
+  b.disabled = false; $('#sfxMsg').textContent = '';
+};
 $('#fMus').onchange = e => { const f = e.target.files[0]; if (!f) return; P.musica = f; musBuf = null; syncMusUI(); save(); toast('Canción cargada'); e.target.value = ''; };
 let musBuf = null;
 async function decodeMusic() {
@@ -2430,7 +2550,7 @@ $('#fMany').onchange = async e => {
 };
 
 /* ---------- Pexels y Pixabay: buscar y colocar sin salir de Tramaviva ---------- */
-const KEYS = { pexels: 'tv-k-pexels', pixabay: 'tv-k-pixabay' };
+const KEYS = { pexels: 'tv-k-pexels', pixabay: 'tv-k-pixabay', gemini: 'tv-k-gemini' };
 const getKey = s => { try { return (localStorage.getItem(KEYS[s]) || '').trim(); } catch (e) { return ''; } };
 const setKey = (s, v) => { try { localStorage.setItem(KEYS[s], v.trim()); } catch (e) { } };
 const BANCOS = { pexels: 'Pexels', pixabay: 'Pixabay', nasa: 'NASA', wikimedia: 'Wikimedia Commons', openverse: 'Openverse' };
@@ -2465,8 +2585,15 @@ async function enTitulo(q) {
   } catch (e) { }
   enCache.set(k, out); return out;
 }
+const BASURA = /\b(map|maps|mapa|karte|carte|coat of arms|escudo|flag|bandera|diagram|chart|graph|logo|stamp|sello|plate|engraving|grabado|uranographia|uranometria|atlas|manuscript|document|letter|page|scan|seal|blueprint|schematic|poster|cover)\b/i;
+/* descarta mapas, escudos, grabados, documentos… salvo que la búsqueda los pida */
+/* y si la búsqueda nombra el sujeto del vídeo (p. ej. «cheetah»), el título de la imagen también tiene que nombrarlo */
+const relOk = q => {
+  const qn = normBq(q), pide = BASURA.test(qn), tm = normBq(P.busqGuion && P.busqGuion.tema).split(' ').filter(w => w.length > 2), exige = tm.length && tm.every(w => qn.includes(w)) ? tm : [];
+  return it => { const a = normBq(it.alt); return (pide || !BASURA.test(a)) && exige.every(w => a.includes(w)); };
+};
 async function libreSearch(src, tipo, q, lang, n) {
-  if (q) q = await enTitulo(q);
+  if (q && lang !== 'en') q = await enTitulo(q);
   const qq = encodeURIComponent((q || '').trim().slice(0, 95) || 'nature'); let r;
   try {
     if (src === 'nasa') r = await fetch(`https://images-api.nasa.gov/search?q=${qq}&media_type=${tipo === 'videos' ? 'video' : 'image'}&page_size=${Math.min(n, 30)}`);
@@ -2485,12 +2612,12 @@ async function libreSearch(src, tipo, q, lang, n) {
     const m = i.extmetadata || {}, lic = limpia(m.LicenseShortName && m.LicenseShortName.value); if (!licOk(lic)) return null;
     const au = limpia(m.Artist && m.Artist.value).slice(0, 60) || 'Autor desconocido';
     return { id: 'wk' + pg.pageid, tipo: 'imagen', thumb: i.thumburl, file: i.thumburl, w: i.thumbwidth, h: i.thumbheight, autor: au, credito: `${au} · Wikimedia Commons (${lic})`, page: i.descriptionshorturl || i.descriptionurl || '', alt: limpia(pg.title).replace(/^File:/, '') };
-  }).filter(Boolean).sort(porOrientacion).slice(0, n);
+  }).filter(Boolean).sort(porOrientacion).filter(relOk(q)).slice(0, n);
   return (d.results || []).map(x => {
     if (!x.url || !x.thumbnail || (x.width || 0) < 700) return null;
     const lic = x.license === 'by' ? `CC BY ${x.license_version || ''}`.trim() : x.license === 'cc0' ? 'CC0' : 'dominio público', au = limpia(x.creator || '') || 'Autor desconocido';
     return { id: 'ov' + x.id, tipo: 'imagen', thumb: x.thumbnail, file: x.url, file2: x.thumbnail, w: x.width, h: x.height, autor: au, credito: `${au} · Openverse (${lic})`, page: x.foreign_landing_url || x.detail_url || '', alt: limpia(x.title) };
-  }).filter(Boolean).sort(porOrientacion);
+  }).filter(Boolean).sort(porOrientacion).filter(relOk(q));
 }
 async function bankSearch(src, tipo, q, lang, n = 24) {
   if (LIBRES.has(src)) return libreSearch(src, tipoPara(src, tipo), q, lang, n);
@@ -2561,11 +2688,17 @@ function openBank(i) {
 const topWords = (t, n = 3) => [...new Set(words((t || '').toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu, ' ')).filter(w => w.length > 3 && !STOP.has(w)))].sort((a, b) => b.length - a.length).slice(0, n);
 /* Si una búsqueda no da nada, se prueba con sus palabras sueltas, otras palabras de la escena, del capítulo y del título */
 function fallbackQueries(q, e) {
+  const tema = P.busqGuion && P.busqGuion.tema;
+  if (e && e.busquedaIA && /^[\x00-\x7f]+$/.test(q)) {
+    const w = q.toLowerCase().split(/\s+/).filter(Boolean), out = [q, w.slice(0, 3).join(' '), w.slice(0, 2).join(' ')];
+    if (tema) out.push(tema + ' ' + w[w.length - 1], tema);
+    return [...new Set(out.map(x => x.trim().toLowerCase()).filter(Boolean))].slice(0, 5);
+  }
   /* primero lo propio de la escena; las palabras del título, al final, para no repetir el mismo tema en todas */
   const tit = new Set(topWords(P.titulo, 6)), qw = words(q.toLowerCase()).filter(w => w.length > 3), own = w => !tit.has(w);
   const out = [q, ...qw.filter(own)];
   if (e) out.push(...topWords(e.texto, 3).filter(own), ...topWords(e.cap || '', 1));
-  out.push(...qw.filter(w => !own(w)), ...topWords(P.titulo, 1));
+  out.push(...qw.filter(w => !own(w)), ...topWords(P.titulo, 1)); if (tema) out.splice(1, 0, tema);
   return [...new Set(out.map(x => x.trim().toLowerCase()).filter(Boolean))].slice(0, 6);
 }
 async function searchWithFallback(src, tipo, q, lang, e, n) {
@@ -2675,23 +2808,26 @@ async function fillFromBanks(preguntar, srcFijo) {
 
 /* ---------- modo clips externos (Flow, Gemini, ChatGPT) ---------- */
 const EXT_TOOLS = {
+  nano: { url: 'https://aistudio.google.com/apikey', tip: 'Tramaviva escribe un prompt por escena y Nano Banana dibuja la imagen. Puedes retocar cualquier prompt antes de dibujar.' },
   flow: { url: 'https://labs.google/fx/tools/flow', tip: 'En Flow, si te deja añadir una imagen de referencia, sube el personaje (botón «Descargar el personaje»).' },
   gemini: { url: 'https://gemini.google.com/app', tip: 'En Gemini pide un vídeo y pega el prompt de la escena. Genera una escena cada vez.' },
   chatgpt: { url: 'https://chatgpt.com/', tip: 'Pega el prompt y pide un vídeo. Si tu plan no genera vídeo, usa Flow o Gemini.' }
 };
 const CAM = { en: ['slow push-in', 'slow pan to the right', 'gentle handheld movement', 'slow pull-back', 'static shot with subtle motion in the scene', 'slow tilt upward'], es: ['avance lento de cámara', 'panorámica lenta hacia la derecha', 'cámara en mano suave', 'retroceso lento', 'plano fijo con movimiento sutil en la escena', 'inclinación lenta hacia arriba'] };
-const extCfg = () => (P.ext = Object.assign({ tool: 'flow', seg: 6, lang: 'en', bloque: '' }, P.ext || {}));
+const extCfg = () => (P.ext = Object.assign({ tool: 'flow', seg: 6, lang: 'en', bloque: '', gmodel: 'gemini-nano-banana-2.1', conc: 2, ini: 1 }, P.ext || {}));
 function extBloqueBase() {
   if (P.biblia) { const b = P.biblia.replace(/\s+/g, ' ').trim(); return b.length > 600 ? b.slice(0, 600).replace(/[^.!?]*$/, '') || b.slice(0, 600) : b; }
   const st = ST(); return `${st.ia || ''} ${st.colores ? 'Colors: ' + st.colores + '.' : ''}`.trim();
 }
 function extTech(c) {
   const fmt = P.ajustes.formato === 'v' ? '9:16 vertical' : '16:9';
+  if (c.tool === 'nano') return c.lang === 'es' ? `Una sola imagen fija, formato ${fmt}. Sin texto, subtítulos, logotipos ni marcas de agua.` : `A single still image, ${fmt} aspect ratio. No on-screen text, captions, logos or watermarks.`;
   return c.lang === 'es' ? `Plano cinematográfico de ${c.seg} segundos, formato ${fmt}. Sin texto, subtítulos, logotipos ni marcas de agua. Sin diálogos; solo sonido ambiente.`
     : `Cinematic shot, ${c.seg} seconds, ${fmt} aspect ratio. No on-screen text, captions, logos or watermarks. No dialogue; ambient sound only.`;
 }
 const extFull = (c, scene) => [c.bloque.trim(), scene.trim(), extTech(c)].filter(Boolean).join('\n\n');
 function extTemplate(c, e, i) {
+  if (c.tool === 'nano') return c.lang === 'es' ? `Ilustra este momento: ${e.texto}` : `Illustrate this moment (narration, in Spanish): «${e.texto}»`;
   const cam = CAM[c.lang][i % CAM[c.lang].length];
   return c.lang === 'es' ? `Escena: ${e.texto} Movimiento de cámara: ${cam}.` : `Depict this scene (narration, in Spanish): «${e.texto}» Camera: ${cam}.`;
 }
@@ -2708,6 +2844,14 @@ async function extGenerate() {
     $('#extBloque').value = c.bloque;
     for (let o = 0; o < P.escenas.length; o += 12) {
       const part = P.escenas.slice(o, o + 12); let list = null;
+      if (!sample && getKey('gemini')) {
+        b.textContent = `Escribiendo prompts ${o + 1}–${o + part.length}…`;
+        try {
+          const qu = c.tool === 'nano' ? 'una ilustración fija' : `un clip de vídeo de ${c.seg} segundos`;
+          const t = await gemText(`Eres director de arte. Para cada escena de un vídeo escribe UN prompt en ${c.lang === 'es' ? 'español' : 'inglés'} para generar ${qu} con IA: 1 o 2 frases concretas con sujeto, acción, lugar, encuadre y luz${c.tool === 'nano' ? '' : ' y movimiento de cámara'}. Nada abstracto: describe lo que se ve. Sin texto en pantalla. Responde SOLO con un array JSON de ${part.length} textos, en el mismo orden.\nTítulo del vídeo: ${P.titulo}\nEstilo común: ${c.bloque}\nEscenas:\n${part.map((e, k) => (k + 1) + '. ' + e.texto).join('\n')}`);
+          const m = t.match(/\[[\s\S]*\]/); list = m ? JSON.parse(m[0]) : null;
+        } catch (e) { list = null; if (e && ['nokey', 'badkey'].includes(e.code)) toast(gemErr(e)); }
+      }
       if (sample) {
         b.textContent = `Escribiendo prompts ${o + 1}–${o + part.length}…`;
         try {
@@ -2724,13 +2868,15 @@ function renderExt() {
   const pnl = $('#extPanel'); if (!pnl || pnl.hidden) return;
   const c = extCfg(); const t = EXT_TOOLS[c.tool] || EXT_TOOLS.flow;
   $('#extTool').value = c.tool; $('#extSeg').value = String(c.seg); $('#extLang').value = c.lang;
+  const nano = c.tool === 'nano'; $('#nanoBox').hidden = !nano; $('#extSegL').hidden = nano; $('#extOpen').hidden = nano;
+  if (nano) { if (document.activeElement !== $('#kGemini')) $('#kGemini').value = getKey('gemini'); $('#nanoModel').value = c.gmodel; $('#nanoConc').value = c.conc; $('#nanoIni').value = c.ini; $('#nanoIni').max = Math.max(1, P.escenas.length); renderNanoRefs(); }
   $('#extOpen').href = t.url; $('#extTip').textContent = t.tip + (P.ajustes.formato === 'v' ? ' Pide formato vertical 9:16.' : '');
   if (document.activeElement !== $('#extBloque')) $('#extBloque').value = c.bloque || '';
   $('#bExtPj').hidden = !P.personaje;
   const has = e => e.visual.tipo === 'video' || e.visual.tipo === 'imagen';
   const done = P.escenas.filter(has).length, miss = P.escenas.map((e, i) => has(e) ? 0 : i + 1).filter(Boolean);
   $('#extStat').textContent = P.escenas.length ? `${done} de ${P.escenas.length} escenas con clip.${miss.length && miss.length <= 12 ? ' Faltan: ' + miss.join(', ') + '.' : ''}${miss.length ? ' Las que no tengan clip usarán su dibujo o su tarjeta.' : ''}` : 'Aún no hay escenas.';
-  $('#extList').innerHTML = P.escenas.map((e, i) => `<div class="xrow" data-i="${i}"><b>${i + 1}</b><div><span class="st ${has(e) ? 'ok' : 'pend'}">${has(e) ? 'Clip colocado' : 'Pendiente'}</span><textarea aria-label="Prompt de la escena ${i + 1}" placeholder="Pulsa «Crear los prompts»">${esc(e.prompt || '')}</textarea></div><div class="acts"><button class="btn sm" type="button" data-x="copy">Copiar</button><button class="btn sm" type="button" data-x="up">Subir clip</button></div></div>`).join('');
+  $('#extList').innerHTML = P.escenas.map((e, i) => `<div class="xrow" data-i="${i}"><b>${i + 1}</b><div><span class="st ${has(e) ? 'ok' : 'pend'}">${has(e) ? 'Clip colocado' : 'Pendiente'}</span><textarea aria-label="Prompt de la escena ${i + 1}" placeholder="Pulsa «Crear los prompts»">${esc(e.prompt || '')}</textarea></div><div class="acts"><button class="btn sm" type="button" data-x="copy">Copiar</button>${c.tool === 'nano' ? `<button class="btn sm" type="button" data-x="nano">${e.nano ? 'Dibujar otra vez' : 'Dibujar'}</button>` : '<button class="btn sm" type="button" data-x="up">Subir clip</button>'}</div></div>`).join('');
 }
 async function copyText(txt) {
   try { await navigator.clipboard.writeText(txt); return true; } catch (e) { }
@@ -2760,7 +2906,99 @@ $('#extList').addEventListener('click', async ev => {
   const bt = ev.target.closest('[data-x]'); if (!bt) return; const i = +bt.closest('.xrow').dataset.i;
   if (bt.dataset.x === 'copy') { const t = P.escenas[i].prompt; if (!t) { toast('Esta escena aún no tiene prompt.'); return; } toast(await copyText(t) ? `Prompt de la escena ${i + 1} copiado` : 'No se pudo copiar.'); }
   if (bt.dataset.x === 'up') { fileTarget = i; fileInput.click(); }
+  if (bt.dataset.x === 'nano') nanoDraw([i]);
 });
+
+/* ---------- Nano Banana: la IA de imágenes de Google, con la llave de cada usuario ---------- */
+/* Interactions API de Gemini (docs consultadas el 03/12/2026). La llave solo viaja a Google. */
+const GEM_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions', GEM_TEXT = 'gemini-3.5-flash-lite';
+const NREF_MAX = { personaje: 4, objeto: 6, estilo: 3 };
+const nanoRefs = () => (P.nanoRefs = Object.assign({ personaje: [], objeto: [], estilo: [] }, P.nanoRefs || {}));
+const blobB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+const gemErr = e => ({ nokey: 'Pega primero tu llave de Gemini.', badkey: 'Google no acepta la llave de Gemini. Revísala o crea otra en AI Studio.', limit: 'Google pide una pausa: has hecho muchos dibujos seguidos o se acabó tu cupo. Espera un poco.', net: 'No se pudo conectar con Google. Revisa tu conexión.', vacio: 'Google no devolvió ningún dibujo para esta escena (a veces lo bloquea su filtro). Cambia el prompt y prueba otra vez.', parado: 'Parado.' }[e && e.code] || `Google respondió con un error${e && e.detalle ? ': ' + e.detalle : ''}.`);
+async function gemCall(body, signal) {
+  const key = getKey('gemini'); if (!key) throw Object.assign(new Error('nokey'), { code: 'nokey' });
+  let r; try { r = await fetch(GEM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body), signal }); }
+  catch (e) { throw Object.assign(new Error('net'), { code: signal && signal.aborted ? 'parado' : 'net' }); }
+  let d = {}; try { d = await r.json(); } catch (e) { }
+  if (!r.ok) { const m = String((d.error && d.error.message) || ''); throw Object.assign(new Error(m || 'http ' + r.status), { code: r.status === 401 || r.status === 403 || /api key/i.test(m) ? 'badkey' : r.status === 429 ? 'limit' : 'http', detalle: m.slice(0, 160) }); }
+  return d;
+}
+/* la respuesta trae steps[] con content[] de tipo text o image; también los atajos output_text y output_image */
+function gemParts(d) {
+  const out = [];
+  for (const st of (d.steps || [])) if (!st.type || st.type === 'model_output') for (const c of (st.content || [])) out.push(c);
+  if (d.output_image && d.output_image.data) out.push(Object.assign({ type: 'image' }, d.output_image));
+  if (typeof d.output_text === 'string') out.push({ type: 'text', text: d.output_text });
+  return out;
+}
+async function gemText(prompt) { const d = await gemCall({ model: GEM_TEXT, input: prompt }); return gemParts(d).filter(c => c.type === 'text' && c.text).map(c => c.text).join('').trim(); }
+async function gemImage(prompt, refs, aspect, model, signal) {
+  const input = [{ type: 'text', text: prompt }];
+  for (const r of refs) input.push({ type: 'image', mime_type: r.type || 'image/png', data: await blobB64(r) });
+  const d = await gemCall({ model, input, response_format: { type: 'image', mime_type: 'image/png', aspect_ratio: aspect } }, signal);
+  const im = gemParts(d).find(c => c.type === 'image' && c.data); if (!im) throw Object.assign(new Error('vacio'), { code: 'vacio' });
+  const bin = atob(im.data), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+  return new Blob([u], { type: im.mime_type || 'image/png' });
+}
+function renderNanoRefs() {
+  const R = nanoRefs();
+  $$('#nanoBox [data-nref]').forEach(box => {
+    const t = box.dataset.nref; for (const u of (box._urls || [])) URL.revokeObjectURL(u);
+    box._urls = R[t].map(r => URL.createObjectURL(r.blob));
+    box.innerHTML = R[t].map((r, k) => `<figure><img src="${box._urls[k]}" alt="Referencia de ${t} ${k + 1}"><button type="button" data-ndel="${t}:${k}" aria-label="Quitar referencia ${k + 1}">✕</button></figure>`).join('');
+  });
+}
+$$('#nanoBox input[type=file]').forEach(inp => inp.onchange = e => { const t = inp.dataset.tipo, R = nanoRefs(); R[t] = R[t].concat([...e.target.files].filter(f => /^image\//.test(f.type)).map(f => ({ id: uid(), blob: f }))).slice(0, NREF_MAX[t]); renderNanoRefs(); save(); e.target.value = ''; });
+$('#nanoBox').addEventListener('click', e => { const b = e.target.closest('[data-ndel]'); if (!b) return; const [t, k] = b.dataset.ndel.split(':'); nanoRefs()[t].splice(+k, 1); renderNanoRefs(); save(); });
+$('#kGemini').oninput = e => setKey('gemini', e.target.value);
+$('#nanoModel').onchange = e => { extCfg().gmodel = e.target.value; save(); };
+$('#nanoConc').onchange = e => { const v = Math.max(1, Math.min(4, Math.round(+e.target.value) || 2)); extCfg().conc = v; e.target.value = v; save(); };
+$('#nanoIni').onchange = e => { const v = Math.max(1, Math.min(Math.max(1, P.escenas.length), Math.round(+e.target.value) || 1)); extCfg().ini = v; e.target.value = v; save(); };
+let nanoOn = false, nanoStop = false, nanoCtl = null;
+$('#bNanoStop').onclick = () => { nanoStop = true; $('#nanoMsg').textContent = 'Deteniendo: las escenas que ya se están dibujando terminan y se guardan.'; };
+async function nanoDraw(solo) {
+  if (nanoOn) return; const msg = $('#nanoMsg');
+  if (!getKey('gemini')) { msg.textContent = gemErr({ code: 'nokey' }); $('#kGemini').focus(); return; }
+  if (!P.escenas.length) { msg.textContent = 'Aún no hay escenas.'; return; }
+  const c = extCfg();
+  if (!P.escenas.some(e => e.prompt)) { msg.textContent = 'Escribiendo los prompts…'; await extGenerate(); }
+  const cola = solo || P.escenas.map((e, i) => i).filter(i => i >= (c.ini || 1) - 1 && P.escenas[i].visual.tipo === 'tarjeta');
+  if (!cola.length) { msg.textContent = 'No hay escenas sin imagen desde esa escena. Para cambiar una, pulsa «Dibujar otra vez» en su fila.'; return; }
+  /* referencias: personaje, objetos y estilo, en ese orden; si no hay de personaje se usan las de la biblia visual */
+  const R = nanoRefs(), pj = R.personaje.length ? R.personaje : (P.refs || []).slice(0, 4);
+  const refs = [...pj, ...R.objeto, ...R.estilo].map(r => r.blob).slice(0, 13);
+  const nota = refs.length ? `Reference images, in order: ${pj.length ? `the first ${pj.length} show the main character (keep exactly the same face, hair, clothes and proportions)` : ''}${R.objeto.length ? `${pj.length ? '; ' : ''}the next ${R.objeto.length} show objects or places that must look the same` : ''}${R.estilo.length ? `${pj.length || R.objeto.length ? '; ' : ''}the last ${R.estilo.length} show the art style to follow` : ''}.\n\n` : '';
+  const aspect = isV() ? '9:16' : '16:9', conc = solo ? 1 : Math.max(1, Math.min(4, c.conc || 2));
+  nanoOn = true; nanoStop = false; nanoCtl = new AbortController(); $('#bNano').disabled = true; $('#bNanoStop').hidden = !!solo;
+  let ok = 0, fail = 0, err1 = null; const total = cola.length;
+  const trabajo = async () => {
+    while (cola.length && !nanoStop) {
+      const i = cola.shift(), e = P.escenas[i];
+      msg.textContent = `Dibujando… ${ok + fail + 1} de ${total} (escena ${i + 1})`;
+      try {
+        if (!e.prompt) e.prompt = extFull(c, extTemplate(c, e, i));
+        const blob = await gemImage(nota + e.prompt, refs, aspect, c.gmodel, nanoCtl.signal);
+        setImage(i, blob); e.nano = true; e.credito = 'Imagen creada con IA (Nano Banana, Google)'; ok++; save(); renderExt();
+      } catch (err) { fail++; err1 = err1 || err; if (['nokey', 'badkey', 'limit', 'net'].includes(err && err.code)) nanoStop = true; }
+    }
+  };
+  try { await Promise.all(Array.from({ length: conc }, trabajo)); }
+  finally {
+    nanoOn = false; $('#bNano').disabled = false; $('#bNanoStop').hidden = true; save(); renderStrip(); renderExt();
+    msg.textContent = `${ok} ${ok === 1 ? 'escena dibujada' : 'escenas dibujadas'}${fail ? `, ${fail} sin dibujo. ${gemErr(err1)}` : '.'}${cola.length && !solo ? ` Quedan ${cola.length} por dibujar.` : ''}`;
+    if (ok) toast(msg.textContent);
+  }
+}
+$('#bNano').onclick = () => nanoDraw();
+/* storyboard: escena_001.png + escena_001_prompt.txt, como la herramienta de Flow */
+$('#bNanoZip').onclick = async () => {
+  const L = P.escenas.map((e, i) => [e, i]).filter(([e]) => e.visual.tipo === 'imagen' && e.visual.blob);
+  if (!L.length) { toast('Aún no hay escenas con imagen.'); return; }
+  const z = new JSZip(), n3 = i => String(i + 1).padStart(3, '0');
+  for (const [e, i] of L) { const ext = (e.visual.blob.type.split('/')[1] || 'png').replace('jpeg', 'jpg'); z.file(`escena_${n3(i)}.${ext}`, e.visual.blob); z.file(`escena_${n3(i)}_prompt.txt`, (e.prompt || e.texto) + '\n'); }
+  saveFile(`${slug(P.titulo)}-storyboard.zip`, await z.generateAsync({ type: 'blob' }));
+};
 /* los clips se colocan por el número que lleva su nombre; si no lo llevan, por orden */
 function numOf(name) { const m = name.replace(/\.[^.]+$/, '').match(/\d+/g); return m ? +m[m.length - 1] : null; }
 $('#fExt').onchange = async e => {
@@ -3041,30 +3279,70 @@ function nivelaAudio(ch) {
   for (let k = 0; k < ch.length; k++) { const x = ch[k] * g; ch[k] = x > 0.985 ? 0.985 : x < -0.985 ? -0.985 : x; }
 }
 /* efectos de sonido sintetizados: «whoosh» en las transiciones y «pop» al entrar un texto */
-function whoosh(oac, t0) {
-  const d = 0.34, sr = oac.sampleRate, n = Math.floor(d * sr), buf = oac.createBuffer(1, n, sr), da = buf.getChannelData(0);
-  for (let k = 0; k < n; k++) da[k] = (Math.random() * 2 - 1);
-  const src = oac.createBufferSource(); src.buffer = buf;
-  const bp = oac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
-  bp.frequency.setValueAtTime(380, t0); bp.frequency.exponentialRampToValueAtTime(2600, t0 + d * 0.7);
-  const g = oac.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.09); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-  src.connect(bp); bp.connect(g); g.connect(oac.destination); src.start(t0); src.stop(t0 + d);
+/* ---------- efectos de sonido: todos se crean aquí, con osciladores y ruido (sin archivos ni licencias) ---------- */
+function ruido(oac, d) { const sr = oac.sampleRate, n = Math.max(1, Math.floor(d * sr)), b = oac.createBuffer(1, n, sr), x = b.getChannelData(0); for (let k = 0; k < n; k++) x[k] = Math.random() * 2 - 1; const s = oac.createBufferSource(); s.buffer = b; return s; }
+const env = (g, t0, pico, ataque, d) => { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(pico, t0 + ataque); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d); };
+/* «whoosh»: aire que pasa, para los cambios de escena */
+function whoosh(oac, out, t0, fuerte) {
+  const d = fuerte ? 0.5 : 0.34, src = ruido(oac, d), bp = oac.createBiquadFilter(), g = oac.createGain();
+  bp.type = 'bandpass'; bp.Q.value = 0.8; bp.frequency.setValueAtTime(fuerte ? 260 : 380, t0); bp.frequency.exponentialRampToValueAtTime(fuerte ? 3400 : 2600, t0 + d * 0.7);
+  env(g, t0, fuerte ? 0.2 : 0.14, d * 0.28, d); src.connect(bp); bp.connect(g); g.connect(out); src.start(t0); src.stop(t0 + d);
 }
-function pop(oac, t0) {
+/* «pop»: burbuja corta, para los textos que entran */
+function pop(oac, out, t0) {
   const o = oac.createOscillator(), g = oac.createGain(); o.type = 'sine';
   o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(880, t0 + 0.05);
-  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.1, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
-  o.connect(g); g.connect(oac.destination); o.start(t0); o.stop(t0 + 0.14);
+  env(g, t0, 0.1, 0.012, 0.12); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 0.14);
+}
+/* «subida»: ruido que sube de tono y de volumen hasta t1, antes de un rótulo de capítulo */
+function subida(oac, out, t1, d = 0.9) {
+  const t0 = Math.max(0, t1 - d); d = t1 - t0; if (d < 0.2) return;
+  const src = ruido(oac, d), bp = oac.createBiquadFilter(), g = oac.createGain(); bp.type = 'bandpass'; bp.Q.value = 1.4;
+  bp.frequency.setValueAtTime(350, t0); bp.frequency.exponentialRampToValueAtTime(4200, t1);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.13, t1 - 0.02); g.gain.linearRampToValueAtTime(0.0001, t1);
+  src.connect(bp); bp.connect(g); g.connect(out); src.start(t0); src.stop(t1);
+}
+/* «golpe»: impacto grave de tráiler, para los capítulos y el arranque de los shorts */
+function golpe(oac, out, t0, f = 1) {
+  const o = oac.createOscillator(), g = oac.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(120, t0); o.frequency.exponentialRampToValueAtTime(42, t0 + 0.5); env(g, t0, 0.38 * f, 0.008, 0.9);
+  o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 0.95);
+  const n = ruido(oac, 0.12), lp = oac.createBiquadFilter(), gn = oac.createGain(); lp.type = 'lowpass'; lp.frequency.value = 1800; env(gn, t0, 0.18 * f, 0.003, 0.11);
+  n.connect(lp); lp.connect(gn); gn.connect(out); n.start(t0); n.stop(t0 + 0.12);
+}
+/* «tic»: el contador de las cifras animadas */
+function tic(oac, out, t0) {
+  const o = oac.createOscillator(), g = oac.createGain(); o.type = 'triangle'; o.frequency.value = 2100; env(g, t0, 0.045, 0.002, 0.03);
+  o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 0.04);
+}
+/* «ding»: la cifra llega a su valor final */
+function ding(oac, out, t0) {
+  [[1320, 0.07], [1980, 0.035], [2640, 0.015]].forEach(([f, v]) => { const o = oac.createOscillator(), g = oac.createGain(); o.type = 'sine'; o.frequency.value = f; env(g, t0, v, 0.004, 0.75); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 0.8); });
 }
 function addSfx(oac, tl) {
-  let any = false;
-  tl.items.forEach((it, i) => { if (i === 0) return; const tr = it.e.trans || P.ajustes.trans || 'fundido'; if (tr === 'corte') return; if (it.start < 0.05 || it.start > tl.total - 0.05) return; whoosh(oac, it.start); any = true; });
-  (P.textos || []).forEach(x => { if (!x.texto || x.t0 < 0.05 || x.t0 > tl.total - 0.05) return; pop(oac, x.t0); any = true; });
+  const a = P.ajustes, out = oac.createGain(); out.gain.value = a.sfxVol == null ? 0.8 : a.sfxVol; out.connect(oac.destination);
+  const T = tl.total, dentro = t => t >= 0.02 && t <= T - 0.05; let any = false;
+  /* arranque de un short: un golpe suave para acompañar el gancho */
+  if (a.formato === 'v' && T > 3) { golpe(oac, out, 0.03, 0.6); any = true; }
+  tl.items.forEach((it, i) => {
+    const cap = a.capCard && it.e.capIni && it.e.cap && i > 0;
+    if (cap && dentro(it.start)) { subida(oac, out, it.start); golpe(oac, out, it.start); any = true; }
+    else if (i > 0) { const tr = it.e.trans || a.trans || 'fundido'; if (tr !== 'corte' && dentro(it.start)) { whoosh(oac, out, it.start, tr === 'zoom' || tr === 'deslizar'); any = true; } }
+    /* cifra animada: tics mientras cuenta (cada vez más espaciados, como el número) y un ding al llegar */
+    if (a.datos !== false && !it.e.sinDato) {
+      const d = datoDe(it.e.texto);
+      if (d) {
+        const ws = (it.caps || []).flatMap(c => c.words), w0 = ws[d.idx] ? ws[d.idx].t0 : 0.2, ini = it.start + Math.max(0, w0 - 0.25);
+        if (dentro(ini) && dentro(ini + 1.3)) { for (let k = 1; k < 10; k++) tic(oac, out, ini + 1.3 * (1 - Math.cbrt(1 - k / 10))); ding(oac, out, ini + 1.3); any = true; }
+      }
+    }
+  });
+  (P.textos || []).forEach(x => { if (!x.texto || !dentro(x.t0)) return; pop(oac, out, x.t0); any = true; });
   return any;
 }
 async function mixAudio(tl, rate) {
   const a = P.ajustes, music = (a.musica || 'no') !== 'no' && !(a.musica === 'propia' && !P.musica);
-  if ((a.voz === 'ninguna' && !music) || !tl.items.length) return null;
+  if ((a.voz === 'ninguna' && !music && !a.sfx) || !tl.items.length) return null;
   const len = Math.ceil(tl.total * rate) + rate;
   const oac = new OfflineAudioContext(1, len, rate);
   const vg = oac.createGain(); vg.gain.value = a.vozMute ? 0 : (a.vozVol == null ? 1 : a.vozVol);
