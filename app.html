@@ -297,6 +297,20 @@ dialog.wide{max-width:min(920px,94vw)}
       <ol id="colaList"></ol>
     </details>
   </section>
+  <section class="card auto" id="audioCard" style="margin-top:16px" aria-labelledby="audH">
+    <h2 id="audH" style="margin:0 0 4px">Empieza desde tu audio</h2>
+    <p class="lead" style="margin:0 0 14px">¿Ya tienes la narración grabada? Súbela: Tramaviva la escucha, la escribe y la corta en escenas al ritmo de tu voz. Después pones las imágenes y montas.</p>
+    <div class="auto-grid" style="grid-template-columns:2fr repeat(2,minmax(140px,1fr))">
+      <div><span class="f" style="display:block">Tu narración (MP3, WAV o M4A)</span><label class="btn" for="fAud">Elegir el audio</label><input type="file" id="fAud" accept="audio/*,.mp3,.wav,.m4a" hidden><span class="meta" id="audName" style="margin-left:8px"></span></div>
+      <div><label class="f" for="audDens">Cuántas imágenes</label><select id="audDens"><option value="muchas">Muchas · una cada 5-10 s</option><option value="equilibrado" selected>Equilibrado · una cada 7-15 s</option><option value="pocas">Pocas · una cada 10-22 s</option></select></div>
+      <div><label class="f" for="kGemini2">Tu llave de Gemini <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">(conseguirla)</a></label><input type="text" id="kGemini2" autocomplete="off" spellcheck="false" placeholder="Para escribir el audio"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="audIntenso" checked> Primer minuto intenso: escenas de 2 a 4 segundos para enganchar desde el principio</label>
+    <label class="chk"><input type="checkbox" id="audDet" checked> Palabras clave en grande justo cuando la voz las dice</label>
+    <p class="hint" style="margin:8px 0 0">Con tu llave de Gemini, la IA escribe lo que dices (unos céntimos por audio). Sin llave: pega abajo, en el cuadro del guion, el texto que leíste y Tramaviva lo coloca según las pausas de tu voz.</p>
+    <div class="row" style="margin-top:12px"><button class="btn or" id="bAud" type="button">Preparar desde el audio</button><span class="meta" id="audMsg" aria-live="polite"></span></div>
+    <div class="prog" id="audProg" hidden><div class="bar"><i></i></div><p></p></div>
+  </section>
   <p class="hint" style="margin:18px 0 8px">O hazlo paso a paso:</p>
   <div class="grid2">
     <div>
@@ -470,6 +484,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="datos"><div><strong>Datos animados</strong><span>Las cifras del guion (porcentajes, dinero, millones, años) aparecen en grande con un contador justo cuando la voz las dice.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="mov"><div><strong>Movimiento suave</strong><span>Zoom lento sobre cada imagen para que el vídeo no se vea estático.</span></div></label>
       <label class="choice" style="margin-top:10px"><input type="checkbox" id="autoIlus"><div><strong>Dibujos automáticos con IA</strong><span>Al crear el vídeo, la IA dibuja las escenas que no tengan foto, vídeo ni dibujo.</span></div></label>
+      <label class="choice" style="margin-top:10px"><input type="checkbox" id="detCard"><div><strong>Palabras clave en grande</strong><span>La palabra más llamativa de cada escena sale en grande justo cuando la voz la dice, con un golpe de sonido si tienes los efectos activados.</span></div></label>
       <label class="choice" style="margin-top:10px"><input type="checkbox" id="capCard"><div><strong>Rótulo de capítulo</strong><span>Muestra el nombre del capítulo al empezar cada uno.</span></div></label>
       <canvas id="stylePrev" width="640" height="360" style="width:100%;border-radius:10px;margin-top:16px;background:#000" aria-label="Vista previa del estilo"></canvas>
       <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn cy" id="bToEsc" type="button">Siguiente: escenas</button></div>
@@ -522,6 +537,7 @@ dialog.wide{max-width:min(920px,94vw)}
         <div><span class="f" style="display:block">Estilo (hasta 3)</span><div class="nref" data-nref="estilo"></div><label class="btn sm" for="fNrEs">Añadir</label><input type="file" id="fNrEs" data-tipo="estilo" accept="image/*" multiple hidden></div>
       </div>
       <p class="hint" style="margin:8px 0 0">Las referencias son opcionales: con ellas el personaje, los objetos y el estilo salen iguales en todas las escenas. Solo se dibujan las escenas que aún no tienen imagen; para cambiar una, usa «Dibujar otra vez» en su fila.</p>
+      <p class="meta" id="nanoCoste" style="margin:10px 0 0"></p>
       <div class="row" style="margin-top:12px"><button class="btn or" id="bNano" type="button">Dibujar las escenas</button><button class="btn" id="bNanoAll" type="button">Volver a dibujar todas</button><button class="btn sm" id="bNanoStop" type="button" hidden>Detener</button><button class="btn" id="bNanoZip" type="button">Descargar storyboard (.zip)</button><span class="meta" id="nanoMsg" aria-live="polite"></span></div>
     </div>
     <label for="extBloque" style="display:block;margin-top:12px;font-weight:600">Bloque de coherencia <span class="hint" style="font-weight:400">· se añade a cada prompt para que el estilo y el personaje no cambien</span></label>
@@ -923,7 +939,8 @@ function rebuildScenes(keepVisuals = true) {
   const parts = P.ajustes.desglose === 'tiempo' && P.ajustes.durTotal > 0 ? parseByTime(P.guion, targetScenes()) : parseScript(P.guion);
   P.escenas = parts.map(s => {
     const o = keepVisuals && old.get(s.texto);
-    return { id: o ? o.id : uid(), texto: s.texto, cap: s.cap, capIni: s.capIni, visual: o ? o.visual : { tipo: 'tarjeta' }, prompt: o ? o.prompt : '' };
+    const n = { id: o ? o.id : uid(), texto: s.texto, cap: s.cap, capIni: s.capIni, visual: o ? o.visual : { tipo: 'tarjeta' }, prompt: o ? o.prompt : '' };
+    if (o && isFinite(o.t0)) { n.t0 = o.t0; n.t1 = o.t1; } if (o && o.det) n.det = o.det; return n;
   });
   aplicarBusquedas();
 }
@@ -1004,8 +1021,13 @@ async function buildTimeline(onp, signal) {
     }
   } else if (a.voz === 'propia' && P.narracion) {
     const buf = await decodeOwn(); const total = buf.duration;
-    const lens = es.map(e => Math.max(8, e.texto.length)); const sum = lens.reduce((x, y) => x + y, 0);
-    es.forEach((e, i) => { const d = total * lens[i] / sum; items.push({ e, i, start: t, dur: d, speech: d * 0.96 }); t += d; });
+    if (es.length && es.every(e => isFinite(e.t0))) {
+      /* escenas que salen del audio: cada una dura de su inicio al inicio de la siguiente */
+      es.forEach((e, i) => { const st = i ? e.t0 : 0, en = i < es.length - 1 ? es[i + 1].t0 : total, d = Math.max(0.5, en - st); items.push({ e, i, start: t, dur: d, speech: Math.max(0.4, Math.min(d, (isFinite(e.t1) ? e.t1 : en) - st)) }); t += d; });
+    } else {
+      const lens = es.map(e => Math.max(8, e.texto.length)); const sum = lens.reduce((x, y) => x + y, 0);
+      es.forEach((e, i) => { const d = total * lens[i] / sum; items.push({ e, i, start: t, dur: d, speech: d * 0.96 }); t += d; });
+    }
   } else {
     const fixed = P.ajustes.desglose === 'tiempo' && P.ajustes.durTotal > 0 ? P.ajustes.segEscena : 0;
     es.forEach((e, i) => { const d = fixed || Math.max(3, words(e.texto).length / 2.6 + 1); items.push({ e, i, start: t, dur: d, speech: d - 0.6 }); t += d; });
@@ -1351,6 +1373,7 @@ function drawAt(ctx, W, H, tl, T) {
   if (P.ajustes.cineLook) { drawCineFx(ctx, W, H, T + (tl.base || 0)); drawChapterCine(ctx, W, H, it, t); } else drawChapter(ctx, W, H, it, t);
   if (P.ajustes.noticiero) drawNoticiero(ctx, W, H, it, t, T + (tl.base || 0));
   drawDato(ctx, W, H, it, t);
+  drawDeto(ctx, W, H, it, t);
   drawCaptions(ctx, W, H, it, t);
   drawTextos(ctx, W, H, T + (tl.base || 0));
   if (trialMin()) marcaPrueba(ctx, W, H);
@@ -1382,6 +1405,30 @@ function datoDe(text) {
   datoCache.set(text, d); return d;
 }
 const datoTexto = d => d ? (d.tipo === 'anio' ? String(d.valor) : fmtN(d.valor, d.dec)) + d.sufijo + (d.etiqueta ? ' · ' + d.etiqueta.toLowerCase() : '') : '';
+/* palabra clave: sale en grande cuando la voz la dice (no si ya hay una cifra animada en la escena) */
+const normW = w => String(w || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
+function detDe(e) {
+  if (e.det) return e.det;
+  const ws = words(e.texto).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(w => w.length >= 6 && !STOP.has(w.toLowerCase()));
+  return ws.sort((a, b) => b.length - a.length)[0] || '';
+}
+function detTiempo(it) {
+  const d = normW(detDe(it.e)); if (!d) return null;
+  for (const ch of (it.caps || [])) for (const w of ch.words) if (normW(w.w) === d) return { w: w.w.replace(/[^\p{L}\p{N}'-]/gu, ''), t0: w.t0 };
+  return null;
+}
+function drawDeto(ctx, W, H, it, t) {
+  const a = P.ajustes; if (!a.detonantes || a.subt === 'cinetico' || a.noticiero) return;
+  if (a.datos !== false && !it.e.sinDato && datoDe(it.e.texto)) return;
+  const d = detTiempo(it); if (!d) return; const age = t - d.t0; if (age < 0 || age > 1.1) return;
+  const m = Math.min(W, H), vert = H > W, k = Math.min(1, age / 0.18), out = Math.min(1, (1.1 - age) / 0.25);
+  const sc = 0.7 + 0.3 * (1 - Math.pow(1 - k, 3)) + 0.04 * Math.min(1, age);
+  const txt = d.w.toUpperCase(); let fs = Math.round(m * (vert ? 0.13 : 0.15));
+  ctx.save(); ctx.font = `900 ${fs}px Unbounded, system-ui, sans-serif`; const maxW = W * 0.86, tw = ctx.measureText(txt).width; if (tw > maxW) { fs = Math.floor(fs * maxW / tw); ctx.font = `900 ${fs}px Unbounded, system-ui, sans-serif`; }
+  ctx.globalAlpha = Math.max(0, Math.min(k, out)); ctx.translate(W / 2, H * (vert ? 0.4 : 0.44)); ctx.scale(sc, sc);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = fs * 0.25;
+  ctx.lineWidth = fs * 0.08; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = ST().hi || '#FF8A3D'; ctx.fillText(txt, 0, 0); ctx.restore();
+}
 function drawDato(ctx, W, H, it, t) {
   if (P.ajustes.datos === false || it.e.sinDato) return;
   const d = datoDe(it.e.texto); if (!d) return;
@@ -1891,6 +1938,99 @@ $('#bAuto').onclick = async () => {
   } finally { aiShort = false; $('#bAuto').disabled = false; $('#bAutoStop').hidden = true; }
 };
 
+/* ---------- empezar desde el audio: transcribir (Gemini) o alinear el guion por pausas ---------- */
+const DENS = { muchas: [5, 10], equilibrado: [7, 15], pocas: [10, 22] };
+let audFile = null;
+$('#fAud').onchange = e => { audFile = e.target.files[0] || null; $('#audName').textContent = audFile ? `${audFile.name} (${(audFile.size / 1048576).toFixed(1)} MB)` : ''; e.target.value = ''; };
+$('#kGemini2').oninput = e => setKey('gemini', e.target.value);
+/* energía cada 50 ms, para buscar las pausas */
+function energia(buf) {
+  const sr = buf.sampleRate, n = Math.floor(sr * 0.05), chs = [...Array(buf.numberOfChannels)].map((_, c) => buf.getChannelData(c)), out = new Float32Array(Math.ceil(buf.length / n));
+  for (let k = 0; k < out.length; k++) { let s = 0; const a = k * n, b = Math.min(buf.length, a + n); for (let i = a; i < b; i += 4) { let v = 0; for (const ch of chs) v += ch[i]; v /= chs.length; s += v * v; } out[k] = Math.sqrt(s / Math.max(1, (b - a) / 4)); }
+  return out;
+}
+/* lleva un instante al punto más silencioso cercano (±r segundos) */
+const pausaCerca = (en, t, r) => { const k0 = Math.max(0, Math.round((t - r) / 0.05)), k1 = Math.min(en.length - 1, Math.round((t + r) / 0.05)); let best = Math.round(t / 0.05), bv = Infinity; for (let k = k0; k <= k1; k++) { const v = en[k] + Math.abs(k * 0.05 - t) * 0.002; if (v < bv) { bv = v; best = k; } } return Math.max(0, best * 0.05); };
+/* trozo de audio en WAV mono de 16 kHz, para mandarlo a transcribir */
+function trozoWav(buf, t0, t1) {
+  const sr = 16000, n = Math.max(1, Math.floor((t1 - t0) * sr)), r = buf.sampleRate / sr, chs = [...Array(buf.numberOfChannels)].map((_, c) => buf.getChannelData(c));
+  const ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const j = Math.floor((t0 * sr + i) * r); let s = 0; for (const ch of chs) s += ch[j] || 0; s = Math.max(-1, Math.min(1, s / chs.length)); v.setInt16(44 + i * 2, s * 32767, true); }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+async function transcribirTrozo(blob, offset) {
+  const d = await gemCall({ model: GEM_TEXT, input: [{ type: 'text', text: 'Transcribe this narration audio exactly, in its original language, with correct punctuation. Split it into sentences. Answer ONLY with a JSON array, no other text: [{"start": seconds, "end": seconds, "text": "the sentence", "clave": "the single most striking word of the sentence, written exactly as in text, or empty"}]. Times are in seconds from the start of this audio.' }, { type: 'audio', mime_type: 'audio/wav', data: await blobB64(blob) }] });
+  const t = gemParts(d).filter(c => c.type === 'text' && c.text).map(c => c.text).join(''), m = t.match(/\[[\s\S]*\]/);
+  if (!m) throw Object.assign(new Error('vacio'), { code: 'http', detalle: 'La IA no devolvió la transcripción.' });
+  return JSON.parse(m[0]).map(x => ({ t0: +x.start + offset, t1: +x.end + offset, text: String(x.text || '').trim(), clave: String(x.clave || '').trim() })).filter(x => x.text && isFinite(x.t0));
+}
+/* sin IA: reparte las frases del guion según su longitud y las ajusta a las pausas reales */
+function alinearGuion(guion, buf, en) {
+  const fr = guion.replace(/\r/g, '').split('\n').filter(l => !/^\s*#/.test(l)).join(' ').match(SENT) || [];
+  const fs = fr.map(x => x.trim()).filter(Boolean); if (!fs.length) return [];
+  const tot = fs.reduce((s, x) => s + x.length, 0); let acc = 0, t0 = 0; const out = [];
+  fs.forEach((x, i) => { acc += x.length; let t1 = i === fs.length - 1 ? buf.duration : pausaCerca(en, buf.duration * acc / tot, 1.2); if (t1 <= t0 + 0.3) t1 = t0 + 0.3; out.push({ t0, t1, text: x, clave: '' }); t0 = t1; });
+  return out;
+}
+/* junta (o parte) frases en escenas del tamaño pedido; el primer minuto, más cortas si se pide */
+function frasesAEscenas(fr, dens, intenso) {
+  const [lo, hi] = DENS[dens] || DENS.equilibrado, esc = []; let cur = null;
+  const cierra = () => { if (cur) { esc.push(cur); cur = null; } };
+  for (const f of fr) {
+    const corto = intenso && f.t0 < 60, L = corto ? 2 : lo, Hh = corto ? 4 : hi;
+    if (corto && f.t1 - f.t0 > Hh) {
+      cierra(); const ws = words(f.text), np = Math.max(1, Math.round((f.t1 - f.t0) / 3)), per = Math.ceil(ws.length / np);
+      for (let k = 0; k < np && k * per < ws.length; k++) { const a = k * per, b = Math.min(ws.length, a + per), ta = f.t0 + (f.t1 - f.t0) * a / ws.length, tb = f.t0 + (f.t1 - f.t0) * b / ws.length, tx = ws.slice(a, b).join(' '); esc.push({ t0: ta, t1: tb, texto: tx, det: f.clave && normW(tx).includes(normW(f.clave)) ? f.clave : '' }); }
+      continue;
+    }
+    if (!cur) cur = { t0: f.t0, t1: f.t1, texto: f.text, det: f.clave };
+    else if (f.t1 - cur.t0 <= Hh || cur.t1 - cur.t0 < L) { cur.t1 = f.t1; cur.texto += ' ' + f.text; if (!cur.det) cur.det = f.clave; }
+    else { cierra(); cur = { t0: f.t0, t1: f.t1, texto: f.text, det: f.clave }; }
+    if (cur && cur.t1 - cur.t0 >= L) cierra();
+  }
+  cierra();
+  /* una última escena demasiado corta se une a la anterior */
+  const u = esc[esc.length - 1], pu = esc[esc.length - 2];
+  if (pu && u.t1 - u.t0 < (DENS[dens] || DENS.equilibrado)[0] * 0.6 && !(intenso && u.t0 < 60)) { pu.t1 = u.t1; pu.texto += ' ' + u.texto; if (!pu.det) pu.det = u.det; esc.pop(); }
+  return esc;
+}
+$('#bAud').onclick = async () => {
+  const msg = $('#audMsg'), pr = $('#audProg'), b = $('#bAud');
+  if (!audFile) { msg.textContent = 'Elige primero el audio de tu narración.'; return; }
+  const llave = !!getKey('gemini'), guion = $('#guion').value.trim();
+  if (!llave && !guion) { msg.textContent = 'Pon tu llave de Gemini para que la IA escriba el audio, o pega en el cuadro del guion el texto que leíste.'; return; }
+  if (P.escenas.length && !(await ask('¿Empezar desde este audio?', 'Las escenas actuales se sustituyen por las que salgan de tu narración.', 'Empezar'))) return;
+  b.disabled = true; msg.textContent = '';
+  try {
+    setProg(pr, 0.03, 'Leyendo el audio…');
+    const ac = new (window.AudioContext || window.webkitAudioContext)(); const buf = await ac.decodeAudioData(await audFile.arrayBuffer()); ac.close();
+    const en = energia(buf); let fr = [];
+    if (llave) {
+      /* trozos de unos 4 minutos, cortados en una pausa */
+      const cortes = [0]; while (buf.duration - cortes[cortes.length - 1] > 270) cortes.push(pausaCerca(en, cortes[cortes.length - 1] + 240, 15)); cortes.push(buf.duration);
+      for (let k = 0; k < cortes.length - 1; k++) {
+        setProg(pr, 0.08 + 0.8 * k / (cortes.length - 1), `Escribiendo lo que dices: parte ${k + 1} de ${cortes.length - 1}…`);
+        fr = fr.concat(await transcribirTrozo(trozoWav(buf, cortes[k], cortes[k + 1]), cortes[k]));
+      }
+      /* afina el principio de cada frase a la pausa real */
+      fr.forEach((f, i) => { if (i) { const t = pausaCerca(en, f.t0, 0.5); f.t0 = t; fr[i - 1].t1 = Math.min(fr[i - 1].t1, t); } });
+    } else { setProg(pr, 0.4, 'Colocando tu guion en las pausas de la voz…'); fr = alinearGuion(guion, buf, en); }
+    fr = fr.filter(f => f.t1 > f.t0 + 0.05).sort((x, y) => x.t0 - y.t0);
+    if (!fr.length) throw new Error('No se ha podido sacar ninguna frase del audio.');
+    const esc = frasesAEscenas(fr, $('#audDens').value, $('#audIntenso').checked);
+    P.escenas = esc.map(x => ({ id: uid(), texto: x.texto.trim(), cap: null, capIni: false, visual: { tipo: 'tarjeta' }, prompt: '', t0: x.t0, t1: x.t1, det: x.det || '' }));
+    P.guion = P.escenas.map(e => e.texto).join('\n\n'); $('#guion').value = P.guion; P.demo = false;
+    P.narracion = audFile; P.narracionGuion = P.guion; ownAudio = null;
+    const a = P.ajustes; a.voz = 'propia'; a.detonantes = $('#audDet').checked; a.desglose = 'frases';
+    if (P.titulo === 'Vídeo sin título') { P.titulo = audFile.name.replace(/\.[^.]+$/, '').slice(0, 90); $('#ptitle').value = P.titulo; }
+    selScene = 0; save(); syncVozUI(); gStats();
+    pr.hidden = true; msg.textContent = `Listo: ${P.escenas.length} escenas de ${fmtTime(buf.duration)}${llave ? '' : ' (colocadas por las pausas: revisa los cortes)'}.`;
+    toast('Escenas creadas desde tu audio. Ahora pon las imágenes.'); show('escenas');
+  } catch (e) { pr.hidden = true; msg.textContent = e && e.code ? gemErr(e) : (e && e.message) || 'No se pudo leer el audio.'; }
+  finally { b.disabled = false; }
+};
+
 /* ---------- cola: varios temas, uno detrás de otro ---------- */
 let colaOn = false, colaStop = false;
 $('#bColaStop').onclick = () => { colaStop = true; $('#colaMsg').textContent = 'La cola se parará al terminar el vídeo en curso.'; };
@@ -1933,6 +2073,7 @@ function syncVozUI() {
   $$('input[name=banco]').forEach(r => r.checked = r.value === (a.banco || 'videos'));
   $('#styles').innerHTML = Object.entries(STYLES).map(([k, st]) => `<label class="sty"><input type="radio" name="estilo" value="${k}"${k === a.estilo ? ' checked' : ''}><div class="sw">${[st.cards[0].bg, st.cards[0].a, st.cards[0].b, (st.cards[1] || st.cards[0]).bg].map(c => `<i style="background:${c}"></i>`).join('')}</div><b>${st.nombre}</b><span>${st.desc}</span></label>`).join('');
   $('#autoIlus').checked = a.autoIlus !== false;
+  $('#detCard').checked = !!a.detonantes;
   $('#album').checked = !!a.album; $('#noticiero').checked = !!a.noticiero; $('#canal').value = a.canal || ''; $('#canalBox').hidden = !a.noticiero; $('#cineLook').checked = !!a.cineLook; $('#retro').value = a.retro || ''; $('#retroCard').classList.toggle('on', !!a.retro); $('#datos').checked = a.datos !== false; $('#mov').checked = a.mov; $('#capCard').checked = a.capCard; $('#rate').value = a.rate; $('#rateV').textContent = String(a.rate.toFixed(2)).replace('.', ',');
   $('#vozTV').hidden = a.voz !== 'tv'; $('#vozPropia').hidden = a.voz !== 'propia'; $('#vozEscenas').hidden = a.voz !== 'escenas';
   $$('input[name=trans]').forEach(r => r.checked = r.value === (a.trans || 'fundido'));
@@ -2059,6 +2200,7 @@ $('#canal').oninput = e => { P.ajustes.canal = e.target.value; save(); drawStyle
 $('#retro').onchange = e => { P.ajustes.retro = e.target.value; $('#retroCard').classList.toggle('on', !!e.target.value); save(); drawStylePrev(); drawMonitor(); };
 $('#cineLook').onchange = e => { P.ajustes.cineLook = e.target.checked; save(); drawStylePrev(); drawMonitor(); };
 $('#capCard').onchange = e => { P.ajustes.capCard = e.target.checked; drawStylePrev(); save(); };
+$('#detCard').onchange = e => { P.ajustes.detonantes = e.target.checked; save(); };
 $('#rate').oninput = e => { P.ajustes.rate = +e.target.value; $('#rateV').textContent = (+e.target.value).toFixed(2).replace('.', ','); save(); };
 $('#fAudio').onchange = e => { const f = e.target.files[0]; if (!f) return; P.narracion = f; P.narracionGuion = P.guion; ownAudio = null; syncVozUI(); save(); toast('Narración cargada'); };
 $$('input[name=trans]').forEach(r => r.onchange = () => { P.ajustes.trans = r.value; save(); });
@@ -2872,7 +3014,7 @@ function renderExt() {
   const c = extCfg(); const t = EXT_TOOLS[c.tool] || EXT_TOOLS.flow;
   $('#extTool').value = c.tool; $('#extSeg').value = String(c.seg); $('#extLang').value = c.lang;
   const nano = c.tool === 'nano'; $('#nanoBox').hidden = !nano; $('#extSegL').hidden = nano; $('#extOpen').hidden = nano;
-  if (nano) { if (document.activeElement !== $('#kGemini')) $('#kGemini').value = getKey('gemini'); $('#nanoModel').value = c.gmodel; $('#nanoEstilo').value = c.estilo || ''; $('#nanoConc').value = c.conc; $('#nanoIni').value = c.ini; $('#nanoIni').max = Math.max(1, P.escenas.length); renderNanoRefs(); }
+  if (nano) { if (document.activeElement !== $('#kGemini')) $('#kGemini').value = getKey('gemini'); $('#nanoModel').value = c.gmodel; $('#nanoEstilo').value = c.estilo || ''; nanoCoste(); $('#nanoConc').value = c.conc; $('#nanoIni').value = c.ini; $('#nanoIni').max = Math.max(1, P.escenas.length); renderNanoRefs(); }
   $('#extOpen').href = t.url; $('#extTip').textContent = t.tip + (P.ajustes.formato === 'v' ? ' Pide formato vertical 9:16.' : '');
   if (document.activeElement !== $('#extBloque')) $('#extBloque').value = c.bloque || '';
   $('#bExtPj').hidden = !P.personaje;
@@ -2956,9 +3098,9 @@ function renderNanoRefs() {
 $$('#nanoBox input[type=file]').forEach(inp => inp.onchange = e => { const t = inp.dataset.tipo, R = nanoRefs(); R[t] = R[t].concat([...e.target.files].filter(f => /^image\//.test(f.type)).map(f => ({ id: uid(), blob: f }))).slice(0, NREF_MAX[t]); renderNanoRefs(); save(); e.target.value = ''; });
 $('#nanoBox').addEventListener('click', e => { const b = e.target.closest('[data-ndel]'); if (!b) return; const [t, k] = b.dataset.ndel.split(':'); nanoRefs()[t].splice(+k, 1); renderNanoRefs(); save(); });
 $('#kGemini').oninput = e => setKey('gemini', e.target.value);
-$('#nanoModel').onchange = e => { extCfg().gmodel = e.target.value; save(); };
+$('#nanoModel').onchange = e => { extCfg().gmodel = e.target.value; save(); nanoCoste(); };
 $('#nanoConc').onchange = e => { const v = Math.max(1, Math.min(4, Math.round(+e.target.value) || 2)); extCfg().conc = v; e.target.value = v; save(); };
-$('#nanoIni').onchange = e => { const v = Math.max(1, Math.min(Math.max(1, P.escenas.length), Math.round(+e.target.value) || 1)); extCfg().ini = v; e.target.value = v; save(); };
+$('#nanoIni').onchange = e => { const v = Math.max(1, Math.min(Math.max(1, P.escenas.length), Math.round(+e.target.value) || 1)); extCfg().ini = v; e.target.value = v; save(); nanoCoste(); };
 let nanoOn = false, nanoStop = false, nanoCtl = null;
 $('#bNanoStop').onclick = () => { nanoStop = true; $('#nanoMsg').textContent = 'Deteniendo: las escenas que ya se están dibujando terminan y se guardan.'; };
 async function nanoDraw(solo, lote) {
@@ -2997,6 +3139,14 @@ async function nanoDraw(solo, lote) {
   }
 }
 $('#bNano').onclick = () => nanoDraw();
+/* precio aproximado por imagen de 1K, en dólares (página de precios de Google, 03/12/2026) */
+const NANO_PRECIO = { 'gemini-nano-banana-2.1': 0.0336, 'gemini-3.1-flash-lite-image': 0.0336, 'gemini-3-pro-image': 0.134 };
+function nanoCoste() {
+  const el = $('#nanoCoste'); if (!el) return; const c = extCfg(), pr = NANO_PRECIO[c.gmodel] || 0.04;
+  const n = P.escenas.filter((e, i) => i >= (c.ini || 1) - 1 && e.visual.tipo === 'tarjeta').length, todas = P.escenas.filter((e, i) => i >= (c.ini || 1) - 1 && (e.visual.tipo === 'tarjeta' || e.nano)).length;
+  const f = x => x.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  el.textContent = P.escenas.length ? `Coste aproximado con tu llave: dibujar ${n} ${n === 1 ? 'escena vacía' : 'escenas vacías'} ≈ ${f(n * pr)} $; volver a dibujar todas (${todas}) ≈ ${f(todas * pr)} $. Lo cobra Google a tu llave.` : '';
+}
 /* estilos listos para usar: sustituyen el bloque de coherencia en todos los prompts */
 const NANO_ESTILOS = {
   acuarela: 'Soft watercolor illustration, visible paper texture, gentle washes of color, delicate ink outlines, warm natural light.',
@@ -3375,6 +3525,7 @@ function addSfx(oac, tl) {
       }
     }
   });
+  if (a.detonantes && a.subt !== 'cinetico') tl.items.forEach(it => { if (a.datos !== false && !it.e.sinDato && datoDe(it.e.texto)) return; const d = detTiempo(it); if (d && dentro(it.start + d.t0)) { golpe(oac, out, it.start + d.t0, 0.45); any = true; } });
   (P.textos || []).forEach(x => { if (!x.texto || !dentro(x.t0)) return; pop(oac, out, x.t0); any = true; });
   return any;
 }
