@@ -2915,13 +2915,14 @@ const GEM_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions',
 const NREF_MAX = { personaje: 4, objeto: 6, estilo: 3 };
 const nanoRefs = () => (P.nanoRefs = Object.assign({ personaje: [], objeto: [], estilo: [] }, P.nanoRefs || {}));
 const blobB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
-const gemErr = e => ({ nokey: 'Pega primero tu llave de Gemini.', badkey: 'Google no acepta la llave de Gemini. Revísala o crea otra en AI Studio.', limit: 'Google pide una pausa: has hecho muchos dibujos seguidos o se acabó tu cupo. Espera un poco.', net: 'No se pudo conectar con Google. Revisa tu conexión.', vacio: 'Google no devolvió ningún dibujo para esta escena (a veces lo bloquea su filtro). Cambia el prompt y prueba otra vez.', parado: 'Parado.' }[e && e.code] || `Google respondió con un error${e && e.detalle ? ': ' + e.detalle : ''}.`);
+const GEM_MSG = { nokey: 'Pega primero tu llave de Gemini.', badkey: 'Google no acepta la llave de Gemini. Revísala o crea otra en AI Studio.', limit: 'Google pide una pausa: has hecho muchos dibujos seguidos o se acabó tu cupo. Espera un poco.', sinplan: 'Tu llave no puede dibujar todavía: en el plan gratuito de Google los modelos de imagen tienen cupo cero. Activa la facturación de tu llave en Google AI Studio (Configurar facturación) y vuelve a probar.', net: 'No se pudo conectar con Google. Revisa tu conexión.', vacio: 'Google no devolvió ningún dibujo para esta escena (a veces lo bloquea su filtro). Cambia el prompt y prueba otra vez.', parado: 'Parado.' };
+const gemErr = e => { const c = e && e.code, base = GEM_MSG[c]; if (!base) return `Google respondió con un error${e && e.detalle ? ': ' + e.detalle : ''}.`; return (c === 'limit' || c === 'sinplan' || c === 'http') && e.detalle ? `${base} (Google dice: ${e.detalle})` : base; };
 async function gemCall(body, signal) {
   const key = getKey('gemini'); if (!key) throw Object.assign(new Error('nokey'), { code: 'nokey' });
   let r; try { r = await fetch(GEM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body), signal }); }
   catch (e) { throw Object.assign(new Error('net'), { code: signal && signal.aborted ? 'parado' : 'net' }); }
   let d = {}; try { d = await r.json(); } catch (e) { }
-  if (!r.ok) { const m = String((d.error && d.error.message) || ''); throw Object.assign(new Error(m || 'http ' + r.status), { code: r.status === 401 || r.status === 403 || /api key/i.test(m) ? 'badkey' : r.status === 429 ? 'limit' : 'http', detalle: m.slice(0, 160) }); }
+  if (!r.ok) { const m = String((d.error && d.error.message) || ''); throw Object.assign(new Error(m || 'http ' + r.status), { code: r.status === 401 || r.status === 403 || /api key/i.test(m) ? 'badkey' : r.status === 429 ? (/limit:\s*0\b|free.?tier|billing/i.test(m) ? 'sinplan' : 'limit') : 'http', detalle: m.slice(0, 220), espera: (m.match(/retry in ([\d.]+)\s*s/i) || [])[1] }); }
   return d;
 }
 /* la respuesta trae steps[] con content[] de tipo text o image; también los atajos output_text y output_image */
@@ -2978,9 +2979,11 @@ async function nanoDraw(solo) {
       msg.textContent = `Dibujando… ${ok + fail + 1} de ${total} (escena ${i + 1})`;
       try {
         if (!e.prompt) e.prompt = extFull(c, extTemplate(c, e, i));
-        const blob = await gemImage(nota + e.prompt, refs, aspect, c.gmodel, nanoCtl.signal);
+        let blob;
+        try { blob = await gemImage(nota + e.prompt, refs, aspect, c.gmodel, nanoCtl.signal); }
+        catch (er) { if (!(er && er.code === 'limit') || nanoStop) throw er; const w = Math.min(60, Math.ceil(+er.espera || 20)); for (let t = w; t > 0 && !nanoStop; t--) { msg.textContent = `Google pide una pausa: sigo en ${t} s (escena ${i + 1})`; await new Promise(r => setTimeout(r, 1000)); } blob = await gemImage(nota + e.prompt, refs, aspect, c.gmodel, nanoCtl.signal); }
         setImage(i, blob); e.nano = true; e.credito = 'Imagen creada con IA (Nano Banana, Google)'; ok++; save(); renderExt();
-      } catch (err) { fail++; err1 = err1 || err; if (['nokey', 'badkey', 'limit', 'net'].includes(err && err.code)) nanoStop = true; }
+      } catch (err) { fail++; err1 = err1 || err; if (['nokey', 'badkey', 'limit', 'sinplan', 'net'].includes(err && err.code)) nanoStop = true; }
     }
   };
   try { await Promise.all(Array.from({ length: conc }, trabajo)); }
