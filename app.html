@@ -2936,10 +2936,10 @@ async function gemText(prompt) { const d = await gemCall({ model: GEM_TEXT, inpu
 async function gemImage(prompt, refs, aspect, model, signal) {
   const input = [{ type: 'text', text: prompt }];
   for (const r of refs) input.push({ type: 'image', mime_type: r.type || 'image/png', data: await blobB64(r) });
-  const d = await gemCall({ model, input, response_format: { type: 'image', mime_type: 'image/png', aspect_ratio: aspect } }, signal);
+  const d = await gemCall({ model, input, response_format: { type: 'image', mime_type: 'image/jpeg', aspect_ratio: aspect } }, signal);
   const im = gemParts(d).find(c => c.type === 'image' && c.data); if (!im) throw Object.assign(new Error('vacio'), { code: 'vacio' });
   const bin = atob(im.data), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
-  return new Blob([u], { type: im.mime_type || 'image/png' });
+  return new Blob([u], { type: im.mime_type || 'image/jpeg' });
 }
 function renderNanoRefs() {
   const R = nanoRefs();
