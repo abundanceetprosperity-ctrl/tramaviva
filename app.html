@@ -59,7 +59,9 @@ button{cursor:pointer}
 .ext select,.ext textarea{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;font:inherit}
 .nano{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.nano .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nano input[type=text],.nano select,.nano input[type=number]{width:100%}
 .nref{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.nref figure{position:relative;margin:0}.nref img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.nref button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:12px;cursor:pointer}
-@media (max-width:760px){.nano .grid3{grid-template-columns:1fr}}
+.nano .grid3.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.nano .grid3.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.nano .grid3,.nano .grid3.g4{grid-template-columns:1fr}}
 .xrow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .xrow b{font-size:18px;padding-top:6px}
 .xrow textarea{width:100%;min-height:170px;font-size:15px;line-height:1.45}
@@ -508,7 +510,8 @@ dialog.wide{max-width:min(920px,94vw)}
       <p class="hint" style="margin:0 0 10px">Tramaviva dibuja cada escena con Nano Banana, la IA de imágenes de Google. Necesitas tu propia llave de Gemini, que es gratis: Google te cobra a ti cada dibujo, a tu nombre. Sin llave, elige «Google Flow» arriba: Tramaviva te prepara los prompts para pegarlos allí.</p>
       <label class="f" for="kGemini">Tu llave de Gemini · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">conseguirla gratis</a></label>
       <input type="text" id="kGemini" autocomplete="off" spellcheck="false" placeholder="Pégala aquí. Se guarda solo en este navegador y no va en las copias del proyecto.">
-      <div class="grid3" style="margin-top:10px">
+      <div class="grid3 g4" style="margin-top:10px">
+        <label>Estilo de los dibujos <select id="nanoEstilo"><option value="">Elige un estilo…</option><option value="plano">Plano de marca (el de ahora)</option><option value="acuarela">Acuarela</option><option value="comic">Cómic</option><option value="anime">Anime</option><option value="3d">3D de película de animación</option><option value="foto">Foto realista</option><option value="lapiz">Dibujo a lápiz</option><option value="oleo">Pintura al óleo</option><option value="papel">Papel recortado</option><option value="pixel">Pixel art</option></select></label>
         <label>Modelo <select id="nanoModel"><option value="gemini-nano-banana-2.1">Nano Banana 2.1 · unos 0,03 $ por dibujo</option><option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite · unos 0,03 $, más rápido</option><option value="gemini-3-pro-image">Nano Banana Pro · unos 0,13 $, más detalle</option></select></label>
         <label>Escenas a la vez <input type="number" id="nanoConc" min="1" max="4" value="2"></label>
         <label>Empezar en la escena <input type="number" id="nanoIni" min="1" value="1"></label>
@@ -519,7 +522,7 @@ dialog.wide{max-width:min(920px,94vw)}
         <div><span class="f" style="display:block">Estilo (hasta 3)</span><div class="nref" data-nref="estilo"></div><label class="btn sm" for="fNrEs">Añadir</label><input type="file" id="fNrEs" data-tipo="estilo" accept="image/*" multiple hidden></div>
       </div>
       <p class="hint" style="margin:8px 0 0">Las referencias son opcionales: con ellas el personaje, los objetos y el estilo salen iguales en todas las escenas. Solo se dibujan las escenas que aún no tienen imagen; para cambiar una, usa «Dibujar otra vez» en su fila.</p>
-      <div class="row" style="margin-top:12px"><button class="btn or" id="bNano" type="button">Dibujar las escenas</button><button class="btn sm" id="bNanoStop" type="button" hidden>Detener</button><button class="btn" id="bNanoZip" type="button">Descargar storyboard (.zip)</button><span class="meta" id="nanoMsg" aria-live="polite"></span></div>
+      <div class="row" style="margin-top:12px"><button class="btn or" id="bNano" type="button">Dibujar las escenas</button><button class="btn" id="bNanoAll" type="button">Volver a dibujar todas</button><button class="btn sm" id="bNanoStop" type="button" hidden>Detener</button><button class="btn" id="bNanoZip" type="button">Descargar storyboard (.zip)</button><span class="meta" id="nanoMsg" aria-live="polite"></span></div>
     </div>
     <label for="extBloque" style="display:block;margin-top:12px;font-weight:600">Bloque de coherencia <span class="hint" style="font-weight:400">· se añade a cada prompt para que el estilo y el personaje no cambien</span></label>
     <textarea id="extBloque" rows="4" style="width:100%" placeholder="Estilo visual, paleta y aspecto del protagonista. Si ya tienes una biblia visual, se parte de ella."></textarea>
@@ -2869,7 +2872,7 @@ function renderExt() {
   const c = extCfg(); const t = EXT_TOOLS[c.tool] || EXT_TOOLS.flow;
   $('#extTool').value = c.tool; $('#extSeg').value = String(c.seg); $('#extLang').value = c.lang;
   const nano = c.tool === 'nano'; $('#nanoBox').hidden = !nano; $('#extSegL').hidden = nano; $('#extOpen').hidden = nano;
-  if (nano) { if (document.activeElement !== $('#kGemini')) $('#kGemini').value = getKey('gemini'); $('#nanoModel').value = c.gmodel; $('#nanoConc').value = c.conc; $('#nanoIni').value = c.ini; $('#nanoIni').max = Math.max(1, P.escenas.length); renderNanoRefs(); }
+  if (nano) { if (document.activeElement !== $('#kGemini')) $('#kGemini').value = getKey('gemini'); $('#nanoModel').value = c.gmodel; $('#nanoEstilo').value = c.estilo || ''; $('#nanoConc').value = c.conc; $('#nanoIni').value = c.ini; $('#nanoIni').max = Math.max(1, P.escenas.length); renderNanoRefs(); }
   $('#extOpen').href = t.url; $('#extTip').textContent = t.tip + (P.ajustes.formato === 'v' ? ' Pide formato vertical 9:16.' : '');
   if (document.activeElement !== $('#extBloque')) $('#extBloque').value = c.bloque || '';
   $('#bExtPj').hidden = !P.personaje;
@@ -2958,7 +2961,7 @@ $('#nanoConc').onchange = e => { const v = Math.max(1, Math.min(4, Math.round(+e
 $('#nanoIni').onchange = e => { const v = Math.max(1, Math.min(Math.max(1, P.escenas.length), Math.round(+e.target.value) || 1)); extCfg().ini = v; e.target.value = v; save(); };
 let nanoOn = false, nanoStop = false, nanoCtl = null;
 $('#bNanoStop').onclick = () => { nanoStop = true; $('#nanoMsg').textContent = 'Deteniendo: las escenas que ya se están dibujando terminan y se guardan.'; };
-async function nanoDraw(solo) {
+async function nanoDraw(solo, lote) {
   if (nanoOn) return; const msg = $('#nanoMsg');
   if (!getKey('gemini')) { msg.textContent = gemErr({ code: 'nokey' }); $('#kGemini').focus(); return; }
   if (!P.escenas.length) { msg.textContent = 'Aún no hay escenas.'; return; }
@@ -2970,8 +2973,8 @@ async function nanoDraw(solo) {
   const R = nanoRefs(), pj = R.personaje.length ? R.personaje : (P.refs || []).slice(0, 4);
   const refs = [...pj, ...R.objeto, ...R.estilo].map(r => r.blob).slice(0, 13);
   const nota = refs.length ? `Reference images, in order: ${pj.length ? `the first ${pj.length} show the main character (keep exactly the same face, hair, clothes and proportions)` : ''}${R.objeto.length ? `${pj.length ? '; ' : ''}the next ${R.objeto.length} show objects or places that must look the same` : ''}${R.estilo.length ? `${pj.length || R.objeto.length ? '; ' : ''}the last ${R.estilo.length} show the art style to follow` : ''}.\n\n` : '';
-  const aspect = isV() ? '9:16' : '16:9', conc = solo ? 1 : Math.max(1, Math.min(4, c.conc || 2));
-  nanoOn = true; nanoStop = false; nanoCtl = new AbortController(); $('#bNano').disabled = true; $('#bNanoStop').hidden = !!solo;
+  const aspect = isV() ? '9:16' : '16:9', conc = solo && !lote ? 1 : Math.max(1, Math.min(4, c.conc || 2));
+  nanoOn = true; nanoStop = false; nanoCtl = new AbortController(); $('#bNano').disabled = true; $('#bNanoAll').disabled = true; $('#bNanoStop').hidden = !!solo && !lote;
   let ok = 0, fail = 0, err1 = null; const total = cola.length;
   const trabajo = async () => {
     while (cola.length && !nanoStop) {
@@ -2988,12 +2991,44 @@ async function nanoDraw(solo) {
   };
   try { await Promise.all(Array.from({ length: conc }, trabajo)); }
   finally {
-    nanoOn = false; $('#bNano').disabled = false; $('#bNanoStop').hidden = true; save(); renderStrip(); renderExt();
-    msg.textContent = `${ok} ${ok === 1 ? 'escena dibujada' : 'escenas dibujadas'}${fail ? `, ${fail} sin dibujo. ${gemErr(err1)}` : '.'}${cola.length && !solo ? ` Quedan ${cola.length} por dibujar.` : ''}`;
+    nanoOn = false; $('#bNano').disabled = false; $('#bNanoAll').disabled = false; $('#bNanoStop').hidden = true; save(); renderStrip(); renderExt();
+    msg.textContent = `${ok} ${ok === 1 ? 'escena dibujada' : 'escenas dibujadas'}${fail ? `, ${fail} sin dibujo. ${gemErr(err1)}` : '.'}${cola.length && (!solo || lote) ? ` Quedan ${cola.length} por dibujar.` : ''}`;
     if (ok) toast(msg.textContent);
   }
 }
 $('#bNano').onclick = () => nanoDraw();
+/* estilos listos para usar: sustituyen el bloque de coherencia en todos los prompts */
+const NANO_ESTILOS = {
+  acuarela: 'Soft watercolor illustration, visible paper texture, gentle washes of color, delicate ink outlines, warm natural light.',
+  comic: 'Bold comic book illustration, thick black ink outlines, halftone shading, vibrant saturated colors, dynamic composition.',
+  anime: 'Japanese anime style illustration, clean cel shading, expressive characters, detailed painted backgrounds, soft cinematic lighting.',
+  '3d': 'Stylized 3D animated feature film look, soft rounded shapes, expressive characters, warm cinematic lighting, shallow depth of field.',
+  foto: 'Photorealistic cinematic photograph, natural light, 35mm lens, shallow depth of field, realistic textures. Not an illustration.',
+  lapiz: 'Detailed graphite pencil sketch on cream paper, cross-hatching and soft shading, hand-drawn look, monochrome.',
+  oleo: 'Classical oil painting on canvas, visible brush strokes, rich deep colors, dramatic chiaroscuro lighting.',
+  papel: 'Cut paper collage illustration, layered paper shapes with soft drop shadows, textured craft paper, playful colors.',
+  pixel: 'Detailed 16-bit pixel art, limited color palette, crisp pixels, retro video game look.'
+};
+/* cambia el bloque de coherencia y lo actualiza dentro de cada prompt ya escrito */
+function nanoBloque(nuevo) {
+  const c = extCfg(), viejo = (c.bloque || '').trim(); nuevo = nuevo.trim(); if (nuevo === viejo) return;
+  for (const e of P.escenas) {
+    if (!e.prompt) continue;
+    if (viejo && e.prompt.startsWith(viejo)) e.prompt = (nuevo + e.prompt.slice(viejo.length)).trim();
+    else if (nuevo) e.prompt = nuevo + '\n\n' + e.prompt;
+  }
+  c.bloque = nuevo; $('#extBloque').value = nuevo; save(); renderExt();
+}
+$('#nanoEstilo').onchange = e => { const v = e.target.value; if (!v) return; nanoBloque(v === 'plano' ? extBloqueBase() : NANO_ESTILOS[v]); extCfg().estilo = v; save(); $('#nanoMsg').textContent = 'Estilo cambiado en todos los prompts. Pulsa «Volver a dibujar todas» para aplicarlo a las escenas ya dibujadas.'; };
+/* si se edita el bloque a mano, al salir del cuadro se aplica a todos los prompts */
+$('#extBloque').addEventListener('focus', e => { e.target.dataset.antes = extCfg().bloque || ''; });
+$('#extBloque').addEventListener('change', e => { const c = extCfg(), nuevo = e.target.value; c.bloque = e.target.dataset.antes || ''; nanoBloque(nuevo); });
+$('#bNanoAll').onclick = async () => {
+  const c = extCfg(), L = P.escenas.map((e, i) => i).filter(i => i >= (c.ini || 1) - 1 && (P.escenas[i].visual.tipo === 'tarjeta' || P.escenas[i].nano));
+  if (!L.length) { $('#nanoMsg').textContent = 'No hay escenas dibujadas con Nano Banana ni escenas vacías desde esa escena.'; return; }
+  if (!(await ask('¿Volver a dibujar todas?', `Se dibujan de nuevo ${L.length} escenas (las hechas con Nano Banana y las vacías). Tus fotos y vídeos no se tocan. Google cobra cada dibujo a tu llave.`, 'Dibujar'))) return;
+  nanoDraw(L, true);
+};
 /* storyboard: escena_001.png + escena_001_prompt.txt, como la herramienta de Flow */
 $('#bNanoZip').onclick = async () => {
   const L = P.escenas.map((e, i) => [e, i]).filter(([e]) => e.visual.tipo === 'imagen' && e.visual.blob);
