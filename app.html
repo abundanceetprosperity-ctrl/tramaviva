@@ -506,9 +506,12 @@ dialog.wide{max-width:min(920px,94vw)}
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="album"><div><strong>Álbum de viaje</strong><span>Cada foto cae como una polaroid sobre una mesa de madera, con el sitio escrito a mano; las anteriores quedan debajo. Ideal para viajes.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="noticiero"><div><strong>Noticiero</strong><span>Titular abajo (el capítulo o el título del vídeo), cinta de noticias que se desliza y el nombre de tu canal en la esquina.</span></div></label>
       <div id="canalBox" style="margin-top:6px"><label class="f" for="canal">Nombre del canal (opcional)</label><input type="text" id="canal" maxlength="24" placeholder="Por ejemplo: Mundo al día" style="width:100%;margin-top:4px"></div>
+      <div class="choice" id="dibCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="dibujo"><strong>Dibujo animado</strong></label><span style="display:block">Cada escena se dibuja delante del espectador: una mano con rotulador en la pizarra blanca, tiza en la pizarra verde, acuarela que se pinta a pinceladas o pixel art de 16 bits. Funciona con fotos, vídeos y dibujos.</span>
+        <select id="dibujo" style="margin-top:8px;width:100%"><option value="">Ninguno</option><option value="pizarra">Pizarra blanca · una mano lo dibuja con rotulador</option><option value="tiza">Pizarra de tiza · trazo a trazo</option><option value="acuarela">Acuarela · se pinta a pinceladas</option><option value="pixel">Pixel retro · 16 bits</option></select></div></div>
       <div class="choice" id="retroCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="retro"><strong>Look retro</strong></label><span style="display:block">Aspecto de cinta VHS de los 90 o de película Super 8 casera: color gastado, grano y rayas. Se puede combinar con Noticiero.</span>
         <select id="retro" style="margin-top:8px;width:100%"><option value="">Ninguno</option><option value="vhs">VHS · cinta de vídeo de los 90</option><option value="s8">Super 8 · película casera antigua</option></select></div></div>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="cineLook"><div><strong>Documental de cine</strong><span>Barras negras de cine (en horizontal), grano de película, color cálido, viñeta, fundidos más lentos y títulos de capítulo sobrios.</span></div></label>
+      <label class="choice" style="margin-top:8px"><input type="checkbox" id="infog"><div><strong>Cifras como gráfico</strong><span>Los porcentajes llenan un círculo, los años avanzan por una línea del tiempo, las cantidades pequeñas salen como iconos y el dinero como monedas que se apilan. Necesita «Datos animados».</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="datos"><div><strong>Datos animados</strong><span>Las cifras del guion (porcentajes, dinero, millones, años) aparecen en grande con un contador justo cuando la voz las dice.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="mov"><div><strong>Movimiento suave</strong><span>Zoom lento sobre cada imagen para que el vídeo no se vea estático.</span></div></label>
       <label class="choice" style="margin-top:10px"><input type="checkbox" id="autoIlus"><div><strong>Dibujos automáticos con IA</strong><span>Al crear el vídeo, la IA dibuja las escenas que no tengan foto, vídeo ni dibujo.</span></div></label>
@@ -662,6 +665,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <label title="Mueve la imagen si el zoom corta una cabeza o lo importante">Encuadre: mostrar más de<input type="range" id="fxEncY" min="-100" max="100" step="5" style="width:110px" aria-label="Encuadre vertical: arriba o abajo"><small style="display:flex;justify-content:space-between;color:#9aa0c8;font-size:10px"><span>arriba</span><span>abajo</span></small></label>
       <label>Izquierda / derecha<input type="range" id="fxEncX" min="-100" max="100" step="5" style="width:110px" aria-label="Encuadre horizontal"></label>
       <label>Ampliar<select id="fxEncZ"><option value="1">100 %</option><option value="1.15">115 %</option><option value="1.3">130 %</option><option value="1.5">150 %</option><option value="1.8">180 %</option></select></label>
+      <label>Dibujo animado<select id="fxDib"><option value="auto">El del vídeo</option><option value="no">Sin dibujo en esta escena</option></select></label>
       <label>Dato animado<select id="fxDato"><option value="auto">Mostrar</option><option value="no">No mostrar</option></select></label>
       <button class="btn sm" type="button" id="fxAll" title="Copia la transición, el zoom y el filtro de esta escena a todas las demás">Aplicar a todas</button>
     </div>
@@ -1169,7 +1173,7 @@ function drawCard(ctx, W, H, e, i, t, mov, noText) {
   const drift = mov ? t * 8 : 0;
   ctx.fillStyle = c.a; ctx.beginPath(); ctx.arc(W * 0.86 - drift, H * 0.18, m * 0.32, 0, 7); ctx.fill();
   ctx.fillStyle = c.b; ctx.beginPath(); ctx.arc(W * 0.1 + drift * 0.6, H * 0.92, m * 0.22, 0, 7); ctx.fill();
-  if (st.stripes !== false) { ctx.save(); ctx.globalAlpha = 0.18; ctx.strokeStyle = c.fg; ctx.lineWidth = m * 0.012;
+  if (st.stripes !== false && !dibRaw) { ctx.save(); ctx.globalAlpha = 0.18; ctx.strokeStyle = c.fg; ctx.lineWidth = m * 0.012;
   for (let k = -6; k < 14; k++) { const x = k * m * 0.09 + (drift % (m * 0.09)); ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + H * 0.6, 0); ctx.stroke(); }
   ctx.restore(); }
   if (noText) return;
@@ -1242,8 +1246,135 @@ function drawLayers(ctx, W, H, lay, t, dur, i, mov, speech) {
     ctx.drawImage(L.img, 0, 0, lay.w, lay.h); ctx.restore();
   });
 }
+/* ---------- dibujo animado: pizarra, tiza, acuarela y pixel (código propio, sin IA de vídeo) ---------- */
+let dibRaw = false, pixC = null;
+const dibCache = new Map(), dibTmp = {};
+const dibCv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const dibCl = x => Math.max(0, Math.min(1, x)), dibEo = x => 1 - Math.pow(1 - dibCl(x), 3);
+function dibDe(e) { const a = P.ajustes; if (!a.dibujo || a.album || (e.fx && e.fx.dibujo === 'no')) return ''; return a.dibujo; }
+const dibDur = it => Math.max(1.4, Math.min(4, (it.dur || 4) * 0.6));
+function dibPrep(e, i, W, H, md) {
+  const img = e.visual.tipo !== 'tarjeta' ? getVisual(e) : null; if (e.visual.tipo !== 'tarjeta' && !img) return null;
+  const key = md + '|' + e.id + '|' + W + 'x' + H, f = e.fx || {}, sig = [e.cap || '', P.ajustes.estilo || '', f.encX, f.encY, f.encZ, f.filtro, e.visual.ver || 0].join('|');
+  const c0 = dibCache.get(key); if (c0 && c0.img === img && c0.sig === sig) { dibCache.delete(key); dibCache.set(key, c0); return c0; }
+  const base = dibCv(W, H); dibRaw = true; try { drawSceneBase(base.getContext('2d'), W, H, { e, i, dur: 4, final: true }, 0, false); } finally { dibRaw = false; }
+  const w = Math.max(32, Math.round(W / 2)), h = Math.max(18, Math.round(H / 2)), col = dibCv(w, h), cx = col.getContext('2d'); cx.drawImage(base, 0, 0, w, h);
+  let px; try { px = cx.getImageData(0, 0, w, h); } catch (er) { return null; }
+  const d = px.data, n = w * h, L = new Float32Array(n), B = new Float32Array(n), ink = new Float32Array(n), edge = new Float32Array(n);
+  for (let k = 0; k < n; k++) L[k] = (d[k * 4] * 0.299 + d[k * 4 + 1] * 0.587 + d[k * 4 + 2] * 0.114) / 255;
+  /* fondo oscuro (tarjetas, noche): se invierte para que el papel siga siendo el fondo */
+  if (md !== 'acuarela') { let mu = 0; for (let k = 0; k < n; k++) mu += L[k]; if (mu / n < 0.45) for (let k = 0; k < n; k++) L[k] = 1 - L[k]; }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let t = 0, c = 0; for (let dy = -1; dy <= 1; dy++) { const yy = y + dy; if (yy < 0 || yy >= h) continue; for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= w) continue; t += L[yy * w + xx]; c++; } } B[y * w + x] = t / c; }
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const k = y * w + x;
+    const gx = B[k - w + 1] + 2 * B[k + 1] + B[k + w + 1] - B[k - w - 1] - 2 * B[k - 1] - B[k + w - 1], gy = B[k + w - 1] + 2 * B[k + w] + B[k + w + 1] - B[k - w - 1] - 2 * B[k - w] - B[k - w + 1];
+    const e1 = dibCl((Math.hypot(gx, gy) - 0.12) * 3.2), sh = Math.max(0, 0.5 - B[k]) * 0.9 * (((x + y) % 5) < 2 ? 1 : 0.12); edge[k] = e1; ink[k] = Math.min(1, e1 + sh); }
+  const sk = dibCv(w, h), bg = dibCv(w, h), so = sk.getContext('2d').createImageData(w, h), bo = bg.getContext('2d').createImageData(w, h), o = so.data, b = bo.data;
+  for (let k = 0; k < n; k++) { const q = k * 4, r = Math.random(); let pr, pg, pb;
+    if (md === 'tiza') { const v = (r - 0.5) * 10; pr = 36 + v; pg = 60 + v; pb = 50 + v; const a = ink[k] * (0.65 + 0.35 * Math.random()); o[q] = pr + (236 - pr) * a; o[q + 1] = pg + (238 - pg) * a; o[q + 2] = pb + (230 - pb) * a; }
+    else if (md === 'acuarela') { pr = 247 - r * 10; pg = 242 - r * 10; pb = 231 - r * 10; const dk = 1 - edge[k] * 0.3;
+      o[q] = (255 - (255 - d[q]) * 0.78) * dk * pr / 255; o[q + 1] = (255 - (255 - d[q + 1]) * 0.78) * dk * pg / 255; o[q + 2] = (255 - (255 - d[q + 2]) * 0.78) * dk * pb / 255; }
+    else { pr = 250 - r * 6; pg = 250 - r * 6; pb = 247 - r * 6; const a = ink[k]; o[q] = pr + (28 - pr) * a; o[q + 1] = pg + (30 - pg) * a; o[q + 2] = pb + (40 - pb) * a; }
+    b[q] = pr; b[q + 1] = pg; b[q + 2] = pb; o[q + 3] = b[q + 3] = 255; }
+  sk.getContext('2d').putImageData(so, 0, 0); bg.getContext('2d').putImageData(bo, 0, 0);
+  /* orden del trazo: casillas con tinta, recorridas de vecina en vecina desde arriba a la izquierda */
+  const cs = Math.max(4, Math.round(Math.min(w, h) / 13)), cells = [];
+  for (let y0 = 0; y0 < h; y0 += cs) for (let x0 = 0; x0 < w; x0 += cs) { let t = 0, c = 0; for (let y = y0; y < Math.min(h, y0 + cs); y++) for (let x = x0; x < Math.min(w, x0 + cs); x++) { t += ink[y * w + x]; c++; } if (t / c > 0.05) cells.push({ x: (x0 + cs / 2) * W / w, y: (y0 + cs / 2) * H / h }); }
+  if (!cells.length) cells.push({ x: W / 2, y: H / 2 });
+  const ord = [], left = cells.slice(); let cur = left.reduce((a, q) => q.x + q.y < a.x + a.y ? q : a, left[0]);
+  while (left.length) { const j = left.indexOf(cur); left.splice(j, 1); ord.push(cur); if (!left.length) break; let bi = 0, bd = 1e18; for (let k = 0; k < left.length; k++) { const dd = (left[k].x - cur.x) ** 2 + (left[k].y - cur.y) ** 2; if (dd < bd) { bd = dd; bi = k; } } cur = left[bi]; }
+  const out = { img, sig, sk, bg, col, cells: ord, cs: cs * W / w };
+  dibCache.set(key, out); while (dibCache.size > 12) dibCache.delete(dibCache.keys().next().value);
+  return out;
+}
+/* la mano con el rotulador (o la tiza) y el pincel de la acuarela, dibujados con formas */
+function manoDib(ctx, x, y, s, md) {
+  ctx.save(); ctx.translate(x, y); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = s * 0.06; ctx.shadowOffsetX = s * 0.03; ctx.shadowOffsetY = s * 0.04;
+  if (md === 'acuarela') { ctx.rotate(-0.5);
+    ctx.fillStyle = '#7a4a2a'; roundRect(ctx, -s * 0.018, s * 0.2, s * 0.036, s * 0.6, s * 0.018); ctx.fill();
+    ctx.fillStyle = '#c9ccd2'; ctx.fillRect(-s * 0.024, s * 0.1, s * 0.048, s * 0.11);
+    ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.moveTo(-s * 0.024, s * 0.1); ctx.quadraticCurveTo(-s * 0.02, s * 0.02, 0, 0); ctx.quadraticCurveTo(s * 0.02, s * 0.02, s * 0.024, s * 0.1); ctx.closePath(); ctx.fill();
+    ctx.restore(); return; }
+  ctx.rotate(-0.62);
+  if (md === 'tiza') { ctx.fillStyle = '#f4f2ea'; roundRect(ctx, -s * 0.03, 0, s * 0.06, s * 0.24, s * 0.02); ctx.fill(); }
+  else { ctx.fillStyle = '#1d2130'; ctx.beginPath(); ctx.moveTo(-s * 0.012, 0); ctx.lineTo(s * 0.012, 0); ctx.lineTo(s * 0.04, s * 0.09); ctx.lineTo(-s * 0.04, s * 0.09); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e9ecf2'; roundRect(ctx, -s * 0.045, s * 0.09, s * 0.09, s * 0.5, s * 0.02); ctx.fill(); ctx.fillStyle = '#1d2130'; ctx.fillRect(-s * 0.045, s * 0.48, s * 0.09, s * 0.1); }
+  ctx.fillStyle = '#3b4a6b'; ctx.fillRect(-s * 0.13, s * 0.6, s * 0.34, s * 1.2);
+  ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.fillStyle = '#f0c4a1'; ctx.strokeStyle = '#c48f6c'; ctx.lineWidth = Math.max(1, s * 0.006);
+  const el = (a, b, rx, ry, ro) => { ctx.beginPath(); ctx.ellipse(a, b, rx, ry, ro, 0, 7); ctx.fill(); ctx.stroke(); };
+  el(s * 0.03, s * 0.44, s * 0.16, s * 0.2, 0.1); el(s * 0.09, s * 0.25, s * 0.04, s * 0.1, -0.35); el(-s * 0.05, s * 0.22, s * 0.045, s * 0.12, 0.05); el(-s * 0.1, s * 0.33, s * 0.042, s * 0.1, 0.25);
+  ctx.restore();
+}
+function dibTemp(W, H, k) { const id = k + W + 'x' + H; if (!dibTmp[id]) { for (const z in dibTmp) if (z.startsWith(k)) delete dibTmp[z]; dibTmp[id] = dibCv(W, H); } return dibTmp[id]; }
+function drawDibujo(ctx, W, H, it, t, md) {
+  if (md === 'pixel') return drawPixel(ctx, W, H, it, t);
+  const c = dibPrep(it.e, it.i || 0, W, H, md); if (!c) return false;
+  const D = dibDur(it), p = it.final ? 1 : dibCl(t / D), m = Math.min(W, H);
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(c.bg, 0, 0, W, H);
+  let hx = null, hy = null;
+  if (md === 'acuarela') {
+    if (p >= 1) ctx.drawImage(c.sk, 0, 0, W, H);
+    else { const mk = dibTemp(W, H, 'm'), mx = mk.getContext('2d'), tp = dibTemp(W, H, 't'), tx = tp.getContext('2d'), nb = 6, bh = H / nb, sp = 1 / (nb + 1.5), len = 2.5 * sp, sd = hsh(String(it.e.id)) % 100;
+      mx.clearRect(0, 0, W, H); mx.lineCap = 'round'; mx.lineJoin = 'round'; mx.strokeStyle = '#000';
+      for (let b = 0; b < nb; b++) { const pb = dibCl((p - b * sp) / len); if (pb <= 0) continue; const izq = b % 2 === 0, yb = (b + 0.5) * bh, xe = -W * 0.05 + W * 1.1 * pb;
+        for (const [wd, al] of [[1.6, 0.35], [1.3, 1]]) { mx.globalAlpha = al; mx.lineWidth = bh * wd; mx.beginPath();
+          for (let x = -W * 0.05; x <= xe + 1; x += W / 40) { const X = izq ? x : W - x, Y = yb + Math.sin(x / W * 6 + sd + b) * bh * 0.18; if (x === -W * 0.05) mx.moveTo(X, Y); else mx.lineTo(X, Y); } mx.stroke(); }
+        if (pb < 1) { hx = izq ? xe : W - xe; hy = yb + Math.sin(xe / W * 6 + sd + b) * bh * 0.18; } }
+      mx.globalAlpha = 1; tx.clearRect(0, 0, W, H); tx.globalCompositeOperation = 'source-over'; tx.drawImage(c.sk, 0, 0, W, H); tx.globalCompositeOperation = 'destination-in'; tx.drawImage(mk, 0, 0); tx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(tp, 0, 0); }
+  } else {
+    const N = c.cells.length, k = p * N, r = c.cs * 0.95;
+    if (p >= 1) ctx.drawImage(c.sk, 0, 0, W, H);
+    else { ctx.save(); ctx.beginPath(); const full = Math.floor(k);
+      for (let j = 0; j < full; j++) { const q = c.cells[j]; ctx.moveTo(q.x + r, q.y); ctx.arc(q.x, q.y, r, 0, 7); }
+      if (full < N) { const q = c.cells[full], rr = r * (k - full); if (rr > 0.5) { ctx.moveTo(q.x + rr, q.y); ctx.arc(q.x, q.y, rr, 0, 7); } }
+      ctx.clip(); ctx.drawImage(c.sk, 0, 0, W, H); ctx.restore();
+      const j = Math.min(N - 1, Math.floor(k)), q0 = c.cells[j], q1 = c.cells[Math.min(N - 1, j + 1)], fr = k - Math.floor(k);
+      hx = q0.x + (q1.x - q0.x) * fr + Math.sin(t * 38) * c.cs * 0.35; hy = q0.y + (q1.y - q0.y) * fr + Math.cos(t * 29) * c.cs * 0.25; }
+    if (md === 'pizarra') { const f = it.final ? 1 : dibCl((t - D) / 0.7); if (f > 0) { ctx.globalAlpha = 0.35 * f; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(c.col, 0, 0, W, H); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; } }
+  }
+  if (!it.final) { const sal = dibCl((t - D) / 0.45);
+    if (hx == null && sal < 1) { const q = md === 'acuarela' ? { x: W * 0.95, y: H * 0.9 } : c.cells[c.cells.length - 1]; hx = q.x; hy = q.y; }
+    if (hx != null && sal < 1) { const ent = dibEo(t / 0.3); hx = W * 1.15 + (hx - W * 1.15) * ent + sal * W * 0.6; hy = H * 1.2 + (hy - H * 1.2) * ent + sal * H * 0.7; manoDib(ctx, hx, hy, m * 0.55, md); } }
+  ctx.restore(); return true;
+}
+/* pixel retro: la escena se dibuja en pequeño, con pocos colores, y se amplía sin suavizar */
+function drawPixel(ctx, W, H, it, t) {
+  const pw = H > W ? 108 : 192, intro = it.final ? 1 : dibCl(t / 0.45), cw = Math.max(12, Math.round(pw * (0.12 + 0.88 * intro * intro))), ch = Math.max(7, Math.round(cw * H / W));
+  if (!pixC) pixC = document.createElement('canvas'); if (pixC.width !== cw || pixC.height !== ch) { pixC.width = cw; pixC.height = ch; }
+  const x = pixC.getContext('2d'); x.save(); x.scale(cw / W, ch / H); dibRaw = true; try { drawSceneBase(x, W, H, it, t, false); } finally { dibRaw = false; } x.restore();
+  try { const im = x.getImageData(0, 0, cw, ch), d = im.data; for (let k = 0; k < d.length; k += 4) { const bay = ((k >> 2) % 2 + ((k >> 2) / cw | 0) % 2 * 2) * 6 - 9; d[k] = Math.round((d[k] + bay) / 51) * 51; d[k + 1] = Math.round((d[k + 1] + bay) / 51) * 51; d[k + 2] = Math.round((d[k + 2] + bay) / 51) * 51; } x.putImageData(im, 0, 0); } catch (er) { }
+  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(pixC, 0, 0, W, H); ctx.fillStyle = 'rgba(0,0,0,.13)'; const rh = H / ch;
+  for (let r = 1; r < ch; r++) ctx.fillRect(0, r * rh - Math.max(1, rh * 0.18), W, Math.max(1, rh * 0.18)); ctx.restore(); return true;
+}
+/* cifras como gráfico: círculo, línea del tiempo, iconos, monedas o columna */
+function drawInfo(ctx, W, H, d, v, txt, acc, al, age) {
+  const m = Math.min(W, H), vert = H > W, cy = H * (vert ? 0.4 : 0.43), F = 'Unbounded, system-ui, sans-serif', G = 'Figtree, system-ui, sans-serif';
+  ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = 'rgba(8,10,20,.84)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const etq = (y) => { if (!d.etiqueta) return; ctx.font = `700 ${m * 0.04}px ${G}`; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(d.etiqueta.split('').join(' '), W / 2, y); };
+  if (d.tipo === 'pct') { const R = m * 0.19, lw = R * 0.26; ctx.lineCap = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 7); ctx.stroke();
+    ctx.strokeStyle = acc; ctx.beginPath(); ctx.arc(W / 2, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, Math.max(0.002, v / 100))); ctx.stroke();
+    let fs = R * 0.6; ctx.font = `800 ${fs}px ${F}`; while (ctx.measureText(txt + '%').width > R * 1.5 && fs > 10) { fs *= 0.9; ctx.font = `800 ${fs}px ${F}`; } ctx.fillStyle = '#fff'; ctx.fillText(txt + '%', W / 2, cy); etq(cy + R + lw + m * 0.05);
+  } else if (d.tipo === 'anio') { const x0 = W * 0.12, x1 = W * 0.88, y = cy + m * 0.12, span = Math.max(1, d.valor - d.desde), xp = x0 + (x1 - x0) * dibCl((v - d.desde) / span);
+    ctx.lineCap = 'round'; ctx.lineWidth = m * 0.012; ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.strokeStyle = acc; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xp, y); ctx.stroke();
+    ctx.font = `700 ${m * 0.032}px ${G}`; ctx.fillStyle = 'rgba(255,255,255,.7)';
+    for (let yr = Math.ceil(d.desde / 10) * 10; yr <= d.valor; yr += 10) { const xx = x0 + (x1 - x0) * (yr - d.desde) / span; ctx.fillRect(xx - 1, y + m * 0.02, 2, m * 0.025); ctx.fillText(String(yr), xx, y + m * 0.08); }
+    ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(xp, y, m * 0.028, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(xp, y, m * 0.012, 0, 7); ctx.fill();
+    ctx.font = `800 ${m * 0.16}px ${F}`; ctx.fillText(txt, Math.max(W * 0.22, Math.min(W * 0.78, xp)), y - m * 0.16);
+  } else if (d.tipo === 'num' && Number.isInteger(d.valor) && d.valor <= 24) { const n = d.valor, fila = Math.min(n, 12), filas = Math.ceil(n / fila), sz = Math.min(W * 0.8 / fila, m * 0.11), vis = Math.round(v);
+    const yA = cy - (filas - 1) * sz * 0.65; for (let k = 0; k < n; k++) { const f = Math.floor(k / fila), enF = Math.min(fila, n - f * fila), xx = W / 2 + ((k % fila) - (enF - 1) / 2) * sz, yy = yA + f * sz * 1.3, on = k < vis, pop = on ? 1 + 0.25 * Math.max(0, 1 - (v - k) * 3) : 1;
+      ctx.save(); ctx.translate(xx, yy); ctx.scale(pop, pop); ctx.fillStyle = on ? acc : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(0, -sz * 0.22, sz * 0.15, 0, 7); ctx.fill(); roundRect(ctx, -sz * 0.24, -sz * 0.02, sz * 0.48, sz * 0.42, sz * 0.18); ctx.fill(); ctx.restore(); }
+    ctx.font = `800 ${m * 0.09}px ${F}`; ctx.fillStyle = '#fff'; ctx.fillText(txt, W / 2, yA - sz * 0.95); etq(yA + (filas - 1) * sz * 1.3 + sz * 0.75);
+  } else if (d.tipo === 'dinero') { const nc = Math.max(1, Math.round(14 * dibEo(age / 1.3))), cw = m * 0.16, chh = cw * 0.22, base = cy + m * 0.2;
+    for (let k = 0; k < nc; k++) { const yy = base - k * chh * 0.75, xx = W / 2 + Math.sin(k * 1.7) * cw * 0.05; ctx.fillStyle = '#b8860b'; ctx.beginPath(); ctx.ellipse(xx, yy + chh * 0.18, cw / 2, chh / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = k === nc - 1 ? '#ffd34d' : '#f2c230'; ctx.beginPath(); ctx.ellipse(xx, yy, cw / 2, chh / 2, 0, 0, 7); ctx.fill(); }
+    let fs = m * 0.12; ctx.font = `800 ${fs}px ${F}`; const tt = txt + d.sufijo; while (ctx.measureText(tt).width > W * 0.86 && fs > 10) { fs *= 0.9; ctx.font = `800 ${fs}px ${F}`; } ctx.fillStyle = '#fff'; ctx.fillText(tt, W / 2, base - nc * chh * 0.75 - fs * 0.8); etq(base + chh * 2.2);
+  } else { const bw = m * 0.16, bhM = m * 0.42, base = cy + m * 0.22, hh = bhM * dibEo(age / 1.3);
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(W / 2 - bw * 1.6, base, bw * 3.2, Math.max(2, m * 0.006)); ctx.fillStyle = acc; roundRect(ctx, W / 2 - bw / 2, base - hh, bw, hh, bw * 0.12); ctx.fill();
+    let fs = m * 0.12; ctx.font = `800 ${fs}px ${F}`; const tt = txt + d.sufijo; while (ctx.measureText(tt).width > W * 0.86 && fs > 10) { fs *= 0.9; ctx.font = `800 ${fs}px ${F}`; } ctx.fillStyle = '#fff'; ctx.fillText(tt, W / 2, base - hh - fs * 0.75); etq(base + m * 0.06); }
+  ctx.restore();
+}
 function drawSceneBase(ctx, W, H, it, t, noText) {
   if (P.ajustes.album) { drawAlbum(ctx, W, H, it, t); return; }
+  if (!dibRaw) { const md = dibDe(it.e); if (md && drawDibujo(ctx, W, H, it, t, md)) return; }
   const e = it.e, a = P.ajustes, img = e.visual.tipo !== 'tarjeta' ? getVisual(e) : null;
   const lay = img && getLayers(e);
   if (lay) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); drawLayers(ctx, W, H, lay, t, it.dur, it.i, a.mov, it.speech == null ? it.dur : it.speech); }
@@ -1511,6 +1642,7 @@ function drawDato(ctx, W, H, it, t) {
   const al = cl(age / 0.35) * cl((fin - t) / 0.3), k = eo(age / 1.3), v = d.desde + (d.valor - d.desde) * k;
   const txt = d.tipo === 'anio' ? String(Math.round(v)) : fmtN(v, d.dec);
   const acc = ST().hi || '#FF8A3D';
+  if (P.ajustes.infog) { drawInfo(ctx, W, H, d, v, txt, acc, al, age); return; }
   ctx.save(); ctx.globalAlpha = al;
   const g = ctx.createRadialGradient(W / 2, H * 0.42, m * 0.05, W / 2, H * 0.42, Math.max(W, H) * 0.6); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.18)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const pop = 1 + 0.06 * Math.sin(Math.PI * cl((age - 1.3) / 0.3)), sc = (0.85 + 0.15 * eo(age / 0.35)) * pop;
@@ -2238,7 +2370,7 @@ function syncVozUI() {
   $$('input[name=banco]').forEach(r => r.checked = r.value === (a.banco || 'videos'));
   $('#styles').innerHTML = Object.entries(STYLES).map(([k, st]) => `<label class="sty"><input type="radio" name="estilo" value="${k}"${k === a.estilo ? ' checked' : ''}><div class="sw">${[st.cards[0].bg, st.cards[0].a, st.cards[0].b, (st.cards[1] || st.cards[0]).bg].map(c => `<i style="background:${c}"></i>`).join('')}</div><b>${st.nombre}</b><span>${st.desc}</span></label>`).join('');
   $('#autoIlus').checked = a.autoIlus !== false;
-  $('#detCard').checked = !!a.detonantes; syncMarcaUI();
+  $('#detCard').checked = !!a.detonantes; syncMarcaUI(); $('#dibujo').value = a.dibujo || ''; $('#dibCard').classList.toggle('on', !!a.dibujo); $('#infog').checked = !!a.infog;
   $('#album').checked = !!a.album; $('#noticiero').checked = !!a.noticiero; $('#canal').value = a.canal || ''; $('#canalBox').hidden = !a.noticiero; $('#cineLook').checked = !!a.cineLook; $('#retro').value = a.retro || ''; $('#retroCard').classList.toggle('on', !!a.retro); $('#datos').checked = a.datos !== false; $('#mov').checked = a.mov; $('#capCard').checked = a.capCard; $('#rate').value = a.rate; $('#rateV').textContent = String(a.rate.toFixed(2)).replace('.', ',');
   $('#vozTV').hidden = a.voz !== 'tv'; $('#vozPropia').hidden = a.voz !== 'propia'; $('#vozEscenas').hidden = a.voz !== 'escenas';
   $$('input[name=trans]').forEach(r => r.checked = r.value === (a.trans || 'fundido'));
@@ -2253,7 +2385,7 @@ function syncVozUI() {
   syncMusUI(); if (typeof renderPerf === 'function') renderPerf(); if ($('#lookDet') && $('#lookDet').open) renderLooks();
 }
 /* ---------- perfiles de canal ---------- */
-const PERF_KEYS = ['voz', 'vozLang', 'rate', 'formato', 'subt', 'mov', 'capCard', 'estilo', 'trans', 'musica', 'musMood', 'musVol', 'musDuck', 'sfx', 'sfxVol', 'detonantes', 'album', 'noticiero', 'canal', 'cineLook', 'retro', 'datos', 'autoIlus', 'logo', 'logoPos', 'logoTam', 'logoOp', 'subsAuto', 'subsTxt', 'thEst', 'thCol', 'vozClara', 'nivelar', 'canalTono'];
+const PERF_KEYS = ['voz', 'vozLang', 'rate', 'formato', 'subt', 'mov', 'capCard', 'estilo', 'trans', 'musica', 'musMood', 'musVol', 'musDuck', 'sfx', 'sfxVol', 'detonantes', 'album', 'noticiero', 'canal', 'cineLook', 'retro', 'datos', 'autoIlus', 'logo', 'logoPos', 'logoTam', 'logoOp', 'subsAuto', 'subsTxt', 'thEst', 'thCol', 'vozClara', 'nivelar', 'canalTono', 'dibujo', 'infog'];
 const perfiles = () => { try { return JSON.parse(localStorage.getItem('tv-perfiles') || '{}'); } catch (e) { return {}; } };
 function perfilesSet(o) { try { localStorage.setItem('tv-perfiles', JSON.stringify(o)); return true; } catch (e) { toast('No cabe el perfil: prueba con un logo más pequeño.'); return false; } }
 function perfilActivo() { const n = localStorage.getItem('tv-perfil-act'), o = perfiles(); return n && o[n] ? o[n] : null; }
@@ -2287,13 +2419,19 @@ const LOOKS = [
   { id: 'noti', nom: 'Noticiero', desc: 'Titular y cinta de noticias', aj: { cineLook: false, retro: '', album: false, noticiero: true } },
   { id: 'album', nom: 'Álbum de viaje', desc: 'Polaroids sobre la mesa', aj: { cineLook: false, retro: '', album: true, noticiero: false } }
 ];
+LOOKS.forEach(l => { if (!('dibujo' in l.aj)) l.aj.dibujo = ''; });
+LOOKS.push(
+  { id: 'pizarra', nom: 'Pizarra blanca', desc: 'Una mano lo dibuja con rotulador', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pizarra' } },
+  { id: 'tiza', nom: 'Pizarra de tiza', desc: 'Trazo a trazo, en verde', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'tiza' } },
+  { id: 'acuarela', nom: 'Acuarela', desc: 'Se pinta a pinceladas', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'acuarela' } },
+  { id: 'pixel', nom: 'Pixel retro', desc: 'Videojuego de 16 bits', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pixel' } });
 async function renderLooks() {
   const g = $('#lookGal'), v = P.ajustes.formato === 'v', cw = v ? 180 : 320, ch = v ? 320 : 180;
   g.innerHTML = LOOKS.map(l => `<button type="button" class="btn" data-look="${l.id}" style="display:block;padding:6px;text-align:left;height:auto;white-space:normal"><canvas width="${cw}" height="${ch}" style="width:100%;border-radius:8px;background:#000;display:block"></canvas><b style="display:block;margin-top:6px">${l.nom}</b><small style="color:var(--muted)">${l.desc}</small></button>`).join('');
   await fontsReady(); const e = P.escenas[0] || { id: 'x', texto: 'Así se vería tu vídeo con este look.', cap: P.titulo || 'Tu vídeo', capIni: true, visual: { tipo: 'tarjeta' } };
   if (e.visual.tipo !== 'tarjeta') try { await prepVisual(e); } catch (er) { }
   const it = { e, i: 0, start: 0, dur: 6, speech: 5.5, final: true }; it.caps = captionChunks(e.texto, 5.5);
-  const guard = {}; for (const k of ['cineLook', 'retro', 'album', 'noticiero', 'subsAuto']) guard[k] = P.ajustes[k];
+  const guard = {}; for (const k of ['cineLook', 'retro', 'album', 'noticiero', 'subsAuto', 'dibujo']) guard[k] = P.ajustes[k];
   try { $$('#lookGal [data-look]').forEach(b => { const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj, { subsAuto: false }); const c = b.querySelector('canvas'); drawAt(c.getContext('2d'), c.width, c.height, { items: [it] }, 2.2); }); }
   finally { Object.assign(P.ajustes, guard); }
 }
@@ -2301,7 +2439,7 @@ $('#lookDet').addEventListener('toggle', () => { if ($('#lookDet').open) renderL
 $('#lookGal').onclick = e => { const b = e.target.closest('[data-look]'); if (!b) return; const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj); save(); syncVozUI(); drawStylePrev(); toast(`Look «${l.nom}» aplicado`); };
 /* ---------- aprende de un canal: títulos y miniaturas que pega el usuario ---------- */
 let acMins = [], acRec = null;
-const AC_LOOK = { normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje' };
+const AC_LOOK = { pizarra: 'Pizarra blanca', tiza: 'Pizarra de tiza', acuarela: 'Acuarela', pixel: 'Pixel retro', normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje' };
 const AC_TH = { clasico: 'Clásico', impacto: 'Impacto', documental: 'Documental', panel: 'Panel de color' };
 const AC_MUS = { calma: 'Tranquila', luz: 'Inspiradora', noche: 'Misterio', fiesta: 'Alegre' };
 const AC_SUB = { karaoke: 'Palabra a palabra', grande: 'Grandes', cinetico: 'Texto cinético' };
@@ -2354,7 +2492,7 @@ Responde SOLO con un JSON válido, sin texto alrededor, con estas claves:
 {"resumen":"de qué va el canal y qué lo hace funcionar, en 1-2 frases",
 "tono":"cómo narra: ritmo, gancho, forma de hablar, en 2 frases, como instrucciones para quien escribe el guion",
 "formula":"la fórmula de sus títulos en una frase, con un ejemplo inventado",
-"look":"uno de: normal, cine, vhs, s8, noti, album",
+"look":"uno de: normal, cine, vhs, s8, noti, album, pizarra, tiza, acuarela, pixel (pizarra para explicaciones y tutoriales)",
 "miniatura":"uno de: clasico, impacto, documental, panel",
 "color":"color principal de sus miniaturas en #rrggbb, o vacío si no hay miniaturas",
 "musica":"una de: calma, luz, noche, fiesta",
@@ -2524,6 +2662,8 @@ $('#album').onchange = e => { P.ajustes.album = e.target.checked; save(); drawSt
 $('#noticiero').onchange = e => { P.ajustes.noticiero = e.target.checked; $('#canalBox').hidden = !e.target.checked; save(); drawStylePrev(); drawMonitor(); };
 $('#canal').oninput = e => { P.ajustes.canal = e.target.value; save(); drawStylePrev(); };
 $('#retro').onchange = e => { P.ajustes.retro = e.target.value; $('#retroCard').classList.toggle('on', !!e.target.value); save(); drawStylePrev(); drawMonitor(); };
+$('#dibujo').onchange = e => { P.ajustes.dibujo = e.target.value; $('#dibCard').classList.toggle('on', !!e.target.value); save(); drawStylePrev(); drawMonitor(); };
+$('#infog').onchange = e => { P.ajustes.infog = e.target.checked; if (e.target.checked && P.ajustes.datos === false) { P.ajustes.datos = true; $('#datos').checked = true; } save(); drawStylePrev(); drawMonitor(); };
 $('#cineLook').onchange = e => { P.ajustes.cineLook = e.target.checked; save(); drawStylePrev(); drawMonitor(); };
 $('#capCard').onchange = e => { P.ajustes.capCard = e.target.checked; drawStylePrev(); save(); };
 $('#detCard').onchange = e => { P.ajustes.detonantes = e.target.checked; save(); };
@@ -2819,6 +2959,7 @@ function fxSync() {
   $('#fxTrans').value = e.trans || ''; $('#fxTrans').disabled = selScene === 0;
   $('#fxZoom').value = fx.zoom || 'auto'; $('#fxFil').value = fx.filtro || 'ninguno';
   $('#fxVel').value = String(fx.vel || 1); $('#fxVel').disabled = e.visual.tipo !== 'video';
+  $('#fxDib').value = fx.dibujo || 'auto'; $('#fxDib').disabled = !P.ajustes.dibujo;
   $('#fxEncY').value = fx.encY || 0; $('#fxEncX').value = fx.encX || 0; $('#fxEncZ').value = String(fx.encZ || 1); ['fxEncY', 'fxEncX', 'fxEncZ'].forEach(id => $('#' + id).disabled = e.visual.tipo === 'tarjeta');
   const dd = datoDe(e.texto), off = P.ajustes.datos === false; $('#fxDato').value = e.sinDato ? 'no' : 'auto'; $('#fxDato').disabled = !dd || off;
   $('#fxDato').options[0].textContent = off ? 'Desactivados (paso 2)' : dd ? 'Mostrar: ' + datoTexto(dd).slice(0, 34) : 'No hay cifras';
@@ -2832,7 +2973,7 @@ function fxRedraw(i) {
 $('#tlFx').addEventListener('input', ev => {
   const e = P.escenas[selScene]; if (!e || ev.target.id === 'fxAll') return;
   const fx = e.fx = e.fx || {}; fx.zoom = $('#fxZoom').value; fx.filtro = $('#fxFil').value; fx.vel = +$('#fxVel').value || 1; e.sinDato = $('#fxDato').value === 'no';
-  fx.encY = +$('#fxEncY').value || 0; fx.encX = +$('#fxEncX').value || 0; fx.encZ = +$('#fxEncZ').value || 1;
+  fx.dibujo = $('#fxDib').value; fx.encY = +$('#fxEncY').value || 0; fx.encX = +$('#fxEncX').value || 0; fx.encZ = +$('#fxEncZ').value || 1;
   if (selScene > 0) e.trans = $('#fxTrans').value;
   save(); fxRedraw(selScene); if (ev.target.id === 'fxTrans') renderTimeline();
 });
@@ -3821,6 +3962,14 @@ function whoosh(oac, out, t0, fuerte) {
   env(g, t0, fuerte ? 0.2 : 0.14, d * 0.28, d); src.connect(bp); bp.connect(g); g.connect(out); src.start(t0); src.stop(t0 + d);
 }
 /* «pop»: burbuja corta, para los textos que entran */
+/* «rotulador»: roce de rotulador, tiza o pincel mientras se dibuja */
+function roce(oac, out, t0, d, md) {
+  const src = ruido(oac, d), bp = oac.createBiquadFilter(), g = oac.createGain(), fr = md === 'acuarela' ? 700 : md === 'tiza' ? 1800 : 2800, vol = md === 'acuarela' ? 0.05 : 0.07;
+  bp.type = 'bandpass'; bp.Q.value = 1.6; bp.frequency.value = fr; const nk = Math.max(4, Math.round(d * 14)), cur = new Float32Array(nk);
+  for (let k = 0; k < nk; k++) cur[k] = (k === 0 || k === nk - 1) ? 0.0001 : vol * (0.25 + 0.75 * Math.random());
+  g.gain.setValueCurveAtTime(cur, t0, d); src.connect(bp); bp.connect(g); g.connect(out); src.start(t0); src.stop(t0 + d);
+}
+function bip(oac, out, t0) { const o = oac.createOscillator(), g = oac.createGain(); o.type = 'square'; o.frequency.setValueAtTime(660, t0); o.frequency.setValueAtTime(990, t0 + 0.06); env(g, t0, 0.05, 0.005, 0.16); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 0.18); }
 function pop(oac, out, t0) {
   const o = oac.createOscillator(), g = oac.createGain(); o.type = 'sine';
   o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(880, t0 + 0.05);
@@ -3870,6 +4019,7 @@ function addSfx(oac, tl) {
     }
   });
   if (a.detonantes && a.subt !== 'cinetico') tl.items.forEach(it => { if (a.datos !== false && !it.e.sinDato && datoDe(it.e.texto)) return; const d = detTiempo(it); if (d && dentro(it.start + d.t0)) { golpe(oac, out, it.start + d.t0, 0.45); any = true; } });
+  tl.items.forEach(it => { const md = dibDe(it.e); if (!md || !dentro(it.start + 0.05)) return; if (md === 'pixel') bip(oac, out, it.start + 0.02); else { const d = Math.min(dibDur(it), T - it.start - 0.1); if (d > 0.3) roce(oac, out, it.start + 0.1, d, md); } any = true; });
   (P.textos || []).forEach(x => { if (!x.texto || !dentro(x.t0)) return; pop(oac, out, x.t0); if (x.estilo === 'subs' && dentro(x.t0 + 1.62)) { tic(oac, out, x.t0 + 1.5); ding(oac, out, x.t0 + 1.62); } any = true; });
   if (a.subsAuto && tl.items.length > 1) for (const t0 of subsMomentos(T)) if (dentro(t0 + 1.62)) { tic(oac, out, t0 + 1.5); ding(oac, out, t0 + 1.62); any = true; }
   return any;
