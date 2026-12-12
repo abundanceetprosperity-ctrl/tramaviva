@@ -20,7 +20,8 @@ Web de Eugeni para crear vídeos de YouTube a partir de un guion: escenas, voz, 
 ### Dónde están los looks en `app.html`
 
 - `LOOKS`: lista de looks de la galería (cada uno pone valores en `P.ajustes`).
-- `drawSceneBase()`: decide cómo se dibuja cada escena (`album` → `drawAlbum`, `collage` → `drawCollage`, dibujo animado, foto o tarjeta).
+- `drawSceneBase()`: decide cómo se dibuja cada escena (`album` → `drawAlbum`, `collage` → `drawCollage`, dibujo animado → `drawDibujo`, foto o tarjeta).
+- Dibujo animado (`P.ajustes.dibujo`, selector `#dibujo`): `pizarra`, `tiza`, `acuarela`, `pixel` y `archivo` (→ `drawArchivo`). Se puede quitar por escena con `e.fx.dibujo = 'no'`. No se aplica si está activo `album` o `collage`.
 - `drawAt()`: compone el fotograma (transición, subtítulos, capítulo, datos, marca).
 - `PERF_KEYS`: ajustes que se guardan en los perfiles. `AC_LOOK` y `acReglas()`: elección automática de look.
 
@@ -45,15 +46,26 @@ No se usa HyperFrames dentro de la web (necesitaría un servidor). Se ha recread
 - Paleta de la skill: tinta #1a1a1a, amarillo #FFE619, azules #66CFFF / #58BCEC (texto pequeño #3E87A8), grises #F2F2F2 / #8d9399, papel #fbfaf8.
 - En modo collage no se dibuja el recuadro de «datos animados» para años (lo sustituye el sello) ni la tarjeta de capítulo.
 
+## Formato «Collage de archivo» (dibujo animado `archivo`)
+
+Origen: el PDF del usuario «ANIMACIONES ESTILO VOX compartido youtube.docx.pdf» (un sistema de prompts por fases para vídeos de collage de prensa de archivo con IA de imagen y de vídeo). Es otro estilo distinto del «Collage explicativo»: blanco y negro, sepia y un solo rojo.
+
+- `drawArchivo()` + `colPrep()`: papel de periódico envejecido con columnas y diagrama técnico, la escena en semitono (puntos de imprenta, leve fuera de registro) recortada a tijera, papel sepia rasgado detrás, dos cintas, etiqueta a máquina (`colTextos`: título corto o palabras clave), sello rojo con el año del guion o «ARCHIVO», e hilo rojo entre alfileres.
+- Montaje en stop-motion a 12 fps durante el 70 % de la escena (`colDur`) y luego «cartel vivo» con micromovimiento. Sonido de papel sintetizado: `papelSfx()`.
+- Las fotos no se invierten; solo las tarjetas oscuras.
+- También: tono de guion «Documental de archivo» (`TONO_ARCHIVO`: apertura con fecha, lugar y acción; frases sobrias; solo datos verificables; sin rayas largas; cierre concreto) y estilo de imagen IA `NANO_ESTILOS.archivo` (bloque de estilo del PDF).
+- Look de la galería con id `archivo`. Sin el nombre de Vox en la interfaz.
+
 ## Ideas pendientes
 
 - Búsqueda de imágenes históricas en Wikimedia Commons (gratis, su API admite CORS con `origin=*`) dentro de la ventana de búsqueda, con el crédito de cada imagen.
 - Guion con IA con la estructura de la skill: familiar → pista (persona y fecha) → historia → objeto → mecanismo → segundo impulso → tesis → cierre que repite el inicio.
 - Versión larga (5–20 min) por capítulos.
-- Probar una exportación completa a MP4 con el look collage.
+- Probar una exportación completa a MP4 con el look collage y con el collage de archivo.
 - Si algún día se usa HyperFrames de verdad para clientes de pago: hace falta servidor (p. ej. VPS) y la IA que escribe escenas cuesta por uso; el precio por vídeo debe cubrirlo.
 
 ## Historial
 
 - 2026-12-12 · (chat) Análisis del reel, búsqueda de la skill y cambio `7abccbd`: look «Collage explicativo», fuente Archivo Black (`fonts/OFL-ArchivoBlack.txt`), créditos en el README. Probado con fotogramas en horizontal y vertical; sin exportar aún un MP4 completo.
 - 2026-12-12 · (chat) Añadidos este `CLAUDE.md` y la copia de referencia de la skill en `skills/vox-explainer/`.
+- 2026-12-12 · (Code) Look «Collage de archivo» (dibujo animado `archivo`), tono de guion «Documental de archivo» y estilo de imagen IA «Collage de archivo», a partir del PDF de animaciones de collage. `git pull` del cambio `7abccbd` y fusión con él: los dos collages conviven. Mi modo se renombró de `collage` a `archivo` para no chocar con `drawCollage`, y los looks de dibujo ponen `collage: false`. Probado con fotogramas (horizontal, vertical, tarjeta) y con las 17 pruebas automáticas. Sin exportar aún un MP4 completo. Copia de antes del pull en `copias-tramaviva/tramaviva-github-antes-pull-1212` (fuera del repositorio) y en `git stash`.
