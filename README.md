@@ -7,7 +7,7 @@ Es una web estática: no necesita servidor ni base de datos. Los proyectos se gu
 ## Qué hace
 
 1. **Guion**: escribes o pegas el guion. Las líneas que empiezan por `##` son capítulos. Tramaviva lo parte en escenas por frases o por tiempo.
-2. **Voz y estilo**: voz Tramaviva en español o inglés (se genera en el navegador), tu propia narración o tu voz escena por escena. Música de fondo compuesta en el navegador o tu canción, con bajada automática bajo la voz. Formato horizontal o vertical, subtítulos y siete estilos visuales.
+2. **Voz y estilo**: voz Tramaviva en español o inglés (se genera en el navegador), tu propia narración o tu voz escena por escena. Música de fondo compuesta en el navegador o tu canción, con bajada automática bajo la voz. Formato horizontal o vertical, subtítulos y varios looks visuales, entre ellos «Collage explicativo»: fotos recortadas en papel rasgado, círculo amarillo, titulares con subrayado que se pinta, sello con el año y página de periódico de fondo.
 3. **Escenas**: busca y coloca fotos o vídeos de **Pexels** y **Pixabay** sin salir de la app (con el crédito del autor), sube tus archivos o un ZIP numerado de Flow, añade, une, ordena y revisa escenas.
 4. **Exportar**: crea el vídeo MP4 en tu ordenador y descarga el paquete de YouTube.
 
@@ -52,6 +52,8 @@ y abre http://localhost:8765
 - Voces «carlfm» (español) y «lessac» (inglés) de [Piper](https://github.com/rhasspy/piper), licencia MIT.
 - [eSpeak NG](https://github.com/espeak-ng/espeak-ng) mediante [piper-phonemize](https://github.com/rhasspy/piper-phonemize), licencia GPL-3.0.
 - [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), licencia MIT.
+- Tipografía [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), SIL Open Font License 1.1 (`fonts/OFL-ArchivoBlack.txt`).
+- El look «Collage explicativo» adapta la paleta y las reglas de composición de la skill `vox-explainer` de [HeyGen HyperFrames Community Skills](https://github.com/heygen-com/hyperframes-community-skills), licencia Apache 2.0. Es un estilo inspirado en los explainers de collage, sin relación con Vox.
 - [mp4-muxer](https://github.com/Vanilagy/mp4-muxer), licencia MIT.
 - [JSZip](https://github.com/Stuk/jszip), licencia MIT o GPL-3.0.
 - Fotos y vídeos de [Pexels](https://www.pexels.com/license/) y [Pixabay](https://pixabay.com/service/license-summary/), según sus licencias.

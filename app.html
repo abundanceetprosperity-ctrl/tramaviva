@@ -504,6 +504,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <span class="f" style="display:block;margin-top:12px">Transición entre escenas</span>
       <div class="seg" role="radiogroup" aria-label="Transición entre escenas"><label><input type="radio" name="trans" value="fundido">Fundido</label><label><input type="radio" name="trans" value="deslizar">Deslizar</label><label><input type="radio" name="trans" value="barrido">Barrido</label><label><input type="radio" name="trans" value="zoom">Zoom</label><label><input type="radio" name="trans" value="corte">Corte</label></div>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="album"><div><strong>Álbum de viaje</strong><span>Cada foto cae como una polaroid sobre una mesa de madera, con el sitio escrito a mano; las anteriores quedan debajo. Ideal para viajes.</span></div></label>
+      <label class="choice" style="margin-top:8px"><input type="checkbox" id="collage"><div><strong>Collage explicativo</strong><span>Fotos recortadas en papel rasgado, círculo amarillo, titular subrayado que se pinta, sello con el año y página de periódico de fondo. Ideal para vídeos que explican la historia o el porqué de algo.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="noticiero"><div><strong>Noticiero</strong><span>Titular abajo (el capítulo o el título del vídeo), cinta de noticias que se desliza y el nombre de tu canal en la esquina.</span></div></label>
       <div id="canalBox" style="margin-top:6px"><label class="f" for="canal">Nombre del canal (opcional)</label><input type="text" id="canal" maxlength="24" placeholder="Por ejemplo: Mundo al día" style="width:100%;margin-top:4px"></div>
       <div class="choice" id="dibCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="dibujo"><strong>Dibujo animado</strong></label><span style="display:block">Cada escena se dibuja delante del espectador: una mano con rotulador en la pizarra blanca, tiza en la pizarra verde, acuarela que se pinta a pinceladas o pixel art de 16 bits. Funciona con fotos, vídeos y dibujos.</span>
@@ -1251,7 +1252,7 @@ let dibRaw = false, pixC = null;
 const dibCache = new Map(), dibTmp = {};
 const dibCv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 const dibCl = x => Math.max(0, Math.min(1, x)), dibEo = x => 1 - Math.pow(1 - dibCl(x), 3);
-function dibDe(e) { const a = P.ajustes; if (!a.dibujo || a.album || (e.fx && e.fx.dibujo === 'no')) return ''; return a.dibujo; }
+function dibDe(e) { const a = P.ajustes; if (!a.dibujo || a.album || a.collage || (e.fx && e.fx.dibujo === 'no')) return ''; return a.dibujo; }
 const dibDur = it => Math.max(1.4, Math.min(4, (it.dur || 4) * 0.6));
 function dibPrep(e, i, W, H, md) {
   const img = e.visual.tipo !== 'tarjeta' ? getVisual(e) : null; if (e.visual.tipo !== 'tarjeta' && !img) return null;
@@ -1374,6 +1375,7 @@ function drawInfo(ctx, W, H, d, v, txt, acc, al, age) {
 }
 function drawSceneBase(ctx, W, H, it, t, noText) {
   if (P.ajustes.album) { drawAlbum(ctx, W, H, it, t); return; }
+  if (P.ajustes.collage) { drawCollage(ctx, W, H, it, t); return; }
   if (!dibRaw) { const md = dibDe(it.e); if (md && drawDibujo(ctx, W, H, it, t, md)) return; }
   const e = it.e, a = P.ajustes, img = e.visual.tipo !== 'tarjeta' ? getVisual(e) : null;
   const lay = img && getLayers(e);
@@ -1437,6 +1439,126 @@ function drawAlbum(ctx, W, H, it, t0) {
   ctx.restore();
   /* cinta adhesiva de color encima */
   if (q >= 1 || fin) { ctx.save(); ctx.translate(cx, cy - sz * 0.59); ctx.rotate(ang + (rn(sd, 7) - 0.5) * 0.3); ctx.globalAlpha = 0.8; ctx.fillStyle = ['#f6c6d0', '#bfe3d0', '#f8dc9c', '#c9d6f4'][sd % 4]; ctx.fillRect(-sz * 0.14, -m * 0.018, sz * 0.28, m * 0.036); ctx.restore(); }
+}
+/* ---------- collage explicativo: recortes de papel, círculo amarillo y subrayado que se pinta (gramática de los explainers de collage) ---------- */
+const COL = { ink: '#1a1a1a', ama: '#FFE619', azul: '#66CFFF', azul2: '#58BCEC', azulT: '#3E87A8', gris: '#F2F2F2', gris2: '#8d9399', papel: '#fbfaf8' };
+const COL_RECETAS = ['evidencia', 'circulo', 'periodico', 'comparar'];
+const paperCache = new Map();
+function paperBG(W, H) {
+  const key = W + 'x' + H; if (paperCache.has(key)) return paperCache.get(key);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = COL.papel; x.fillRect(0, 0, W, H);
+  const n = Math.round(W * H / 900); for (let k = 0; k < n; k++) { const sd = k * 7.13; x.fillStyle = `rgba(80,70,50,${0.025 + rn(31, sd) * 0.05})`; x.fillRect(rn(11, sd) * W, rn(17, sd) * H, 1 + rn(23, sd) * 1.5, 1 + rn(29, sd) * 1.5); }
+  for (let k = 0; k < 26; k++) { x.strokeStyle = 'rgba(120,105,80,.05)'; x.lineWidth = 1; const y0 = rn(5, k) * H; x.beginPath(); x.moveTo(0, y0); x.bezierCurveTo(W * 0.3, y0 + (rn(6, k) - 0.5) * 30, W * 0.7, y0 + (rn(7, k) - 0.5) * 30, W, y0 + (rn(8, k) - 0.5) * 20); x.stroke(); }
+  const v = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(90,70,40,.14)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  paperCache.set(key, c); return c;
+}
+/* borde de papel rasgado: rectángulo con dientes irregulares (siempre los mismos para cada escena) */
+function tornPath(ctx, x, y, w, h, sd, amp) {
+  const st = Math.max(6, Math.min(w, h) / 14); ctx.beginPath();
+  const pt = (px, py, k) => { const d = (rn(sd, k) - 0.5) * amp * 2; return [px, py, d]; };
+  let k = 0; ctx.moveTo(x, y);
+  for (let px = x; px <= x + w; px += st) { const [a, b, d] = pt(px, y, k++); ctx.lineTo(a, b + d); }
+  for (let py = y; py <= y + h; py += st) { const [a, b, d] = pt(x + w, py, k++); ctx.lineTo(a + d, b); }
+  for (let px = x + w; px >= x; px -= st) { const [a, b, d] = pt(px, y + h, k++); ctx.lineTo(a, b + d); }
+  for (let py = y + h; py >= y; py -= st) { const [a, b, d] = pt(x, py, k++); ctx.lineTo(a + d, b); }
+  ctx.closePath();
+}
+function colCover(ctx, img, x, y, w, h, z) {
+  const sw = img.videoWidth || img.naturalWidth || img.width, sh = img.videoHeight || img.naturalHeight || img.height; if (!sw || !sh) return false;
+  const k = Math.max(w / sw, h / sh) * (z || 1); ctx.drawImage(img, x + w / 2 - sw * k / 2, y + h / 2 - sh * k / 2, sw * k, sh * k); return true;
+}
+const colImg = e => { const im = e && e.visual && e.visual.tipo !== 'tarjeta' ? getVisual(e) : null; return im && (im.videoWidth || im.naturalWidth || im.width) ? im : null; };
+const colEase = p => { p = Math.max(0, Math.min(1, p)); return 1 - Math.pow(1 - p, 3); };
+const colBack = p => { p = Math.max(0, Math.min(1, p)); const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+/* recorte de foto: papel blanco rasgado, foto dentro, sombra y cinta */
+function colRecorte(ctx, e, cx, cy, w, h, ang, sd, z, gris) {
+  const m = Math.min(w, h), b = m * 0.045, img = colImg(e);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+  ctx.shadowColor = 'rgba(40,30,10,.28)'; ctx.shadowBlur = m * 0.06; ctx.shadowOffsetY = m * 0.025;
+  ctx.fillStyle = '#ffffff'; tornPath(ctx, -w / 2, -h / 2, w, h, sd, m * 0.012); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.beginPath(); ctx.rect(-w / 2 + b, -h / 2 + b, w - b * 2, h - b * 2); ctx.clip();
+  const fil = 'filter' in ctx; if (fil) ctx.filter = gris ? 'grayscale(1) contrast(1.15)' : 'saturate(.88) contrast(1.06)';
+  if (!img || !colCover(ctx, img, -w / 2 + b, -h / 2 + b, w - b * 2, h - b * 2, z)) { if (fil) ctx.filter = 'none'; ctx.fillStyle = COL.gris; ctx.fillRect(-w / 2 + b, -h / 2 + b, w - b * 2, h - b * 2); }
+  if (fil) ctx.filter = 'none';
+  ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(250,240,215,.18)'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
+  /* cinta de carrocero en una esquina */
+  ctx.save(); ctx.translate(-w / 2 + m * 0.12, -h / 2 + m * 0.02); ctx.rotate(-0.6 + (rn(sd, 9) - 0.5) * 0.3); ctx.fillStyle = 'rgba(236,232,222,.88)'; ctx.fillRect(-m * 0.13, -m * 0.035, m * 0.26, m * 0.07); ctx.restore();
+  ctx.restore();
+}
+/* titular en tira de papel; el amarillo se pinta por detrás de izquierda a derecha */
+function colTitular(ctx, W, H, txt, x, y, fs, p, ang) {
+  if (!txt) return; ctx.save(); ctx.font = `400 ${fs}px 'Archivo Black', Unbounded, system-ui, sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  let t = txt.toUpperCase(); while (ctx.measureText(t).width > W * 0.82 && fs > 10) { fs *= 0.9; ctx.font = `400 ${fs}px 'Archivo Black', Unbounded, system-ui, sans-serif`; }
+  const tw = ctx.measureText(t).width, pad = fs * 0.45; ctx.translate(x, y); ctx.rotate(ang || 0);
+  ctx.shadowColor = 'rgba(40,30,10,.2)'; ctx.shadowBlur = fs * 0.4; ctx.shadowOffsetY = fs * 0.12; ctx.fillStyle = '#ffffff';
+  tornPath(ctx, -tw / 2 - pad, -fs * 0.8, tw + pad * 2, fs * 1.6, hsh(t), fs * 0.06); ctx.fill(); ctx.shadowColor = 'transparent';
+  const hp = colEase(p); if (hp > 0) { ctx.fillStyle = COL.ama; ctx.fillRect(-tw / 2 - fs * 0.12, -fs * 0.42, (tw + fs * 0.24) * hp, fs * 0.84); }
+  ctx.fillStyle = COL.ink; ctx.fillText(t, -tw / 2, fs * 0.04); ctx.restore();
+}
+/* sello con el año cuando el guion lo menciona */
+function colSello(ctx, txt, x, y, fs, p, ang) {
+  if (!txt || p <= 0) return; const s = colBack(p) * (1 + (1 - Math.min(1, p)) * 0.6);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.globalAlpha = Math.min(1, p * 2);
+  ctx.font = `400 ${fs}px 'Archivo Black', Unbounded, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(txt).width + fs * 0.8; ctx.strokeStyle = COL.ink; ctx.lineWidth = fs * 0.1; roundRect(ctx, -tw / 2, -fs * 0.72, tw, fs * 1.44, fs * 0.18); ctx.stroke();
+  ctx.fillStyle = COL.ink; ctx.fillText(txt, 0, fs * 0.04); ctx.restore();
+}
+/* página de periódico de fondo: cabecera y columnas de texto en gris */
+function colPeriodico(ctx, W, H, e, sd, al) {
+  const m = Math.min(W, H), pw = W * 0.9, ph = H * 0.92, x0 = (W - pw) / 2, y0 = (H - ph) / 2;
+  ctx.save(); ctx.globalAlpha = al; ctx.translate(W / 2, H / 2); ctx.rotate((rn(sd, 21) - 0.5) * 0.05); ctx.translate(-W / 2, -H / 2);
+  ctx.fillStyle = '#f1ede3'; ctx.fillRect(x0, y0, pw, ph);
+  ctx.fillStyle = COL.ink; ctx.fillRect(x0 + pw * 0.04, y0 + ph * 0.13, pw * 0.92, Math.max(1, m * 0.004)); ctx.fillRect(x0 + pw * 0.04, y0 + ph * 0.135 + m * 0.008, pw * 0.92, Math.max(1, m * 0.0015));
+  const cols = H > W ? 2 : 4, cw = pw * 0.92 / cols, lh = m * 0.022;
+  for (let c = 0; c < cols; c++) for (let y = y0 + ph * 0.18; y < y0 + ph * 0.95; y += lh) { const ww = cw * (0.62 + rn(sd, c * 97 + y) * 0.3); ctx.fillStyle = 'rgba(26,26,26,.14)'; ctx.fillRect(x0 + pw * 0.04 + c * cw + cw * 0.05, y, ww, lh * 0.38); }
+  ctx.restore();
+}
+function colAnio(text) { const mm = String(text || '').match(/\b(1[0-9]{3}|20[0-9]{2})\b/); return mm ? mm[1] : ''; }
+function colReceta(i) { return i === 0 ? 'evidencia' : COL_RECETAS[i % COL_RECETAS.length]; }
+function drawCollage(ctx, W, H, it, t0) {
+  const e = it.e, i = it.i || 0, m = Math.min(W, H), vert = H > W, fin = !!it.final, t = fin ? 99 : Math.max(0, t0), dur = Math.max(it.dur || 4, 1);
+  const tq = Math.floor(t * 12) / 12; /* los recortes se mueven a 12 fotogramas por segundo; la cámara, suave */
+  const sd = hsh(String(e.id || i)), rec = colReceta(i), prev = P.escenas[i - 1], img = colImg(e);
+  const cam = 1 + 0.06 * Math.min(1, t / dur);
+  ctx.drawImage(paperBG(W, H), 0, 0);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam, cam); ctx.translate(-W / 2, -H / 2);
+  const ent = colBack(tq / 0.5), tit = lugarDe(e.texto) || (e.cap || ''), anio = colAnio(e.texto), jit = Math.sin(Math.floor(t * 12) * 1.7) * 0.004;
+  const cw = vert ? W * 0.82 : W * 0.56, chh = vert ? H * 0.42 : H * 0.6;
+  if (rec === 'periodico') {
+    colPeriodico(ctx, W, H, e, sd, Math.min(1, tq / 0.25));
+    const ang = (rn(sd, 4) - 0.5) * 0.08 + jit;
+    colRecorte(ctx, e, W / 2 + (1 - ent) * W * 0.8, H * (vert ? 0.46 : 0.52), cw * 0.9, chh * 0.9, ang, sd, cam, false);
+  } else if (rec === 'circulo') {
+    const R = (vert ? W * 0.4 : H * 0.36), cx = W / 2, cy = H * (vert ? 0.44 : 0.48), pc = colBack(tq / 0.45), pi = colEase((tq - 0.25) / 0.5);
+    ctx.fillStyle = COL.ama; ctx.beginPath(); ctx.arc(cx, cy, R * 1.08 * pc, 0, 7); ctx.fill();
+    if (pi > 0) { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R * 0.94 * pi, 0, 7); ctx.clip();
+      if (img) { const fil = 'filter' in ctx; if (fil) ctx.filter = 'saturate(.9) contrast(1.06)'; colCover(ctx, img, cx - R, cy - R, R * 2, R * 2, cam * 1.04); if (fil) ctx.filter = 'none'; }
+      else { ctx.fillStyle = COL.gris; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
+      ctx.restore(); ctx.strokeStyle = COL.ink; ctx.lineWidth = m * 0.008; ctx.beginPath(); ctx.arc(cx, cy, R * 0.94 * pi, 0, 7); ctx.stroke(); }
+  } else if (rec === 'comparar' && prev) {
+    const w2 = vert ? W * 0.7 : W * 0.4, h2 = vert ? H * 0.28 : H * 0.48, sd2 = hsh(String(prev.id));
+    const ax = vert ? W / 2 : W * 0.29, ay = vert ? H * 0.27 : H * 0.5, bx = vert ? W / 2 : W * 0.71, by = vert ? H * 0.62 : H * 0.5;
+    colRecorte(ctx, prev, ax, ay, w2, h2, -0.04 + jit, sd2, 1, true);
+    const pb = colBack((tq - 0.15) / 0.5);
+    ctx.fillStyle = COL.ama; ctx.beginPath(); ctx.arc(bx + w2 * 0.38, by - h2 * 0.38, m * 0.07 * colBack((tq - 0.4) / 0.4), 0, 7); ctx.fill();
+    colRecorte(ctx, e, bx + (vert ? 0 : (1 - pb) * W * 0.6), by + (vert ? (1 - pb) * H * 0.6 : 0), w2, h2, 0.035 - jit, sd, cam, false);
+    const pa = colEase((tq - 0.55) / 0.35); if (pa > 0) { ctx.save(); ctx.strokeStyle = COL.ink; ctx.lineWidth = m * 0.01; ctx.lineCap = 'round';
+      const x1 = vert ? W * 0.5 : W * 0.47, y1 = vert ? H * 0.43 : H * 0.5, L = m * 0.08 * pa; ctx.beginPath();
+      if (vert) { ctx.moveTo(x1, y1); ctx.lineTo(x1, y1 + L); ctx.moveTo(x1 - m * 0.03, y1 + L - m * 0.03); ctx.lineTo(x1, y1 + L); ctx.lineTo(x1 + m * 0.03, y1 + L - m * 0.03); }
+      else { ctx.moveTo(x1, y1); ctx.lineTo(x1 + L, y1); ctx.moveTo(x1 + L - m * 0.03, y1 - m * 0.03); ctx.lineTo(x1 + L, y1); ctx.lineTo(x1 + L - m * 0.03, y1 + m * 0.03); }
+      ctx.stroke(); ctx.restore(); }
+  } else {
+    /* evidencia: un círculo amarillo detrás y el recorte que entra desde un lado */
+    const cx = W / 2, cy = H * (vert ? 0.45 : 0.5), dir = rn(sd, 12) < 0.5 ? -1 : 1, pc = colBack((tq - 0.2) / 0.45);
+    ctx.fillStyle = COL.ama; ctx.beginPath(); ctx.arc(cx + dir * cw * 0.42, cy - chh * 0.36, m * 0.13 * pc, 0, 7); ctx.fill();
+    colRecorte(ctx, e, cx + dir * (1 - ent) * W * 0.9, cy, cw, chh, (rn(sd, 4) - 0.5) * 0.07 + jit, sd, cam, false);
+  }
+  ctx.restore();
+  /* titular y sello por encima, sin la cámara */
+  const fs = m * (vert ? 0.06 : 0.055), ty = rec === 'comparar' ? H * (vert ? 0.09 : 0.13) : H * (vert ? 0.13 : 0.12);
+  if (tit && (fin || tq >= 0.35)) colTitular(ctx, W, H, tit, W / 2, ty, fs, fin ? 1 : (tq - 0.55) / 0.45, (rn(sd, 14) - 0.5) * 0.05);
+  if (anio) colSello(ctx, anio, W * (vert ? 0.78 : 0.82), H * (vert ? 0.7 : 0.78), m * 0.05, fin ? 1 : (tq - 0.8) / 0.3, -0.18);
 }
 /* efectos de cada escena: zoom, filtro de color y velocidad del vídeo */
 const FILTROS = { bn: 'grayscale(1) contrast(1.1)', sepia: 'sepia(.85) contrast(1.05)', calido: 'sepia(.25) saturate(1.3) hue-rotate(-10deg) brightness(1.05)', frio: 'saturate(1.1) hue-rotate(18deg) brightness(1.02) contrast(1.05)', vivo: 'saturate(1.6) contrast(1.1)', cine: 'contrast(1.2) saturate(.85) brightness(.95)' };
@@ -1545,7 +1667,7 @@ function drawAt(ctx, W, H, tl, T) {
   const items = tl.items; if (!items.length) { ctx.fillStyle = PAL.ink; ctx.fillRect(0, 0, W, H); return; }
   let i = items.findIndex(it => T >= it.start && T < it.start + it.dur); if (i < 0) i = T < 0 ? 0 : items.length - 1;
   const it = items[i], t = T - it.start;
-  const D = P.ajustes.cineLook ? 0.9 : 0.5, tr = (it.e.trans || (P.ajustes.album ? 'corte' : (P.ajustes.trans || 'fundido')));
+  const D = P.ajustes.cineLook ? 0.9 : 0.5, tr = (it.e.trans || (P.ajustes.album ? 'corte' : P.ajustes.collage ? 'zoom' : (P.ajustes.trans || 'fundido')));
   if (i > 0 && t < D && tr !== 'corte') {
     const p = items[i - 1], x = t / D, q = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
     if (tr === 'deslizar') { ctx.save(); ctx.translate(-W * q, 0); drawScene(ctx, W, H, p, p.dur); ctx.restore(); ctx.save(); ctx.translate(W * (1 - q), 0); drawScene(ctx, W, H, it, t); ctx.restore(); }
@@ -1553,9 +1675,9 @@ function drawAt(ctx, W, H, tl, T) {
     else if (tr === 'zoom') { drawScene(ctx, W, H, it, t); ctx.save(); ctx.globalAlpha = 1 - q; ctx.translate(W / 2, H / 2); ctx.scale(1 + 0.3 * q, 1 + 0.3 * q); ctx.translate(-W / 2, -H / 2); drawScene(ctx, W, H, p, p.dur); ctx.restore(); }
     else { drawScene(ctx, W, H, it, t); ctx.save(); ctx.globalAlpha = 1 - q; drawScene(ctx, W, H, p, p.dur); ctx.restore(); }
   } else drawScene(ctx, W, H, it, t);
-  if (P.ajustes.subt !== 'no') { const g = ctx.createLinearGradient(0, H * 0.55, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.55, W, H * 0.45); }
+  if (P.ajustes.subt !== 'no' && !P.ajustes.collage) { const g = ctx.createLinearGradient(0, H * 0.55, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.55, W, H * 0.45); }
   if (P.ajustes.retro) drawRetroFx(ctx, W, H, T + (tl.base || 0), P.ajustes.retro);
-  if (P.ajustes.cineLook) { drawCineFx(ctx, W, H, T + (tl.base || 0)); drawChapterCine(ctx, W, H, it, t); } else drawChapter(ctx, W, H, it, t);
+  if (P.ajustes.cineLook) { drawCineFx(ctx, W, H, T + (tl.base || 0)); drawChapterCine(ctx, W, H, it, t); } else if (!P.ajustes.collage) drawChapter(ctx, W, H, it, t);
   if (P.ajustes.noticiero) drawNoticiero(ctx, W, H, it, t, T + (tl.base || 0));
   drawDato(ctx, W, H, it, t);
   drawDeto(ctx, W, H, it, t);
@@ -1635,7 +1757,7 @@ function drawDeto(ctx, W, H, it, t) {
 }
 function drawDato(ctx, W, H, it, t) {
   if (P.ajustes.datos === false || it.e.sinDato) return;
-  const d = datoDe(it.e.texto); if (!d) return;
+  const d = datoDe(it.e.texto); if (!d || (P.ajustes.collage && d.tipo === 'anio')) return;
   const ws = (it.caps || []).flatMap(c => c.words), w0 = ws[d.idx] ? ws[d.idx].t0 : 0.2;
   const ini = Math.max(0, w0 - 0.25), fin = Math.max(ini + 2.5, (it.dur || 4) - 0.05); if (t < ini || t > fin) return;
   const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - cl(x), 3), age = t - ini, m = Math.min(W, H), vert = H > W;
@@ -1895,7 +2017,7 @@ function drawTextos(ctx, W, H, T) {
   }
 }
 const dims = () => P.ajustes.formato === 'v' ? [720, 1280] : [1280, 720];
-async function fontsReady() { try { await logoReady(); } catch (e) { } try { await Promise.all([document.fonts.load('800 40px Unbounded'), document.fonts.load('600 40px Unbounded'), document.fonts.load('700 40px Figtree'), document.fonts.load('700 40px Caveat')]); } catch (e) { } }
+async function fontsReady() { try { await logoReady(); } catch (e) { } try { await Promise.all([document.fonts.load('800 40px Unbounded'), document.fonts.load('600 40px Unbounded'), document.fonts.load('700 40px Figtree'), document.fonts.load('700 40px Caveat'), document.fonts.load("400 40px 'Archivo Black'")]); } catch (e) { } }
 
 /* ---------- navegación ---------- */
 function show(v) {
@@ -2371,7 +2493,7 @@ function syncVozUI() {
   $('#styles').innerHTML = Object.entries(STYLES).map(([k, st]) => `<label class="sty"><input type="radio" name="estilo" value="${k}"${k === a.estilo ? ' checked' : ''}><div class="sw">${[st.cards[0].bg, st.cards[0].a, st.cards[0].b, (st.cards[1] || st.cards[0]).bg].map(c => `<i style="background:${c}"></i>`).join('')}</div><b>${st.nombre}</b><span>${st.desc}</span></label>`).join('');
   $('#autoIlus').checked = a.autoIlus !== false;
   $('#detCard').checked = !!a.detonantes; syncMarcaUI(); $('#dibujo').value = a.dibujo || ''; $('#dibCard').classList.toggle('on', !!a.dibujo); $('#infog').checked = !!a.infog;
-  $('#album').checked = !!a.album; $('#noticiero').checked = !!a.noticiero; $('#canal').value = a.canal || ''; $('#canalBox').hidden = !a.noticiero; $('#cineLook').checked = !!a.cineLook; $('#retro').value = a.retro || ''; $('#retroCard').classList.toggle('on', !!a.retro); $('#datos').checked = a.datos !== false; $('#mov').checked = a.mov; $('#capCard').checked = a.capCard; $('#rate').value = a.rate; $('#rateV').textContent = String(a.rate.toFixed(2)).replace('.', ',');
+  $('#album').checked = !!a.album; $('#collage').checked = !!a.collage; $('#noticiero').checked = !!a.noticiero; $('#canal').value = a.canal || ''; $('#canalBox').hidden = !a.noticiero; $('#cineLook').checked = !!a.cineLook; $('#retro').value = a.retro || ''; $('#retroCard').classList.toggle('on', !!a.retro); $('#datos').checked = a.datos !== false; $('#mov').checked = a.mov; $('#capCard').checked = a.capCard; $('#rate').value = a.rate; $('#rateV').textContent = String(a.rate.toFixed(2)).replace('.', ',');
   $('#vozTV').hidden = a.voz !== 'tv'; $('#vozPropia').hidden = a.voz !== 'propia'; $('#vozEscenas').hidden = a.voz !== 'escenas';
   $$('input[name=trans]').forEach(r => r.checked = r.value === (a.trans || 'fundido'));
   $$('input[name=vozLang]').forEach(r => r.checked = r.value === vLang());
@@ -2385,7 +2507,7 @@ function syncVozUI() {
   syncMusUI(); if (typeof renderPerf === 'function') renderPerf(); if ($('#lookDet') && $('#lookDet').open) renderLooks();
 }
 /* ---------- perfiles de canal ---------- */
-const PERF_KEYS = ['voz', 'vozLang', 'rate', 'formato', 'subt', 'mov', 'capCard', 'estilo', 'trans', 'musica', 'musMood', 'musVol', 'musDuck', 'sfx', 'sfxVol', 'detonantes', 'album', 'noticiero', 'canal', 'cineLook', 'retro', 'datos', 'autoIlus', 'logo', 'logoPos', 'logoTam', 'logoOp', 'subsAuto', 'subsTxt', 'thEst', 'thCol', 'vozClara', 'nivelar', 'canalTono', 'dibujo', 'infog'];
+const PERF_KEYS = ['voz', 'vozLang', 'rate', 'formato', 'subt', 'mov', 'capCard', 'estilo', 'trans', 'musica', 'musMood', 'musVol', 'musDuck', 'sfx', 'sfxVol', 'detonantes', 'album', 'collage', 'noticiero', 'canal', 'cineLook', 'retro', 'datos', 'autoIlus', 'logo', 'logoPos', 'logoTam', 'logoOp', 'subsAuto', 'subsTxt', 'thEst', 'thCol', 'vozClara', 'nivelar', 'canalTono', 'dibujo', 'infog'];
 const perfiles = () => { try { return JSON.parse(localStorage.getItem('tv-perfiles') || '{}'); } catch (e) { return {}; } };
 function perfilesSet(o) { try { localStorage.setItem('tv-perfiles', JSON.stringify(o)); return true; } catch (e) { toast('No cabe el perfil: prueba con un logo más pequeño.'); return false; } }
 function perfilActivo() { const n = localStorage.getItem('tv-perfil-act'), o = perfiles(); return n && o[n] ? o[n] : null; }
@@ -2419,7 +2541,8 @@ const LOOKS = [
   { id: 'noti', nom: 'Noticiero', desc: 'Titular y cinta de noticias', aj: { cineLook: false, retro: '', album: false, noticiero: true } },
   { id: 'album', nom: 'Álbum de viaje', desc: 'Polaroids sobre la mesa', aj: { cineLook: false, retro: '', album: true, noticiero: false } }
 ];
-LOOKS.forEach(l => { if (!('dibujo' in l.aj)) l.aj.dibujo = ''; });
+LOOKS.push({ id: 'collage', nom: 'Collage explicativo', desc: 'Recortes, círculo amarillo y titulares', aj: { cineLook: false, retro: '', album: false, noticiero: false, collage: true } });
+LOOKS.forEach(l => { if (!('dibujo' in l.aj)) l.aj.dibujo = ''; if (!('collage' in l.aj)) l.aj.collage = false; });
 LOOKS.push(
   { id: 'pizarra', nom: 'Pizarra blanca', desc: 'Una mano lo dibuja con rotulador', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pizarra' } },
   { id: 'tiza', nom: 'Pizarra de tiza', desc: 'Trazo a trazo, en verde', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'tiza' } },
@@ -2431,7 +2554,7 @@ async function renderLooks() {
   await fontsReady(); const e = P.escenas[0] || { id: 'x', texto: 'Así se vería tu vídeo con este look.', cap: P.titulo || 'Tu vídeo', capIni: true, visual: { tipo: 'tarjeta' } };
   if (e.visual.tipo !== 'tarjeta') try { await prepVisual(e); } catch (er) { }
   const it = { e, i: 0, start: 0, dur: 6, speech: 5.5, final: true }; it.caps = captionChunks(e.texto, 5.5);
-  const guard = {}; for (const k of ['cineLook', 'retro', 'album', 'noticiero', 'subsAuto', 'dibujo']) guard[k] = P.ajustes[k];
+  const guard = {}; for (const k of ['cineLook', 'retro', 'album', 'collage', 'noticiero', 'subsAuto', 'dibujo']) guard[k] = P.ajustes[k];
   try { $$('#lookGal [data-look]').forEach(b => { const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj, { subsAuto: false }); const c = b.querySelector('canvas'); drawAt(c.getContext('2d'), c.width, c.height, { items: [it] }, 2.2); }); }
   finally { Object.assign(P.ajustes, guard); }
 }
@@ -2439,7 +2562,7 @@ $('#lookDet').addEventListener('toggle', () => { if ($('#lookDet').open) renderL
 $('#lookGal').onclick = e => { const b = e.target.closest('[data-look]'); if (!b) return; const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj); save(); syncVozUI(); drawStylePrev(); toast(`Look «${l.nom}» aplicado`); };
 /* ---------- aprende de un canal: títulos y miniaturas que pega el usuario ---------- */
 let acMins = [], acRec = null;
-const AC_LOOK = { pizarra: 'Pizarra blanca', tiza: 'Pizarra de tiza', acuarela: 'Acuarela', pixel: 'Pixel retro', normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje' };
+const AC_LOOK = { pizarra: 'Pizarra blanca', tiza: 'Pizarra de tiza', acuarela: 'Acuarela', pixel: 'Pixel retro', normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje', collage: 'Collage explicativo' };
 const AC_TH = { clasico: 'Clásico', impacto: 'Impacto', documental: 'Documental', panel: 'Panel de color' };
 const AC_MUS = { calma: 'Tranquila', luz: 'Inspiradora', noche: 'Misterio', fiesta: 'Alegre' };
 const AC_SUB = { karaoke: 'Palabra a palabra', grande: 'Grandes', cinetico: 'Texto cinético' };
@@ -2465,6 +2588,7 @@ function acReglas(tits, cols) {
   let look = 'normal', mus = 'calma', nano = '';
   if (tema(/misterio|crimen|asesin|desapareci|oscur|terror|caso|secreto|enigma|paranormal/)) { look = 'cine'; mus = 'noche'; }
   else if (tema(/historia|imperio|guerra|siglo|antigu|medieval|romanos|egipto|biograf|documental/)) { look = 'cine'; mus = 'noche'; nano = 'oleo'; }
+  else if (tema(/por qué|porqué|origen|cómo nació|explicad|explicación|la verdad sobre|lo que nadie|inventó|invento/)) { look = 'collage'; mus = 'luz'; }
   else if (tema(/viaje|visitar|qué ver|ruta|playa|ciudad|país|turismo|lugares/)) { look = 'album'; mus = 'luz'; nano = 'foto'; }
   else if (tema(/noticia|última hora|actualidad|hoy|urgente|gobierno|elecciones/)) { look = 'noti'; mus = 'calma'; }
   else if (tema(/años 80|años 90|retro|nostalgia|infancia|videojuego|consola/)) { look = 'vhs'; mus = 'fiesta'; nano = 'pixel'; }
@@ -2492,7 +2616,7 @@ Responde SOLO con un JSON válido, sin texto alrededor, con estas claves:
 {"resumen":"de qué va el canal y qué lo hace funcionar, en 1-2 frases",
 "tono":"cómo narra: ritmo, gancho, forma de hablar, en 2 frases, como instrucciones para quien escribe el guion",
 "formula":"la fórmula de sus títulos en una frase, con un ejemplo inventado",
-"look":"uno de: normal, cine, vhs, s8, noti, album, pizarra, tiza, acuarela, pixel (pizarra para explicaciones y tutoriales)",
+"look":"uno de: normal, cine, vhs, s8, noti, album, collage, pizarra, tiza, acuarela, pixel (pizarra para tutoriales; collage para explicar el origen o el porqué de algo)",
 "miniatura":"uno de: clasico, impacto, documental, panel",
 "color":"color principal de sus miniaturas en #rrggbb, o vacío si no hay miniaturas",
 "musica":"una de: calma, luz, noche, fiesta",
@@ -2658,7 +2782,8 @@ $('#styles').addEventListener('change', e => { if (e.target.name !== 'estilo') r
 $('#autoIlus').onchange = e => { P.ajustes.autoIlus = e.target.checked; save(); };
 $('#mov').onchange = e => { P.ajustes.mov = e.target.checked; save(); };
 $('#datos').onchange = e => { P.ajustes.datos = e.target.checked; save(); drawStylePrev(); };
-$('#album').onchange = e => { P.ajustes.album = e.target.checked; save(); drawStylePrev(); renderStrip(); };
+$('#album').onchange = e => { P.ajustes.album = e.target.checked; if (P.ajustes.album) { P.ajustes.collage = false; $('#collage').checked = false; } save(); drawStylePrev(); renderStrip(); };
+$('#collage').onchange = e => { P.ajustes.collage = e.target.checked; if (P.ajustes.collage) { P.ajustes.album = false; $('#album').checked = false; } save(); drawStylePrev(); renderStrip(); };
 $('#noticiero').onchange = e => { P.ajustes.noticiero = e.target.checked; $('#canalBox').hidden = !e.target.checked; save(); drawStylePrev(); drawMonitor(); };
 $('#canal').oninput = e => { P.ajustes.canal = e.target.value; save(); drawStylePrev(); };
 $('#retro').onchange = e => { P.ajustes.retro = e.target.value; $('#retroCard').classList.toggle('on', !!e.target.value); save(); drawStylePrev(); drawMonitor(); };
@@ -2795,7 +2920,7 @@ function durOf(e) {
 function tlLayout() { let t = 0, all = true; const pos = P.escenas.map(e => { const o = durOf(e); if (!o.ex) all = false; const r = { t, d: o.d, n: o.n }; t += o.d; return r; }); return { pos, total: t, all }; }
 async function tlDraw(cv) {
   const i = +cv.parentElement.dataset.i, e = P.escenas[i]; if (!e) return;
-  const key = [e.id, e.visual.tipo, e.visual.ver || 0, P.ajustes.estilo, P.ajustes.formato, e.texto, JSON.stringify(e.fx || {}), P.ajustes.album ? 'a' : ''].join('|'); let src = tlThumbs.get(key);
+  const key = [e.id, e.visual.tipo, e.visual.ver || 0, P.ajustes.estilo, P.ajustes.formato, e.texto, JSON.stringify(e.fx || {}), P.ajustes.album ? 'a' : '', P.ajustes.collage ? 'c' : ''].join('|'); let src = tlThumbs.get(key);
   if (!src) {
     await fontsReady(); await prepVisual(e); const [W, H] = dims();
     src = document.createElement('canvas'); src.width = Math.round(W / 8); src.height = Math.round(H / 8);
