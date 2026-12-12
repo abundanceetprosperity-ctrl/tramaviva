@@ -348,7 +348,7 @@ dialog.wide{max-width:min(920px,94vw)}
           <select id="aiLang"><option value="es">Español</option><option value="en">Inglés</option><option value="ca">Catalán</option><option value="fr">Francés</option></select></div>
       </div>
       <label class="f" for="aiTono">Tono</label>
-      <select id="aiTono"><option>Cercano y claro</option><option>Divulgativo, con datos</option><option>Narrativo, como una historia</option><option>Profesional, para empresa</option><option>Entusiasta, para un evento</option></select>
+      <select id="aiTono"><option>Cercano y claro</option><option>Divulgativo, con datos</option><option>Narrativo, como una historia</option><option>Profesional, para empresa</option><option>Entusiasta, para un evento</option><option>Documental de archivo</option></select>
       <label class="f" for="aiPub">Para quién es</label>
       <input type="text" id="aiPub" placeholder="Por ejemplo: alumnos adultos, clientes, asistentes al evento">
       <label class="f" for="aiRef">Guion de referencia <span class="hint" style="font-weight:400">· opcional: pega un guion que te guste y la IA imitará su ritmo y su estilo</span></label>
@@ -507,8 +507,8 @@ dialog.wide{max-width:min(920px,94vw)}
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="collage"><div><strong>Collage explicativo</strong><span>Fotos recortadas en papel rasgado, círculo amarillo, titular subrayado que se pinta, sello con el año y página de periódico de fondo. Ideal para vídeos que explican la historia o el porqué de algo.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="noticiero"><div><strong>Noticiero</strong><span>Titular abajo (el capítulo o el título del vídeo), cinta de noticias que se desliza y el nombre de tu canal en la esquina.</span></div></label>
       <div id="canalBox" style="margin-top:6px"><label class="f" for="canal">Nombre del canal (opcional)</label><input type="text" id="canal" maxlength="24" placeholder="Por ejemplo: Mundo al día" style="width:100%;margin-top:4px"></div>
-      <div class="choice" id="dibCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="dibujo"><strong>Dibujo animado</strong></label><span style="display:block">Cada escena se dibuja delante del espectador: una mano con rotulador en la pizarra blanca, tiza en la pizarra verde, acuarela que se pinta a pinceladas o pixel art de 16 bits. Funciona con fotos, vídeos y dibujos.</span>
-        <select id="dibujo" style="margin-top:8px;width:100%"><option value="">Ninguno</option><option value="pizarra">Pizarra blanca · una mano lo dibuja con rotulador</option><option value="tiza">Pizarra de tiza · trazo a trazo</option><option value="acuarela">Acuarela · se pinta a pinceladas</option><option value="pixel">Pixel retro · 16 bits</option></select></div></div>
+      <div class="choice" id="dibCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="dibujo"><strong>Dibujo animado</strong></label><span style="display:block">Cada escena se dibuja delante del espectador: una mano con rotulador en la pizarra blanca, tiza en la pizarra verde, acuarela que se pinta a pinceladas pixel art de 16 bits o un collage de prensa antigua que se monta pieza a pieza. Funciona con fotos, vídeos y dibujos.</span>
+        <select id="dibujo" style="margin-top:8px;width:100%"><option value="">Ninguno</option><option value="pizarra">Pizarra blanca · una mano lo dibuja con rotulador</option><option value="tiza">Pizarra de tiza · trazo a trazo</option><option value="acuarela">Acuarela · se pinta a pinceladas</option><option value="pixel">Pixel retro · 16 bits</option><option value="archivo">Collage de archivo · prensa antigua que se monta en stop-motion</option></select></div></div>
       <div class="choice" id="retroCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="retro"><strong>Look retro</strong></label><span style="display:block">Aspecto de cinta VHS de los 90 o de película Super 8 casera: color gastado, grano y rayas. Se puede combinar con Noticiero.</span>
         <select id="retro" style="margin-top:8px;width:100%"><option value="">Ninguno</option><option value="vhs">VHS · cinta de vídeo de los 90</option><option value="s8">Super 8 · película casera antigua</option></select></div></div>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="cineLook"><div><strong>Documental de cine</strong><span>Barras negras de cine (en horizontal), grano de película, color cálido, viñeta, fundidos más lentos y títulos de capítulo sobrios.</span></div></label>
@@ -570,7 +570,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <label class="f" for="kGemini">Tu llave de Gemini · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">conseguirla gratis</a></label>
       <input type="text" id="kGemini" autocomplete="off" spellcheck="false" placeholder="Pégala aquí. Se guarda solo en este navegador y no va en las copias del proyecto.">
       <div class="grid3 g4" style="margin-top:10px">
-        <label>Estilo de los dibujos <select id="nanoEstilo"><option value="">Elige un estilo…</option><option value="plano">Plano de marca (el de ahora)</option><option value="acuarela">Acuarela</option><option value="comic">Cómic</option><option value="anime">Anime</option><option value="3d">3D de película de animación</option><option value="foto">Foto realista</option><option value="lapiz">Dibujo a lápiz</option><option value="oleo">Pintura al óleo</option><option value="papel">Papel recortado</option><option value="pixel">Pixel art</option></select></label>
+        <label>Estilo de los dibujos <select id="nanoEstilo"><option value="">Elige un estilo…</option><option value="plano">Plano de marca (el de ahora)</option><option value="acuarela">Acuarela</option><option value="comic">Cómic</option><option value="anime">Anime</option><option value="3d">3D de película de animación</option><option value="foto">Foto realista</option><option value="lapiz">Dibujo a lápiz</option><option value="oleo">Pintura al óleo</option><option value="papel">Papel recortado</option><option value="archivo">Collage de archivo</option><option value="pixel">Pixel art</option></select></label>
         <label>Modelo <select id="nanoModel"><option value="gemini-nano-banana-2.1">Nano Banana 2.1 · unos 0,03 $ por dibujo</option><option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite · unos 0,03 $, más rápido</option><option value="gemini-3-pro-image">Nano Banana Pro · unos 0,13 $, más detalle</option></select></label>
         <label>Escenas a la vez <input type="number" id="nanoConc" min="1" max="4" value="2"></label>
         <label>Empezar en la escena <input type="number" id="nanoIni" min="1" value="1"></label>
@@ -1308,6 +1308,7 @@ function manoDib(ctx, x, y, s, md) {
 function dibTemp(W, H, k) { const id = k + W + 'x' + H; if (!dibTmp[id]) { for (const z in dibTmp) if (z.startsWith(k)) delete dibTmp[z]; dibTmp[id] = dibCv(W, H); } return dibTmp[id]; }
 function drawDibujo(ctx, W, H, it, t, md) {
   if (md === 'pixel') return drawPixel(ctx, W, H, it, t);
+  if (md === 'archivo') return drawArchivo(ctx, W, H, it, t);
   const c = dibPrep(it.e, it.i || 0, W, H, md); if (!c) return false;
   const D = dibDur(it), p = it.final ? 1 : dibCl(t / D), m = Math.min(W, H);
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(c.bg, 0, 0, W, H);
@@ -1346,6 +1347,108 @@ function drawPixel(ctx, W, H, it, t) {
   try { const im = x.getImageData(0, 0, cw, ch), d = im.data; for (let k = 0; k < d.length; k += 4) { const bay = ((k >> 2) % 2 + ((k >> 2) / cw | 0) % 2 * 2) * 6 - 9; d[k] = Math.round((d[k] + bay) / 51) * 51; d[k + 1] = Math.round((d[k + 1] + bay) / 51) * 51; d[k + 2] = Math.round((d[k + 2] + bay) / 51) * 51; } x.putImageData(im, 0, 0); } catch (er) { }
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(pixC, 0, 0, W, H); ctx.fillStyle = 'rgba(0,0,0,.13)'; const rh = H / ch;
   for (let r = 1; r < ch; r++) ctx.fillRect(0, r * rh - Math.max(1, rh * 0.18), W, Math.max(1, rh * 0.18)); ctx.restore(); return true;
+}
+/* ---------- collage de archivo: recorte en semitono sobre papel de periódico, cinta, etiqueta, sello e hilo rojo, montado en stop-motion ---------- */
+const colDur = it => Math.max(1.6, Math.min(4.2, (it.dur || 4) * 0.7));
+function colRnd(sd) { let x = (sd >>> 0) || 1; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+function colBorde(r, w, h, paso, amp) { const pts = [], x = -w / 2, y = -h / 2;
+  const lado = (x0, y0, x1, y1) => { const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / paso)); for (let k = 0; k < n; k++) { const f = k / n; pts.push([x0 + (x1 - x0) * f + (r() - 0.5) * amp, y0 + (y1 - y0) * f + (r() - 0.5) * amp]); } };
+  lado(x, y, x + w, y); lado(x + w, y, x + w, y + h); lado(x + w, y + h, x, y + h); lado(x, y + h, x, y); return pts; }
+function colPath(ctx, pts) { ctx.beginPath(); pts.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); }
+function colTextos(e) {
+  const t = e.texto || '', an = t.match(/\b(1\d\d\d|20\d\d)\b/), pal = t.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 5).slice(0, 2);
+  const cap = (e.cap || '').trim(), etq = (cap && cap.split(/\s+/).length <= 4 ? cap : (pal.join(' ') || 'Expediente')).toUpperCase().slice(0, 24);
+  return { etq, sello: an ? an[1] : 'ARCHIVO' };
+}
+function colPrep(e, i, W, H) {
+  const img = e.visual.tipo !== 'tarjeta' ? getVisual(e) : null; if (e.visual.tipo !== 'tarjeta' && !img) return null;
+  const key = 'archivo|' + e.id + '|' + W + 'x' + H, f = e.fx || {}, sig = [e.cap || '', e.texto || '', P.ajustes.estilo || '', f.encX, f.encY, f.encZ, f.filtro, e.visual.ver || 0].join('|');
+  const c0 = dibCache.get(key); if (c0 && c0.img === img && c0.sig === sig) { dibCache.delete(key); dibCache.set(key, c0); return c0; }
+  const base = dibCv(W, H); dibRaw = true; try { drawSceneBase(base.getContext('2d'), W, H, { e, i, dur: 4, final: true }, 0, false); } finally { dibRaw = false; }
+  const r = colRnd(hsh(String(e.id)) + i * 7919), m = Math.min(W, H), vert = H > W, TW = '"Courier New", Courier, monospace';
+  /* papel de periódico envejecido: grano, columnas de texto y un diagrama técnico */
+  const bg = dibCv(W, H), bx = bg.getContext('2d'); bx.fillStyle = '#e6ddc6'; bx.fillRect(0, 0, W, H);
+  const gw = Math.max(8, Math.round(W / 3)), gh = Math.max(8, Math.round(H / 3)), gc = dibCv(gw, gh), gx = gc.getContext('2d'), gi = gx.createImageData(gw, gh);
+  for (let k = 0; k < gw * gh; k++) { const v = 150 + Math.random() * 105; gi.data[k * 4] = v; gi.data[k * 4 + 1] = v * 0.94; gi.data[k * 4 + 2] = v * 0.8; gi.data[k * 4 + 3] = 46; }
+  gx.putImageData(gi, 0, 0); bx.drawImage(gc, 0, 0, W, H);
+  const nc = vert ? 2 : 4, cwc = W / nc, lh = m * 0.016; bx.fillStyle = 'rgba(55,47,36,.14)';
+  for (let c = 0; c < nc; c++) for (let y = m * 0.13; y < H - m * 0.04; y += lh * 1.7) { if (r() < 0.05) { y += lh * 2.2; continue; } bx.fillRect(c * cwc + cwc * 0.08, y, cwc * (0.6 + r() * 0.24), lh * 0.55); }
+  bx.fillStyle = 'rgba(40,34,26,.2)'; bx.fillRect(W * 0.06, m * 0.04, W * (vert ? 0.7 : 0.46), m * 0.05); bx.fillRect(0, m * 0.11, W, Math.max(1, m * 0.003));
+  bx.strokeStyle = 'rgba(115,85,45,.24)'; bx.lineWidth = Math.max(1, m * 0.002); const dxc = W * (0.2 + r() * 0.6), dyc = H * (0.3 + r() * 0.4), R = m * 0.34;
+  bx.beginPath(); bx.arc(dxc, dyc, R, 0, 7); bx.stroke(); bx.beginPath(); bx.arc(dxc, dyc, R * 0.62, 0, 7); bx.stroke();
+  bx.beginPath(); bx.moveTo(dxc - R * 1.25, dyc); bx.lineTo(dxc + R * 1.25, dyc); bx.moveTo(dxc, dyc - R * 1.25); bx.lineTo(dxc, dyc + R * 1.25); bx.stroke();
+  for (let a = 0; a < 12; a++) { const an = a / 12 * Math.PI * 2; bx.beginPath(); bx.moveTo(dxc + Math.cos(an) * R * 0.95, dyc + Math.sin(an) * R * 0.95); bx.lineTo(dxc + Math.cos(an) * R * 1.05, dyc + Math.sin(an) * R * 1.05); bx.stroke(); }
+  /* el recorte principal: la escena en semitono blanco y negro, con un leve fuera de registro */
+  const cw = Math.round(vert ? W * 0.84 : W * 0.58), ch = Math.round(vert ? H * 0.46 : H * 0.68), ccx = vert ? W / 2 : W * 0.44, ccy = vert ? H * 0.42 : H * 0.48;
+  const st = Math.max(3, m / 92), nx = Math.ceil(cw / st) + 1, ny = Math.ceil(ch / st) + 1, sm = dibCv(nx, ny), sx = sm.getContext('2d');
+  sx.drawImage(base, ccx - cw / 2, ccy - ch / 2, cw, ch, 0, 0, nx, ny);
+  let px; try { px = sx.getImageData(0, 0, nx, ny).data; } catch (er) { return null; }
+  const n = nx * ny, L = new Float32Array(n); let mu = 0, lo = 1, hi = 0;
+  for (let k = 0; k < n; k++) { L[k] = (px[k * 4] * 0.299 + px[k * 4 + 1] * 0.587 + px[k * 4 + 2] * 0.114) / 255; mu += L[k]; }
+  const inv = e.visual.tipo === 'tarjeta' && mu / n < 0.4; for (let k = 0; k < n; k++) { if (inv) L[k] = 1 - L[k]; lo = Math.min(lo, L[k]); hi = Math.max(hi, L[k]); } const spn = Math.max(0.15, hi - lo);
+  const cut = dibCv(cw, ch), ux = cut.getContext('2d'); ux.fillStyle = '#efe7d3'; ux.fillRect(0, 0, cw, ch);
+  for (const [off, col] of [[st * 0.2, 'rgba(105,92,74,.38)'], [0, '#1b1712']]) { ux.fillStyle = col; ux.beginPath();
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { let v = (L[y * nx + x] - lo) / spn; v = dibCl((v - 0.5) * 1.35 + 0.5); const rad = st * 0.64 * Math.sqrt(1 - v); if (rad < 0.3) continue;
+      const X = (x + (y % 2 ? 0.5 : 0)) * st + off, Y = y * st + off * 0.6; ux.moveTo(X + rad, Y); ux.arc(X, Y, rad, 0, 7); }
+    ux.fill(); }
+  ux.globalAlpha = 0.5; ux.drawImage(gc, 0, 0, cw, ch); ux.globalAlpha = 1;
+  const tx = colTextos(e), rot = (r() - 0.5) * 0.07, cutPts = colBorde(r, cw, ch, m * 0.028, m * 0.006);
+  /* trozo de papel sepia rasgado, detrás */
+  const sw = cw * (0.62 + r() * 0.2), sh = ch * (0.55 + r() * 0.2), scrap = { cx: ccx - cw * 0.3, cy: ccy - ch * 0.22, rot: -0.08 + r() * 0.04, pts: colBorde(r, sw, sh, m * 0.012, m * 0.016) };
+  /* etiqueta escrita a máquina */
+  const fl = m * 0.042; ux.font = `700 ${fl}px ${TW}`; const lw = ux.measureText(tx.etq).width + fl * 1.4, lab = dibCv(lw, fl * 1.9), lx = lab.getContext('2d');
+  lx.fillStyle = '#f5f0e2'; lx.fillRect(0, 0, lw, fl * 1.9); lx.globalAlpha = 0.35; lx.drawImage(gc, 0, 0, lw, fl * 1.9); lx.globalAlpha = 1;
+  lx.font = `700 ${fl}px ${TW}`; lx.fillStyle = '#1b1712'; lx.textBaseline = 'middle'; lx.fillText(tx.etq, fl * 0.7, fl * 0.98);
+  const labPos = vert ? { x: W * 0.1, y: ccy + ch / 2 + fl * 0.6, rot: -0.03 } : { x: ccx - cw / 2 - fl * 0.6, y: ccy + ch / 2 - fl * 0.8, rot: -0.035 };
+  /* sello rojo con tinta irregular */
+  const fs = m * 0.05; ux.font = `800 ${fs}px ${TW}`; const sww = ux.measureText(tx.sello).width + fs * 1.3, shh = fs * 1.75, sel = dibCv(sww, shh), sl = sel.getContext('2d');
+  sl.strokeStyle = sl.fillStyle = '#b3121b'; sl.lineWidth = Math.max(2, fs * 0.13); roundRect(sl, sl.lineWidth, sl.lineWidth, sww - sl.lineWidth * 2, shh - sl.lineWidth * 2, fs * 0.2); sl.stroke();
+  sl.font = `800 ${fs}px ${TW}`; sl.textAlign = 'center'; sl.textBaseline = 'middle'; sl.fillText(tx.sello, sww / 2, shh / 2 + fs * 0.04);
+  sl.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 260; k++) { sl.beginPath(); sl.arc(r() * sww, r() * shh, r() * fs * 0.06 + 0.4, 0, 7); sl.fill(); }
+  const selPos = vert ? { x: W * 0.72, y: ccy - ch / 2 - shh * 0.75, rot: -0.12 } : { x: (ccx + cw / 2 + W) / 2, y: H * 0.3, rot: -0.16 };
+  const pinA = { x: labPos.x + lw * 0.93, y: labPos.y + fl * 0.95 }, pinB = vert ? { x: W * 0.86, y: Math.min(H * 0.9, pinA.y + H * 0.07) } : { x: W * 0.88, y: Math.min(H * 0.86, pinA.y + H * 0.05) };
+  const out = { img, sig, bg, cut, cutPts, cw, ch, ccx, ccy, rot, scrap, lab, labPos, lw, sel, selPos, pinA, pinB };
+  dibCache.set(key, out); while (dibCache.size > 12) dibCache.delete(dibCache.keys().next().value);
+  return out;
+}
+function colCinta(ctx, x, y, w, h, ro) { ctx.save(); ctx.translate(x, y); ctx.rotate(ro); ctx.beginPath(); const z = 5, dz = h / z;
+  ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); for (let k = 1; k <= z; k++) ctx.lineTo(w / 2 + (k % 2 ? -dz * 0.4 : 0), -h / 2 + dz * k);
+  ctx.lineTo(-w / 2, h / 2); for (let k = z - 1; k >= 0; k--) ctx.lineTo(-w / 2 + (k % 2 ? dz * 0.4 : 0), -h / 2 + dz * k); ctx.closePath();
+  ctx.fillStyle = 'rgba(236,226,192,.62)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore(); }
+function colPin(ctx, x, y, m) { ctx.save(); ctx.shadowColor = 'rgba(30,20,5,.45)'; ctx.shadowBlur = m * 0.008; ctx.shadowOffsetX = m * 0.003; ctx.shadowOffsetY = m * 0.004;
+  ctx.fillStyle = '#b4852a'; ctx.beginPath(); ctx.arc(x, y, m * 0.013, 0, 7); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.fillStyle = '#f1d68e'; ctx.beginPath(); ctx.arc(x - m * 0.004, y - m * 0.004, m * 0.004, 0, 7); ctx.fill(); ctx.restore(); }
+function drawArchivo(ctx, W, H, it, t) {
+  const c = colPrep(it.e, it.i || 0, W, H); if (!c) return false;
+  const D = colDur(it), m = Math.min(W, H), fin = !!it.final, tq = fin ? D : (t < D ? Math.floor(t * 12) / 12 : t), p = fin ? 1 : dibCl(tq / D);
+  const ph = (a, b) => dibCl((p - a) / (b - a)), viv = fin ? 0 : dibCl((t - D) / 0.4);
+  const som = on => { ctx.shadowColor = on ? 'rgba(45,28,10,.38)' : 'transparent'; ctx.shadowBlur = on ? m * 0.014 : 0; ctx.shadowOffsetX = on ? m * 0.005 : 0; ctx.shadowOffsetY = on ? m * 0.007 : 0; };
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(c.bg, 0, 0, W, H);
+  /* 1. el papel sepia de fondo entra deslizándose */
+  const a1 = ph(0, 0.16); if (a1 > 0) { const s = c.scrap; ctx.save(); ctx.translate(s.cx - (1 - dibEo(a1)) * W * 0.8, s.cy); ctx.rotate(s.rot); som(true); ctx.fillStyle = '#cfb991'; colPath(ctx, s.pts); ctx.fill(); ctx.restore(); }
+  /* 2. el recorte principal entra con roce y se posa con un pequeño rebote */
+  const a2 = ph(0.12, 0.42); if (a2 > 0) { const land = ph(0.42, 0.48), k = 1 + 0.03 * Math.sin(land * Math.PI), dy = (1 - dibEo(a2)) * H * 0.95, wob = viv * Math.sin(t * 1.6) * 0.0016;
+    ctx.save(); ctx.translate(c.ccx, c.ccy + dy); ctx.rotate(c.rot + wob); ctx.scale(k, k); som(true); ctx.fillStyle = '#efe7d3'; colPath(ctx, c.cutPts); ctx.fill(); som(false);
+    ctx.save(); colPath(ctx, c.cutPts); ctx.clip(); ctx.drawImage(c.cut, -c.cw / 2, -c.ch / 2); ctx.restore();
+    /* 3. dos tiras de cinta se aprietan sobre las esquinas */
+    [[0.5, 0.57, -1, -0.7], [0.55, 0.62, 1, 0.7]].forEach(([i0, i1, sx, ro]) => { const a = ph(i0, i1); if (a <= 0) return; const kk = 1 + 0.25 * (1 - dibEo(a)); ctx.save(); ctx.globalAlpha = Math.min(1, a * 2); ctx.translate(sx * c.cw / 2, -c.ch / 2); ctx.scale(kk, kk); colCinta(ctx, 0, 0, m * 0.17, m * 0.048, ro); ctx.restore(); });
+    ctx.restore(); }
+  /* 4. la etiqueta a máquina se desliza */
+  const a4 = ph(0.62, 0.72); if (a4 > 0) { const L = c.labPos; ctx.save(); ctx.translate(L.x - (1 - dibEo(a4)) * W * 0.6, L.y); ctx.rotate(L.rot); som(true); ctx.drawImage(c.lab, 0, 0); ctx.restore(); }
+  /* 5. el sello rojo se estampa */
+  const a5 = ph(0.72, 0.77); if (a5 > 0) { const S = c.selPos, kk = 1 + 0.5 * (1 - a5); ctx.save(); ctx.translate(S.x, S.y); ctx.rotate(S.rot); ctx.scale(kk, kk); ctx.globalAlpha = 0.88 * Math.min(1, a5 * 1.6); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(c.sel, -c.sel.width / 2, -c.sel.height / 2); ctx.restore(); }
+  /* 6. el hilo rojo se tiende de alfiler a alfiler */
+  const a6 = ph(0.79, 0.94); if (p >= 0.78) { const A = c.pinA, B = c.pinB, sag = m * (0.05 + viv * 0.004 * Math.sin(t * 2.1)), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + sag;
+    if (a6 > 0) { ctx.save(); ctx.strokeStyle = '#b3121b'; ctx.lineWidth = Math.max(1.5, m * 0.0045); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(40,20,10,.3)'; ctx.shadowBlur = m * 0.004; ctx.shadowOffsetY = m * 0.003; ctx.beginPath(); ctx.moveTo(A.x, A.y);
+      const N = 30; for (let k = 1; k <= Math.round(N * a6); k++) { const u = k / N; ctx.lineTo((1 - u) * (1 - u) * A.x + 2 * u * (1 - u) * mx + u * u * B.x, (1 - u) * (1 - u) * A.y + 2 * u * (1 - u) * my + u * u * B.y); } ctx.stroke(); ctx.restore(); }
+    colPin(ctx, A.x, A.y, m); if (a6 >= 1) colPin(ctx, B.x, B.y, m); }
+  ctx.restore(); return true;
+}
+/* sonidos de papel: recorte que se desliza, toque al posarse, cinta, sello y alfileres */
+function papelSfx(oac, out, t0, D) {
+  const corto = (t, d, fr, v, q) => { const s = ruido(oac, d), bp = oac.createBiquadFilter(), g = oac.createGain(); bp.type = 'bandpass'; bp.Q.value = q; bp.frequency.value = fr; env(g, t, v, Math.min(0.03, d * 0.2), d); s.connect(bp); bp.connect(g); g.connect(out); s.start(t); s.stop(t + d); };
+  corto(t0, 0.24, 900, 0.08, 0.7); corto(t0 + D * 0.12, Math.max(0.2, D * 0.3), 1300, 0.07, 0.6); corto(t0 + D * 0.43, 0.06, 320, 0.16, 0.9);
+  corto(t0 + D * 0.5, 0.12, 3200, 0.06, 1.5); corto(t0 + D * 0.55, 0.12, 3000, 0.06, 1.5); corto(t0 + D * 0.62, 0.2, 1600, 0.05, 0.8);
+  golpe(oac, out, t0 + D * 0.72, 0.22); tic(oac, out, t0 + D * 0.78); tic(oac, out, t0 + D * 0.94);
 }
 /* cifras como gráfico: círculo, línea del tiempo, iconos, monedas o columna */
 function drawInfo(ctx, W, H, d, v, txt, acc, al, age) {
@@ -2058,6 +2161,7 @@ $('#segEsc').onchange = e => { P.ajustes.segEscena = +e.target.value; desgInfo()
 $('#bDurAudio').onclick = async () => { try { const b = await decodeOwn(); if (b) { P.ajustes.durTotal = Math.round(b.duration); $('#durTotal').value = fmtTime(b.duration); desgInfo(); save(); } } catch (e) { toast('No se pudo leer la duración del audio.'); } };
 $('#ptitle').addEventListener('input', e => { P.titulo = e.target.value; save(); });
 let aiCtl = null;
+const TONO_ARCHIVO = `\n\nESTILO DOCUMENTAL DE ARCHIVO: empieza directamente con una fecha, un lugar y una acción física concreta (30 a 40 palabras). Tono sobrio y periodístico, sin sensacionalismo ni detalles escabrosos: frases declarativas cortas o medias, una sola idea por frase, unidas con conectores de causa y tiempo (días más tarde, debido a esto, paralelamente). Céntrate en hechos, pruebas, mapas y cronología. Usa solo datos verificables: si una fecha, un nombre o una cifra no es segura, no la pongas. No uses rayas largas (—), solo comas, dos puntos, paréntesis o guiones cortos. La última frase, de 12 palabras como máximo, cierra sobre algo concreto (un nombre, una cifra, un objeto o una fecha) y deja una pregunta abierta: lo que quedó, el dato que falta, una contradicción o el balance final.`;
 const PROMPT_GUION = `Escribe el guion narrado de un vídeo de YouTube de unos {minutos} minutos (unas {palabras} palabras) en {idioma}.
 Tema: {tema}
 Tono: {tono}
@@ -2120,6 +2224,7 @@ $('#bAiGen').onclick = async () => {
   const vars = { tema, palabras: min * 145, minutos: min, idioma: lang, tono: $('#aiTono').value, publico: $('#aiPub').value.trim() || 'público general' };
   let prompt = (aiShort ? PROMPT_SHORT : ($('#aiPrompt').value.trim() || PROMPT_GUION)).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
   prompt += INSTR_BUSQ;
+  if (/archivo/i.test($('#aiTono').value)) prompt += TONO_ARCHIVO;
   if (P.ajustes.canalTono) prompt += `\n\nESTILO DEL CANAL (síguelo, sin copiar a nadie): ${P.ajustes.canalTono}`;
   const ref = $('#aiRef').value.trim();
   if (ref) prompt += `\n\nGUION DE REFERENCIA: imita su ritmo, su manera de enganchar y su estructura, pero con contenido nuevo sobre el tema. No copies sus frases.\n«${ref.slice(0, 6000)}»`;
@@ -2547,7 +2652,9 @@ LOOKS.push(
   { id: 'pizarra', nom: 'Pizarra blanca', desc: 'Una mano lo dibuja con rotulador', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pizarra' } },
   { id: 'tiza', nom: 'Pizarra de tiza', desc: 'Trazo a trazo, en verde', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'tiza' } },
   { id: 'acuarela', nom: 'Acuarela', desc: 'Se pinta a pinceladas', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'acuarela' } },
-  { id: 'pixel', nom: 'Pixel retro', desc: 'Videojuego de 16 bits', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pixel' } });
+  { id: 'pixel', nom: 'Pixel retro', desc: 'Videojuego de 16 bits', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pixel' } },
+  { id: 'archivo', nom: 'Collage de archivo', desc: 'Prensa antigua, sello e hilo rojo', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'archivo' } });
+LOOKS.forEach(l => { if (!('collage' in l.aj)) l.aj.collage = false; });
 async function renderLooks() {
   const g = $('#lookGal'), v = P.ajustes.formato === 'v', cw = v ? 180 : 320, ch = v ? 320 : 180;
   g.innerHTML = LOOKS.map(l => `<button type="button" class="btn" data-look="${l.id}" style="display:block;padding:6px;text-align:left;height:auto;white-space:normal"><canvas width="${cw}" height="${ch}" style="width:100%;border-radius:8px;background:#000;display:block"></canvas><b style="display:block;margin-top:6px">${l.nom}</b><small style="color:var(--muted)">${l.desc}</small></button>`).join('');
@@ -2562,7 +2669,7 @@ $('#lookDet').addEventListener('toggle', () => { if ($('#lookDet').open) renderL
 $('#lookGal').onclick = e => { const b = e.target.closest('[data-look]'); if (!b) return; const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj); save(); syncVozUI(); drawStylePrev(); toast(`Look «${l.nom}» aplicado`); };
 /* ---------- aprende de un canal: títulos y miniaturas que pega el usuario ---------- */
 let acMins = [], acRec = null;
-const AC_LOOK = { pizarra: 'Pizarra blanca', tiza: 'Pizarra de tiza', acuarela: 'Acuarela', pixel: 'Pixel retro', normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje', collage: 'Collage explicativo' };
+const AC_LOOK = { pizarra: 'Pizarra blanca', tiza: 'Pizarra de tiza', acuarela: 'Acuarela', pixel: 'Pixel retro', archivo: 'Collage de archivo', normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje', collage: 'Collage explicativo' };
 const AC_TH = { clasico: 'Clásico', impacto: 'Impacto', documental: 'Documental', panel: 'Panel de color' };
 const AC_MUS = { calma: 'Tranquila', luz: 'Inspiradora', noche: 'Misterio', fiesta: 'Alegre' };
 const AC_SUB = { karaoke: 'Palabra a palabra', grande: 'Grandes', cinetico: 'Texto cinético' };
@@ -2616,7 +2723,7 @@ Responde SOLO con un JSON válido, sin texto alrededor, con estas claves:
 {"resumen":"de qué va el canal y qué lo hace funcionar, en 1-2 frases",
 "tono":"cómo narra: ritmo, gancho, forma de hablar, en 2 frases, como instrucciones para quien escribe el guion",
 "formula":"la fórmula de sus títulos en una frase, con un ejemplo inventado",
-"look":"uno de: normal, cine, vhs, s8, noti, album, collage, pizarra, tiza, acuarela, pixel (pizarra para tutoriales; collage para explicar el origen o el porqué de algo)",
+"look":"uno de: normal, cine, vhs, s8, noti, album, collage, archivo, pizarra, tiza, acuarela, pixel (pizarra para tutoriales; collage para explicar el origen o el porqué de algo; archivo para documentales de historia, sucesos, misterios y finanzas)",
 "miniatura":"uno de: clasico, impacto, documental, panel",
 "color":"color principal de sus miniaturas en #rrggbb, o vacío si no hay miniaturas",
 "musica":"una de: calma, luz, noche, fiesta",
@@ -3767,7 +3874,8 @@ const NANO_ESTILOS = {
   lapiz: 'Detailed graphite pencil sketch on cream paper, cross-hatching and soft shading, hand-drawn look, monochrome.',
   oleo: 'Classical oil painting on canvas, visible brush strokes, rich deep colors, dramatic chiaroscuro lighting.',
   papel: 'Cut paper collage illustration, layered paper shapes with soft drop shadows, textured craft paper, playful colors.',
-  pixel: 'Detailed 16-bit pixel art, limited color palette, crisp pixels, retro video game look.'
+  pixel: 'Detailed 16-bit pixel art, limited color palette, crisp pixels, retro video game look.',
+  archivo: 'Editorial archival paper-cut collage, physically assembled on aged newsprint and vintage technical diagrams; high-contrast monochrome halftone photo cutouts with raw scissor edges and subtle misregistration; torn paper fragments, translucent tape strips, typewritten label inserts, crisp ink stamp impressions and thin crimson string between brass pins; palette limited to bone white, sepia, newsprint gray and deep black, with crimson as the only accent; visible paper grain and offset print texture; matte finish; flat top-down lighting with soft contact shadows between layers. Restrained editorial layout with generous negative space. Non-digital, non-3D, no glossy effects, no smooth gradients, no watermarks, no logos. Any text only as a short label of 1 to 4 words on a paper strip or stamp.'
 };
 /* cambia el bloque de coherencia y lo actualiza dentro de cada prompt ya escrito */
 function nanoBloque(nuevo) {
@@ -4144,7 +4252,7 @@ function addSfx(oac, tl) {
     }
   });
   if (a.detonantes && a.subt !== 'cinetico') tl.items.forEach(it => { if (a.datos !== false && !it.e.sinDato && datoDe(it.e.texto)) return; const d = detTiempo(it); if (d && dentro(it.start + d.t0)) { golpe(oac, out, it.start + d.t0, 0.45); any = true; } });
-  tl.items.forEach(it => { const md = dibDe(it.e); if (!md || !dentro(it.start + 0.05)) return; if (md === 'pixel') bip(oac, out, it.start + 0.02); else { const d = Math.min(dibDur(it), T - it.start - 0.1); if (d > 0.3) roce(oac, out, it.start + 0.1, d, md); } any = true; });
+  tl.items.forEach(it => { const md = dibDe(it.e); if (!md || !dentro(it.start + 0.05)) return; if (md === 'pixel') bip(oac, out, it.start + 0.02); else if (md === 'archivo') papelSfx(oac, out, it.start, colDur(it)); else { const d = Math.min(dibDur(it), T - it.start - 0.1); if (d > 0.3) roce(oac, out, it.start + 0.1, d, md); } any = true; });
   (P.textos || []).forEach(x => { if (!x.texto || !dentro(x.t0)) return; pop(oac, out, x.t0); if (x.estilo === 'subs' && dentro(x.t0 + 1.62)) { tic(oac, out, x.t0 + 1.5); ding(oac, out, x.t0 + 1.62); } any = true; });
   if (a.subsAuto && tl.items.length > 1) for (const t0 of subsMomentos(T)) if (dentro(t0 + 1.62)) { tic(oac, out, t0 + 1.5); ding(oac, out, t0 + 1.62); any = true; }
   return any;
