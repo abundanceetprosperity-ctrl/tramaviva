@@ -49,7 +49,7 @@ y abre http://localhost:8765
 
 ## Créditos y licencias de terceros
 
-- Voces «carlfm» (español) y «lessac» (inglés) de [Piper](https://github.com/rhasspy/piper), licencia MIT.
+- Voces de [Piper](https://github.com/rhasspy/piper) (código MIT): «carlfm» (español de España), «ljspeech» y «bryce» (inglés de EE. UU.), dominio público; «ald» (español de México), The Unlicense.
 - [eSpeak NG](https://github.com/espeak-ng/espeak-ng) mediante [piper-phonemize](https://github.com/rhasspy/piper-phonemize), licencia GPL-3.0.
 - [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), licencia MIT.
 - Tipografía [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), SIL Open Font License 1.1 (`fonts/OFL-ArchivoBlack.txt`).

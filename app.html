@@ -28,6 +28,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+/* modo sencillo: lo marcado como .adv solo se ve con «Más opciones» */
+body.simple .adv:not(.keep:has(input:checked)){display:none!important}
+.steps #bModo{margin-left:auto;align-self:center;min-height:36px;padding:0 14px;border:1px solid #3a4170;border-radius:999px;color:#fff;font-size:14px}
+body.simple #v-guion .grid2{grid-template-columns:minmax(0,1fr)}
+@media (min-width:901px){body.simple #autoCard .auto-grid,body.simple #lookGal{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+#lookGal .btn.on{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -48,10 +54,11 @@ button{cursor:pointer}
 .rrow ul{margin:0 0 6px;padding-left:18px;font-size:15px}.rrow .acts{display:flex;gap:6px;flex-wrap:wrap}
 .rrow .acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;color:inherit}
 .auto{border:2px solid var(--orange);margin-bottom:6px}
-.auto-grid{display:grid;grid-template-columns:2fr repeat(5,minmax(120px,1fr));gap:12px;align-items:start}
+.auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}
 .auto-grid select,.auto-grid textarea{width:100%}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:6px}
-@media (max-width:900px){.auto-grid{grid-template-columns:1fr 1fr}.auto-tema{grid-column:1/-1}}
+.auto-tema{grid-column:1/-1}
+@media (max-width:900px){.auto-grid{grid-template-columns:1fr 1fr}}
 .cola{margin-top:16px;border-top:1px solid var(--line,rgba(255,255,255,.12));padding-top:12px}.cola summary{cursor:pointer;font-weight:700}
 .cola textarea{width:100%;margin-top:8px}.cola ol{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}.cola li{line-height:1.4}
 .cola li .st{font-size:13px;opacity:.8;margin-left:6px}.cola li.ok .st{color:#2EC4B6;opacity:1}.cola li.err .st{color:#ff8a7a;opacity:1}.cola li a{margin-left:8px}
@@ -247,7 +254,8 @@ dialog.wide{max-width:min(920px,94vw)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
-<body>
+<body class="simple">
+<script>try { if (localStorage.getItem('tv-modo') === 'todo') document.body.classList.remove('simple'); } catch (e) { }</script>
 <header class="top">
   <div class="mark" aria-label="Tramaviva">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="7" width="32" height="24" rx="5" fill="#2EC4B6"/><path d="M1 12 L9 3 L33 3 L33 7 L1 7Z" fill="#FF8A3D"/><path d="M8 7 L13 3M16 7 L21 3M24 7 L29 3" stroke="#1E2340" stroke-width="2.4"/><path d="M14 14 L23 19 L14 24Z" fill="#1E2340"/></svg>
@@ -266,30 +274,32 @@ dialog.wide{max-width:min(920px,94vw)}
   <button type="button" data-v="escenas"><b>3</b>Escenas</button>
   <button type="button" data-v="editor"><b>4</b>Editor</button>
   <button type="button" data-v="exportar"><b>5</b>Exportar</button>
+  <button type="button" id="bModo" aria-pressed="false">Más opciones</button>
 </nav>
 <main>
 <!-- 1 GUION -->
 <section class="view on" id="v-guion">
   <section class="card auto" id="autoCard" aria-labelledby="autoH">
     <h1 id="autoH" style="margin:0 0 4px">Hazlo todo</h1>
-    <p class="lead" style="margin:0 0 14px">Escribe el tema, elige la voz y pulsa el botón. Tramaviva escribe el guion, dibuja las escenas, pone la voz y los subtítulos y crea el vídeo. Después puedes cambiar lo que quieras.</p>
+    <p class="lead" style="margin:0 0 14px">Escribe el tema, elige la voz y pulsa el botón. Tramaviva escribe el guion, pone las imágenes, la voz, la música y los subtítulos, y crea el vídeo. Después puedes cambiar lo que quieras.</p>
     <div class="auto-grid">
       <div class="auto-tema">
         <label class="f" for="auTema">Tema del vídeo</label>
         <textarea id="auTema" rows="2" placeholder="Por ejemplo: qué ver en Londres en tres días"></textarea>
         <label class="chk"><input type="checkbox" id="auMio"> Ya tengo el guion: uso el que está escrito abajo</label>
       </div>
-      <div><label class="f" for="auPlan">Tipo de vídeo</label><select id="auPlan"><option value="normal">Vídeo con capítulos</option><option value="short">Short explicativo (45–60 s, vertical)</option></select></div>
-      <div><label class="f" for="auVoz">Voz</label><select id="auVoz"><option value="tv-es">Voz Tramaviva en español</option><option value="tv-en">Voz Tramaviva en inglés</option><option value="ninguna">Sin voz, solo subtítulos</option></select></div>
+      <div class="adv"><label class="f" for="auPlan">Tipo de vídeo</label><select id="auPlan"><option value="normal">Vídeo con capítulos</option><option value="short">Short explicativo (45–60 s, vertical)</option></select></div>
+      <div><label class="f" for="auVoz">Voz</label><select id="auVoz"><option value="ninguna">Sin voz, solo subtítulos</option></select></div>
       <div><label class="f" for="auMin">Duración</label><select id="auMin"><option value="1">1 minuto</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option><option value="8">8 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="25">25 minutos</option><option value="30">30 minutos</option></select></div>
-      <div><label class="f" for="auEst">Estilo de los dibujos</label><select id="auEst"></select></div>
+      <div><label class="f" for="auLook">Look del vídeo</label><select id="auLook"></select></div>
+      <div class="adv"><label class="f" for="auEst">Colores de las tarjetas</label><select id="auEst"></select></div>
       <div><label class="f" for="auFmt">Formato</label><select id="auFmt"><option value="h">Horizontal (YouTube)</option><option value="v">Vertical (Shorts, Reels)</option></select></div>
     </div>
     <p class="hint" id="trialNote" hidden style="margin:12px 0 0"></p>
-    <label class="chk" style="margin-top:10px"><input type="checkbox" id="auPj"> Con un presentador dibujado que aparece en todas las escenas</label>
+    <label class="chk adv" style="margin-top:10px"><input type="checkbox" id="auPj"> Con un presentador dibujado que aparece en todas las escenas</label>
     <div class="row" style="margin-top:14px"><button class="btn or" id="bAuto" type="button">Hazlo todo</button><button class="btn sm" id="bAutoStop" type="button" hidden>Parar</button><span class="meta" id="auMsg" aria-live="polite"></span></div>
     <div class="prog" id="auProg" hidden><div class="bar"><i></i></div><p></p></div>
-    <details class="cola" id="colaBox"><summary>Cola de vídeos: deja varios temas y se hacen uno detrás de otro</summary>
+    <details class="cola adv" id="colaBox"><summary>Cola de vídeos: deja varios temas y se hacen uno detrás de otro</summary>
       <label class="f" for="auCola" style="margin-top:8px">Un tema por línea (máximo 20). Se usan la voz, el tipo, el estilo y el formato de arriba.</label>
       <textarea id="auCola" rows="4" placeholder="El día que Sony perdió su clave secreta&#10;Por qué el guepardo no puede correr más de 30 segundos&#10;Qué ver en Londres en tres días"></textarea>
       <div class="row" style="margin-top:10px"><button class="btn or" id="bCola" type="button">Crear todos</button><button class="btn sm" id="bColaStop" type="button" hidden>Parar la cola</button><span class="meta" id="colaMsg" aria-live="polite"></span></div>
@@ -297,7 +307,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <ol id="colaList"></ol>
     </details>
   </section>
-  <section class="card auto" id="audioCard" style="margin-top:16px" aria-labelledby="audH">
+  <section class="card auto adv" id="audioCard" style="margin-top:16px" aria-labelledby="audH">
     <h2 id="audH" style="margin:0 0 4px">Empieza desde tu audio</h2>
     <p class="lead" style="margin:0 0 14px">¿Ya tienes la narración grabada? Súbela: Tramaviva la escucha, la escribe y la corta en escenas al ritmo de tu voz. Después pones las imágenes y montas.</p>
     <div class="auto-grid" style="grid-template-columns:2fr repeat(2,minmax(140px,1fr))">
@@ -311,7 +321,7 @@ dialog.wide{max-width:min(920px,94vw)}
     <div class="row" style="margin-top:12px"><button class="btn or" id="bAud" type="button">Preparar desde el audio</button><span class="meta" id="audMsg" aria-live="polite"></span></div>
     <div class="prog" id="audProg" hidden><div class="bar"><i></i></div><p></p></div>
   </section>
-  <p class="hint" style="margin:18px 0 8px">O hazlo paso a paso:</p>
+  <p class="hint" style="margin:18px 0 8px">¿Ya tienes el guion? Pégalo aquí y sigue paso a paso:</p>
   <div class="grid2">
     <div>
       <h1>Escribe o pega tu guion</h1>
@@ -322,7 +332,7 @@ dialog.wide{max-width:min(920px,94vw)}
         <span class="meta" id="gStats"></span>
         <button class="btn cy" id="bToVoz" type="button">Siguiente: voz y estilo</button>
       </div>
-      <div class="card" style="margin-top:16px">
+      <div class="card adv" style="margin-top:16px">
         <h2>Cómo dividir en escenas</h2>
         <div class="seg" role="radiogroup" aria-label="Cómo dividir en escenas" style="margin-top:8px">
           <label><input type="radio" name="desg" value="frases">Por frases</label>
@@ -336,7 +346,7 @@ dialog.wide{max-width:min(920px,94vw)}
         <p class="hint" id="desgInfo"></p>
       </div>
     </div>
-    <aside class="card ai" id="aiPanel">
+    <aside class="card ai adv" id="aiPanel">
       <h2>Escribir con IA</h2>
       <p class="hint" style="margin-top:0">Usa tu cuenta de Claude, sin coste extra. El texto aparece en el guion y puedes editarlo.</p>
       <label class="f" for="aiTema">Tema del vídeo</label>
@@ -367,8 +377,14 @@ dialog.wide{max-width:min(920px,94vw)}
 <!-- 2 VOZ Y ESTILO -->
 <section class="view" id="v-voz">
   <h1>Voz y estilo</h1>
-  <p class="lead">Elige quién narra, el formato y cómo se ven los subtítulos. Puedes cambiarlo cuando quieras.</p>
-  <div class="card" id="perfCard" style="margin-bottom:16px">
+  <p class="lead">Elige un look, quién narra y la música. Lo demás ya viene ajustado.</p>
+  <div class="card" id="lookCard" style="margin-bottom:16px">
+    <h2>Look del vídeo</h2>
+    <p class="hint" style="margin:4px 0 10px">Así se ve tu primera escena con cada look. Pulsa uno para usarlo en todo el vídeo.</p>
+    <div id="lookGal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px"></div>
+    <div id="canalBox" style="margin-top:12px"><label class="f" for="canal">Nombre de tu canal, para el Noticiero (opcional)</label><input type="text" id="canal" maxlength="24" placeholder="Por ejemplo: Mundo al día" style="width:100%;margin-top:4px"></div>
+  </div>
+  <div class="card adv" id="perfCard" style="margin-bottom:16px">
     <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Perfil de canal</h2><span class="meta" id="perfInfo"></span></div>
     <p class="hint" style="margin:4px 0 10px">Guarda tu voz, tu música, tus subtítulos, tu look, tu logo y tu miniatura con un nombre. Al crear un vídeo nuevo se usa el último perfil que aplicaste, para no repetirlo cada vez.</p>
     <div class="row" style="gap:8px;align-items:center">
@@ -391,24 +407,22 @@ dialog.wide{max-width:min(920px,94vw)}
       <div class="row" style="margin-top:10px;gap:8px;align-items:center"><button class="btn cy" id="bAcAnal" type="button">Analizar el canal</button><span class="meta" id="acMsg" role="status"></span></div>
       <div id="acRes" hidden style="margin-top:12px;padding:12px;border:1px solid var(--line,#2a2d40);border-radius:10px"></div>
     </details>
-    <details id="lookDet" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Galería de looks con tu propia imagen</summary>
-      <p class="hint" style="margin:6px 0 8px">Así se vería tu primera escena con cada look. Pulsa uno para usarlo.</p>
-      <div id="lookGal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px"></div>
-    </details>
   </div>
   <div class="grid2">
     <div>
     <div class="card">
       <h2>Narración</h2>
       <div class="choices" role="radiogroup" aria-label="Narración">
-        <label class="choice"><input type="radio" name="voz" value="tv"><div><strong>Voz Tramaviva</strong><span>Voz con IA en español o en inglés, que se genera en tu navegador. Gratis. La primera vez descarga unos 30 MB (español) o 42 MB (inglés).</span></div></label>
+        <label class="choice"><input type="radio" name="voz" value="tv"><div><strong>Voz Tramaviva</strong><span>Voz con IA en español o en inglés, que se genera en tu navegador. Gratis. La primera vez descarga unos 42 MB, y unos 19 MB por cada voz más que pruebes.</span></div></label>
         <label class="choice"><input type="radio" name="voz" value="propia"><div><strong>Tu propia narración</strong><span>Sube un audio con tu voz leyendo el guion (cualquier idioma). Las escenas se reparten según la longitud del texto.</span></div></label>
-        <label class="choice"><input type="radio" name="voz" value="escenas"><div><strong>Tu voz, escena por escena</strong><span>En el paso Escenas grabas (o subes) un audio corto para cada escena. El vídeo sigue exactamente tu ritmo.</span></div></label>
+        <label class="choice adv keep"><input type="radio" name="voz" value="escenas"><div><strong>Tu voz, escena por escena</strong><span>En el paso Escenas grabas (o subes) un audio corto para cada escena. El vídeo sigue exactamente tu ritmo.</span></div></label>
         <label class="choice"><input type="radio" name="voz" value="ninguna"><div><strong>Sin narración</strong><span>Solo imágenes y subtítulos, al ritmo de lectura.</span></div></label>
       </div>
       <div id="vozTV">
         <span class="f" style="display:block">Idioma de la voz</span>
         <div class="seg" role="radiogroup" aria-label="Idioma de la voz"><label><input type="radio" name="vozLang" value="es">Español</label><label><input type="radio" name="vozLang" value="en">Inglés (EE. UU.)</label></div>
+        <span class="f" style="display:block">Quién habla</span>
+        <div class="seg" role="radiogroup" aria-label="Quién habla" id="vozQuien"></div>
         <label class="f" for="rate">Velocidad de la voz: <span id="rateV">1,0</span></label>
         <input type="range" id="rate" min="0.8" max="1.3" step="0.05" value="1">
         <div class="row" style="margin-top:10px"><button class="btn" id="bVozTest" type="button">Escuchar una frase</button><span class="meta" id="vozMsg"></span></div>
@@ -444,17 +458,19 @@ dialog.wide{max-width:min(920px,94vw)}
     <div id="musVolBox">
       <label class="f" for="musVol">Volumen de la música: <span id="musVolV">50</span> %</label>
       <input type="range" id="musVol" min="0.05" max="1" step="0.05" value="0.5">
-      <label class="chk"><input type="checkbox" id="musDuck"> Bajar la música mientras se habla</label>
+      <label class="chk adv"><input type="checkbox" id="musDuck"> Bajar la música mientras se habla</label>
       <div class="row" style="margin-top:10px"><button class="btn" id="bMusTest" type="button">Escuchar 10 segundos</button><span class="meta" id="musMsg"></span></div>
     </div>
+    <div class="adv">
     <h2 style="margin-top:22px">Sonido del vídeo</h2>
     <p class="hint" style="margin-top:0">Pequeños retoques de audio, como los de un editor de vídeo. Se aplican al reproducir y al exportar.</p>
     <label class="choice" style="margin-top:8px"><input type="checkbox" id="vozClara"><div><strong>Voz más clara</strong><span>Quita el retumbe grave, realza la voz y empareja el volumen para que se entienda mejor, como el «aumentar claridad de la voz» de las apps de edición.</span></div></label>
     <label class="choice" style="margin-top:8px"><input type="checkbox" id="nivelar"><div><strong>Nivelar el volumen</strong><span>Sube todo el audio del vídeo a un volumen parejo y estándar para YouTube, sin que sature.</span></div></label>
     <label class="choice" style="margin-top:8px"><input type="checkbox" id="sfx"><div><strong>Efectos de sonido automáticos</strong><span>Un «whoosh» en los cambios de escena, una subida y un golpe grave en cada capítulo, un contador con «ding» en las cifras animadas, un «pop» cuando entra un texto y un golpe de arranque en los shorts. Los crea Tramaviva en tu navegador: sin descargas ni derechos de autor.</span></div></label>
     <div id="sfxBox" style="margin:8px 0 0 30px"><label class="f" for="sfxVol">Volumen de los efectos: <span id="sfxVolV">80</span> %</label><input type="range" id="sfxVol" min="0.1" max="1.5" step="0.05" value="0.8"><div class="row" style="margin-top:8px"><button class="btn sm" id="bSfxTest" type="button">Escuchar los efectos</button><span class="meta" id="sfxMsg"></span></div></div>
+    </div>
   </div>
-  <div class="card ai" id="bibliaCard" style="margin-top:20px">
+  <div class="card ai adv" id="bibliaCard" style="margin-top:20px">
     <h2>Biblia visual y personaje</h2>
     <p class="hint" style="margin-top:0">Para que todas las escenas se parezcan entre sí: la IA fija el estilo, la paleta, los personajes y los lugares del vídeo, y lo respeta en cada dibujo. Puedes editar el texto.</p>
     <div style="margin-top:6px">
@@ -500,13 +516,13 @@ dialog.wide{max-width:min(920px,94vw)}
       <p class="hint" style="margin-top:2px">Cambia las tarjetas, la miniatura y cómo dibuja la IA. Las ilustraciones ya hechas se rehacen con «Ilustrar todas con IA».</p>
       <div class="styles" id="styles" role="radiogroup" aria-label="Estilo visual"></div>
       </div>
+      <div class="adv">
       <h2 style="margin-top:22px">Imágenes</h2>
       <span class="f" style="display:block;margin-top:12px">Transición entre escenas</span>
       <div class="seg" role="radiogroup" aria-label="Transición entre escenas"><label><input type="radio" name="trans" value="fundido">Fundido</label><label><input type="radio" name="trans" value="deslizar">Deslizar</label><label><input type="radio" name="trans" value="barrido">Barrido</label><label><input type="radio" name="trans" value="zoom">Zoom</label><label><input type="radio" name="trans" value="corte">Corte</label></div>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="album"><div><strong>Álbum de viaje</strong><span>Cada foto cae como una polaroid sobre una mesa de madera, con el sitio escrito a mano; las anteriores quedan debajo. Ideal para viajes.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="collage"><div><strong>Collage explicativo</strong><span>Fotos recortadas en papel rasgado, círculo amarillo, titular subrayado que se pinta, sello con el año y página de periódico de fondo. Ideal para vídeos que explican la historia o el porqué de algo.</span></div></label>
       <label class="choice" style="margin-top:8px"><input type="checkbox" id="noticiero"><div><strong>Noticiero</strong><span>Titular abajo (el capítulo o el título del vídeo), cinta de noticias que se desliza y el nombre de tu canal en la esquina.</span></div></label>
-      <div id="canalBox" style="margin-top:6px"><label class="f" for="canal">Nombre del canal (opcional)</label><input type="text" id="canal" maxlength="24" placeholder="Por ejemplo: Mundo al día" style="width:100%;margin-top:4px"></div>
       <div class="choice" id="dibCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="dibujo"><strong>Dibujo animado</strong></label><span style="display:block">Cada escena se dibuja delante del espectador: una mano con rotulador en la pizarra blanca, tiza en la pizarra verde, acuarela que se pinta a pinceladas pixel art de 16 bits o un collage de prensa antigua que se monta pieza a pieza. Funciona con fotos, vídeos y dibujos.</span>
         <select id="dibujo" style="margin-top:8px;width:100%"><option value="">Ninguno</option><option value="pizarra">Pizarra blanca · una mano lo dibuja con rotulador</option><option value="tiza">Pizarra de tiza · trazo a trazo</option><option value="acuarela">Acuarela · se pinta a pinceladas</option><option value="pixel">Pixel retro · 16 bits</option><option value="archivo">Collage de archivo · prensa antigua que se monta en stop-motion</option></select></div></div>
       <div class="choice" id="retroCard" style="margin-top:8px;cursor:default"><div style="flex:1;min-width:0"><label for="retro"><strong>Look retro</strong></label><span style="display:block">Aspecto de cinta VHS de los 90 o de película Super 8 casera: color gastado, grano y rayas. Se puede combinar con Noticiero.</span>
@@ -518,6 +534,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <label class="choice" style="margin-top:10px"><input type="checkbox" id="autoIlus"><div><strong>Dibujos automáticos con IA</strong><span>Al crear el vídeo, la IA dibuja las escenas que no tengan foto, vídeo ni dibujo.</span></div></label>
       <label class="choice" style="margin-top:10px"><input type="checkbox" id="detCard"><div><strong>Palabras clave en grande</strong><span>La palabra más llamativa de cada escena sale en grande justo cuando la voz la dice, con un golpe de sonido si tienes los efectos activados.</span></div></label>
       <label class="choice" style="margin-top:10px"><input type="checkbox" id="capCard"><div><strong>Rótulo de capítulo</strong><span>Muestra el nombre del capítulo al empezar cada uno.</span></div></label>
+      </div>
       <h2 style="margin-top:22px">Tu marca en el vídeo</h2>
       <div class="row" style="gap:10px;align-items:center;margin-top:6px">
         <label class="btn sm" for="fLogo">Subir tu logo</label><input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
@@ -539,16 +556,16 @@ dialog.wide{max-width:min(920px,94vw)}
 <!-- 3 ESCENAS -->
 <section class="view" id="v-escenas">
   <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:16px">
-    <div><h1>Escenas</h1><p class="lead" style="margin:0">Cada escena es un trozo de guion con su imagen. Pon tus fotos o vídeos cortos, pide una ilustración a la IA o deja la tarjeta de color.</p><p class="hint" style="margin:4px 0 0">Con «Buscar vídeos y fotos» eliges un clip sin salir de aquí y Tramaviva lo coloca con el crédito del autor. También puedes abrir la búsqueda en la web, descargar el clip y arrastrarlo encima de la escena. Los vídeos se usan sin su sonido.</p></div>
+    <div><h1>Escenas</h1><p class="lead" style="margin:0">Cada escena es un trozo de guion con su imagen. Pulsa «Rellenar desde los bancos» y Tramaviva pone una en cada escena. Después cambia las que no te gusten.</p><p class="hint adv" style="margin:4px 0 0">Con «Buscar vídeos y fotos» eliges un clip sin salir de aquí y Tramaviva lo coloca con el crédito del autor. También puedes abrir la búsqueda en la web, descargar el clip y arrastrarlo encima de la escena. Los vídeos se usan sin su sonido.</p></div>
     <div class="row">
       <label class="btn" for="fMany" title="También acepta el ZIP numerado que exporta tu app de Flow">Subir fotos, vídeos o ZIP</label><input type="file" id="fMany" accept="image/*,video/*,.zip,application/zip" multiple hidden>
       <button class="btn" id="bAiAll" type="button">Ilustrar todas con IA</button>
-      <button class="btn" id="bAiFind" type="button">Sugerir búsquedas con IA</button>
-      <button class="btn" id="bBankAll" type="button" title="Busca en Pexels o Pixabay y coloca un clip en cada escena que no tenga imagen">Rellenar desde los bancos</button>
-      <div class="seg" role="radiogroup" aria-label="Buscar en los bancos"><label><input type="radio" name="banco" value="videos">Buscar vídeos</label><label><input type="radio" name="banco" value="fotos">Buscar fotos</label></div>
-      <button class="btn sm" id="bRebuild" type="button" title="Vuelve a partir el guion en escenas">Rehacer desde el guion</button>
+      <button class="btn adv" id="bAiFind" type="button">Sugerir búsquedas con IA</button>
+      <button class="btn or" id="bBankAll" style="order:-1" type="button" title="Busca en Pexels o Pixabay y coloca un clip en cada escena que no tenga imagen">Rellenar desde los bancos</button>
+      <div class="seg adv" role="radiogroup" aria-label="Buscar en los bancos"><label><input type="radio" name="banco" value="videos">Buscar vídeos</label><label><input type="radio" name="banco" value="fotos">Buscar fotos</label></div>
+      <button class="btn sm adv" id="bRebuild" type="button" title="Vuelve a partir el guion en escenas">Rehacer desde el guion</button>
       <button class="btn" id="bRev" type="button">Revisar el montaje</button>
-      <button class="btn cy" id="bExt" type="button" aria-expanded="false" aria-controls="extPanel">Dibujos con IA y clips con Flow</button>
+      <button class="btn cy adv" id="bExt" type="button" aria-expanded="false" aria-controls="extPanel">Dibujos con IA y clips con Flow</button>
     </div>
   </div>
   <section class="card ext" id="revPanel" hidden aria-labelledby="revH">
@@ -662,15 +679,15 @@ dialog.wide{max-width:min(920px,94vw)}
       <label>Transición de entrada<select id="fxTrans"><option value="">La general</option><option value="fundido">Fundido</option><option value="deslizar">Deslizar</option><option value="barrido">Barrido</option><option value="zoom">Zoom</option><option value="corte">Corte</option></select></label>
       <label>Zoom (fotos y vídeos)<select id="fxZoom"><option value="auto">Automático</option><option value="no">Sin zoom</option><option value="in">Acercar</option><option value="out">Alejar</option></select></label>
       <label>Filtro de color<select id="fxFil"><option value="ninguno">Ninguno</option><option value="bn">Blanco y negro</option><option value="sepia">Sepia</option><option value="calido">Cálido</option><option value="frio">Frío</option><option value="vivo">Colores vivos</option><option value="cine">Cine (con viñeta)</option><option value="vineta">Solo viñeta</option></select></label>
-      <label>Velocidad del vídeo<select id="fxVel"><option value="0.5">0,5× (lento)</option><option value="0.75">0,75×</option><option value="1">1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2× (rápido)</option></select></label>
-      <label title="Mueve la imagen si el zoom corta una cabeza o lo importante">Encuadre: mostrar más de<input type="range" id="fxEncY" min="-100" max="100" step="5" style="width:110px" aria-label="Encuadre vertical: arriba o abajo"><small style="display:flex;justify-content:space-between;color:#9aa0c8;font-size:10px"><span>arriba</span><span>abajo</span></small></label>
-      <label>Izquierda / derecha<input type="range" id="fxEncX" min="-100" max="100" step="5" style="width:110px" aria-label="Encuadre horizontal"></label>
-      <label>Ampliar<select id="fxEncZ"><option value="1">100 %</option><option value="1.15">115 %</option><option value="1.3">130 %</option><option value="1.5">150 %</option><option value="1.8">180 %</option></select></label>
-      <label>Dibujo animado<select id="fxDib"><option value="auto">El del vídeo</option><option value="no">Sin dibujo en esta escena</option></select></label>
-      <label>Dato animado<select id="fxDato"><option value="auto">Mostrar</option><option value="no">No mostrar</option></select></label>
+      <label class="adv">Velocidad del vídeo<select id="fxVel"><option value="0.5">0,5× (lento)</option><option value="0.75">0,75×</option><option value="1">1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2× (rápido)</option></select></label>
+      <label class="adv" title="Mueve la imagen si el zoom corta una cabeza o lo importante">Encuadre: mostrar más de<input type="range" id="fxEncY" min="-100" max="100" step="5" style="width:110px" aria-label="Encuadre vertical: arriba o abajo"><small style="display:flex;justify-content:space-between;color:#9aa0c8;font-size:10px"><span>arriba</span><span>abajo</span></small></label>
+      <label class="adv">Izquierda / derecha<input type="range" id="fxEncX" min="-100" max="100" step="5" style="width:110px" aria-label="Encuadre horizontal"></label>
+      <label class="adv">Ampliar<select id="fxEncZ"><option value="1">100 %</option><option value="1.15">115 %</option><option value="1.3">130 %</option><option value="1.5">150 %</option><option value="1.8">180 %</option></select></label>
+      <label class="adv">Dibujo animado<select id="fxDib"><option value="auto">El del vídeo</option><option value="no">Sin dibujo en esta escena</option></select></label>
+      <label class="adv">Dato animado<select id="fxDato"><option value="auto">Mostrar</option><option value="no">No mostrar</option></select></label>
       <button class="btn sm" type="button" id="fxAll" title="Copia la transición, el zoom y el filtro de esta escena a todas las demás">Aplicar a todas</button>
     </div>
-    <p class="hint" style="margin:8px 0 0;color:#9aa0c8">Pulsa una escena para verla · arrástrala para cambiarla de sitio · estira su borde derecho para alargarla · pulsa la regla de arriba para mover el cabezal. En Voz y Música puedes silenciar o cambiar el volumen; se nota al volver a reproducir. La banda naranja es el volumen de la música: baja cuando hay voz. En Subtítulos, pulsa una escena para quitarle o ponerle los subtítulos. En Texto, arrastra un rótulo para moverlo o estira su borde; púlsalo para editarlo. Los rombos naranjas entre escenas son las transiciones: púlsalos para cambiarlas. Los efectos de la escena marcada se eligen en su panel.</p>
+    <details style="margin-top:10px;color:#9aa0c8"><summary style="cursor:pointer">Cómo se usa la línea de tiempo</summary><p class="hint" style="margin:8px 0 0;color:#9aa0c8">Pulsa una escena para verla · arrástrala para cambiarla de sitio · estira su borde derecho para alargarla · pulsa la regla de arriba para mover el cabezal. En Voz y Música puedes silenciar o cambiar el volumen; se nota al volver a reproducir. La banda naranja es el volumen de la música: baja cuando hay voz. En Subtítulos, pulsa una escena para quitarle o ponerle los subtítulos. En Texto, arrastra un rótulo para moverlo o estira su borde; púlsalo para editarlo. Los rombos naranjas entre escenas son las transiciones: púlsalos para cambiarlas. Los efectos de la escena marcada se eligen en su panel.</p></details>
   </section>
   <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn" id="bBackEsc" type="button">← Volver a escenas</button><button class="btn cy" id="bToExp" type="button">Siguiente: exportar</button></div>
 </section>
@@ -685,7 +702,7 @@ dialog.wide{max-width:min(920px,94vw)}
         <video id="vOut" controls playsinline></video>
         <div class="row" style="margin-top:10px"><button class="btn cy" id="bDlVideo" type="button">Descargar vídeo</button><span class="meta" id="vMeta"></span></div>
         <div class="ok" id="trialCta" hidden style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 220px"><b>¿Te ha gustado?</b> <span id="trialCtaTxt"></span></span><button class="btn sm or" id="bCtaComprar" type="button">Ver la versión completa</button></div>
-        <div id="dirBox" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line,#2a2d40);border-radius:10px">
+        <div id="dirBox" class="adv" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line,#2a2d40);border-radius:10px">
           <div class="row" style="gap:8px;align-items:center"><button class="btn sm" id="bDir" type="button">Elegir carpeta del ordenador</button><button class="btn sm cy" id="bDirSave" type="button" disabled>Guardar todo en la carpeta</button><span class="meta" id="dirName"></span></div>
           <label class="chk" style="margin-top:8px"><input type="checkbox" id="dirAuto"> Guardar ahí cada vídeo al terminar (también los de la cola)</label>
           <p class="hint" style="margin:6px 0 0">Crea una carpeta con el nombre del vídeo y guarda el vídeo, la miniatura, los subtítulos, el título, la descripción y las etiquetas. Funciona en Chrome y Edge de ordenador.</p>
@@ -713,7 +730,7 @@ dialog.wide{max-width:min(920px,94vw)}
       <input type="text" id="ytTags">
       <label class="chk" style="margin-top:12px"><input type="checkbox" id="ytCred"> Añadir los créditos de fotos y vídeos a la descripción</label>
       <div class="row" style="margin-top:12px">
-        <button class="btn" id="bPkgCalc" type="button">Recalcular capítulos</button>
+        <button class="btn adv" id="bPkgCalc" type="button">Recalcular capítulos</button>
         <button class="btn" id="bAiPkg" type="button">Mejorar con IA</button>
         <button class="btn sm" data-copy="ytTitle" type="button">Copiar título</button>
         <button class="btn sm" data-copy="ytDesc" type="button">Copiar descripción</button>
@@ -742,9 +759,9 @@ dialog.wide{max-width:min(920px,94vw)}
 </section>
 </main>
 <footer style="max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 40px;font-size:13px;color:var(--muted)">
-  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 29/11/2026</span></p>
+  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 22/12/2026</span></p>
   <details><summary style="cursor:pointer">Créditos y licencias</summary>
-  <p>Voces: modelos «carlfm» (español, datos de dominio público) y «lessac» (inglés, datos del Blizzard Challenge 2013) de <a href="https://github.com/rhasspy/piper">Piper</a> (MIT), comprimidos a 8 bits para que quepan en la página. Pronunciación: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3) mediante <a href="https://github.com/rhasspy/piper-phonemize">piper-phonemize</a>. Motor: <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> (MIT). Vídeo: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a> (MIT). Paquetes: <a href="https://github.com/Stuk/jszip">JSZip</a> (MIT). Todo se ejecuta en tu navegador.</p>
+  <p>Voces: <a href="https://huggingface.co/rhasspy/piper-voices">modelos</a> «carlfm», «ljspeech» y «bryce» (dominio público) y «ald» (The Unlicense) de <a href="https://github.com/rhasspy/piper">Piper</a> (MIT), comprimidos a 8 bits para que quepan en la página. Pronunciación: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3) mediante <a href="https://github.com/rhasspy/piper-phonemize">piper-phonemize</a>. Motor: <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> (MIT). Vídeo: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a> (MIT). Paquetes: <a href="https://github.com/Stuk/jszip">JSZip</a> (MIT). Todo se ejecuta en tu navegador.</p>
   </details>
 </footer>
 
@@ -782,7 +799,7 @@ dialog.wide{max-width:min(920px,94vw)}
 <dialog id="dAuth"><div class="dlg">
   <div class="row" style="justify-content:space-between"><h2 id="cuTitle" style="margin:0">Tu cuenta de Tramaviva</h2><button class="btn sm" id="cuClose" type="button">Cerrar</button></div>
   <div id="cuOut">
-    <p class="hint" style="margin-top:6px">Con tu cuenta, la IA escribe el guion por ti: hasta <span id="cuLim">5</span> guiones al día.</p>
+    <p class="hint" style="margin-top:6px">Con tu cuenta, la IA escribe el guion por ti: <span id="cuLim">varios</span> guiones al día gratis.</p>
     <div class="seg" role="radiogroup" aria-label="Qué quieres hacer" style="margin-top:10px"><label><input type="radio" name="cuModo" value="entrar" checked>Ya tengo cuenta</label><label><input type="radio" name="cuModo" value="crear">Crear cuenta</label></div>
     <form id="cuForm">
       <label class="f" for="cuMail">Correo electrónico</label><input type="email" id="cuMail" autocomplete="email" required>
@@ -799,16 +816,20 @@ dialog.wide{max-width:min(920px,94vw)}
   <div id="cuIn" hidden>
     <p style="margin:10px 0 4px">Has entrado como <b id="cuQuien"></b>.</p>
     <p class="meta" id="cuCupo" style="margin:0 0 12px"></p>
-    <button class="btn" id="cuSalir" type="button">Salir</button>
+    <p id="cuPlan" style="margin:0 0 12px"></p>
+    <div class="row"><button class="btn or" id="cuSus" type="button" hidden>Ver la versión completa</button><a class="btn" id="cuGest" style="text-decoration:none" target="_blank" rel="noopener" hidden>Gestionar mi suscripción</a><button class="btn" id="cuSalir" type="button">Salir</button></div>
   </div>
   <p class="meta" id="cuMsg" aria-live="polite" style="margin:12px 0 0"></p>
 </div></dialog>
 <dialog id="dCompra"><div class="dlg">
-  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Tramaviva completo</h2><button class="btn sm" id="cpClose" type="button">Cerrar</button></div>
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Versión completa</h2><button class="btn sm" id="cpClose" type="button">Cerrar</button></div>
   <p class="lead" id="cpTxt" style="margin:10px 0 12px"></p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.8"><li>Vídeos de hasta 30 minutos</li><li>Guion con IA escrito por partes para vídeos largos</li><li>Voz, música, subtítulos, clips de Pexels y Pixabay y paquete de YouTube</li></ul>
-  <div class="row" style="margin-top:16px"><a class="btn or" id="cpGo" href="#" target="_blank" rel="noopener" hidden>Comprar Tramaviva</a></div>
-  <p class="meta" id="cpSoon" hidden style="margin:12px 0 0">La compra se abrirá muy pronto. Mientras tanto puedes seguir probando con vídeos de 1 minuto.</p>
+  <p id="cpPrecio" hidden style="margin:0 0 10px;font-size:30px;font-weight:800;line-height:1.2"><span id="cpImp"></span> <small style="font-size:15px;font-weight:500;color:var(--muted)">al mes, IVA incluido</small></p>
+  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.8"><li>Vídeos de hasta 30 minutos, sin marca de agua</li><li>60 guiones con IA al mes (un vídeo de 30 minutos gasta 3)</li><li>Todos los looks, voces, música, subtítulos y el paquete de YouTube</li><li>Sin permanencia: te das de baja cuando quieras</li><li>Devolución íntegra del primer pago en los primeros 14 días</li></ul>
+  <label class="chk" id="cpAcBox" hidden style="margin-top:12px;align-items:flex-start"><input type="checkbox" id="cpAc" style="margin-top:4px"> <span>Acepto las <a href="legal.html#suscripcion" target="_blank" rel="noopener">condiciones de la suscripción</a>: se renueva cada mes hasta que me dé de baja.</span></label>
+  <div class="row" style="margin-top:14px"><a class="btn or" id="cpGo" style="text-decoration:none" href="#" target="_blank" rel="noopener" hidden>Suscribirme</a><button class="btn" id="cpYa" type="button">Ya he pagado</button></div>
+  <p class="meta" id="cpMsg" aria-live="polite" style="margin:8px 0 0"></p>
+  <p class="meta" id="cpSoon" hidden style="margin:12px 0 0">La suscripción se abrirá muy pronto. Mientras tanto puedes seguir probando con vídeos de 1 minuto.</p>
 </div></dialog>
 <dialog id="dRell"><div class="dlg">
   <h2 style="margin:0">Rellenar desde los bancos</h2>
@@ -828,7 +849,7 @@ dialog.wide{max-width:min(920px,94vw)}
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" type="button" hidden>Deshacer</button></div>
 
 <script src="config.js" onerror="window.TV_CONFIG = window.TV_CONFIG || {}"></script>
-<script src="tts/voz.js"></script>
+<script src="tts/voz.js?v=20261222b"></script>
 <script src="lib/mp4-muxer.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script>
@@ -1020,6 +1041,12 @@ function refreshAI() {
 const vozCache = new Map();
 let ownAudio = null; // AudioBuffer decodificado de la narración propia
 const vLang = () => P.ajustes.vozLang === 'en' ? 'en' : 'es';
+/* voces que se pueden elegir. id: el de tts/voz.js. La primera de cada idioma es la de siempre */
+const VOCES = [
+  { id: 'es', lang: 'es', nom: 'Hombre · España' }, { id: 'es-mx', lang: 'es', nom: 'Hombre · México' },
+  { id: 'en', lang: 'en', nom: 'Mujer · EE. UU.' }, { id: 'en-h', lang: 'en', nom: 'Hombre · EE. UU.' }
+];
+const vVoz = () => (VOCES.find(v => v.id === P.ajustes.vozId && v.lang === vLang()) || VOCES.find(v => v.lang === vLang())).id;
 function detectLang(t) {
   const ws = words(t.toLowerCase().replace(/[^a-záéíóúñü'\s]/g, ' ')).slice(0, 600);
   const EN = new Set('the and of to is you that it for with this are was have be your what can will my our they'.split(' '));
@@ -1028,13 +1055,13 @@ function detectLang(t) {
   if (en + es < 6) return null; return en > es * 1.5 ? 'en' : es > en * 1.5 ? 'es' : null;
 }
 async function ensureVoice(progEl) {
-  if (VozTV.isLoaded(vLang())) return;
+  if (VozTV.isLoaded(vVoz())) return;
   if (progEl) setProg(progEl, 0, 'Descargando la voz (solo la primera vez)…');
-  await VozTV.init(f => progEl && setProg(progEl, f, 'Descargando la voz (solo la primera vez)… ' + Math.round(f * 100) + '%'), vLang());
+  await VozTV.init(f => progEl && setProg(progEl, f, 'Descargando la voz (solo la primera vez)… ' + Math.round(f * 100) + '%'), vVoz());
 }
 async function voiceFor(text) {
-  const k = vLang() + '|' + P.ajustes.rate + '|' + text;
-  if (!vozCache.has(k)) vozCache.set(k, await VozTV.synth(text, P.ajustes.rate, vLang()));
+  const k = vVoz() + '|' + P.ajustes.rate + '|' + text;
+  if (!vozCache.has(k)) vozCache.set(k, await VozTV.synth(text, P.ajustes.rate, vVoz()));
   return vozCache.get(k);
 }
 async function decodeOwn() {
@@ -2131,7 +2158,16 @@ function show(v) {
   if (v === 'exportar') { renderSummary(); fillPkgDefaults(); }
   window.scrollTo({ top: 0 });
 }
-$$('.steps button').forEach(b => b.onclick = () => show(b.dataset.v));
+$$('.steps button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+/* modo sencillo / todas las opciones: solo cambia lo que se ve, nunca los ajustes del vídeo */
+const simple = () => document.body.classList.contains('simple');
+function pintarModo() { const b = $('#bModo'); b.textContent = simple() ? 'Más opciones' : 'Modo sencillo'; b.setAttribute('aria-pressed', String(!simple())); }
+$('#bModo').onclick = () => {
+  document.body.classList.toggle('simple'); try { localStorage.setItem('tv-modo', simple() ? 'simple' : 'todo'); } catch (e) { }
+  pintarModo(); if (P) { lookSel(); if ($('#v-voz').classList.contains('on')) renderLooks(); }
+  toast(simple() ? 'Modo sencillo: solo lo imprescindible.' : 'Ahora ves todas las opciones.');
+};
+pintarModo();
 $('#bToVoz').onclick = () => { rebuildScenes(); save(); show('voz'); if (P.ajustes.desglose === 'tiempo' && P.ajustes.durTotal && P.escenas.length < targetScenes()) toast(`Salieron ${P.escenas.length} escenas en vez de ${targetScenes()}: el guion es corto para esa duración. Sube los segundos por escena o alarga el guion.`); };
 $('#bToEsc').onclick = () => show('escenas');
 $('#bToEd').onclick = () => show('editor');
@@ -2217,7 +2253,7 @@ $('#aiPrompt').oninput = e => { try { localStorage.setItem('tv-prompt', e.target
 $('#bAiPromptReset').onclick = () => { $('#aiPrompt').value = PROMPT_GUION; try { localStorage.removeItem('tv-prompt'); } catch (e) { } toast('Instrucciones restauradas'); };
 $('#bAiGen').onclick = async () => {
   const gen = sample || webGuion;
-  if (!gen) { if (cuentasOn()) abrirCuenta('entrar', 'Entra o crea tu cuenta para que la IA escriba el guion.'); return; }
+  if (!gen) { if (cuentasOn()) abrirCuenta('crear', 'Crea tu cuenta gratis (o entra si ya la tienes) y la IA escribirá el guion.'); return; }
   const tema = $('#aiTema').value.trim(); if (!tema) { $('#aiMsg').textContent = 'Escribe primero de qué va el vídeo.'; $('#aiTema').focus(); return; }
   if (P.guion.trim() && !P.demo && !(await ask('¿Sustituir el guion?', 'La IA escribirá un guion nuevo en lugar del que tienes ahora.', 'Sustituir'))) return;
   const min = +$('#aiMin').value, lang = $('#aiLang').selectedOptions[0].textContent;
@@ -2257,7 +2293,7 @@ $('#bAiGen').onclick = async () => {
     P.titulo = tema.charAt(0).toUpperCase() + tema.slice(1, 90); $('#ptitle').value = P.titulo; P.yt = { titulo: '', descripcion: '', etiquetas: '', miniEscena: 0, miniTexto: '' };
     P.ajustes.lang = $('#aiLang').value; if (P.ajustes.lang === 'en' || P.ajustes.lang === 'es') P.ajustes.vozLang = P.ajustes.lang; $('#aiMsg').textContent = 'Listo. Revísalo y cámbialo a tu gusto.'; gStats(); save();
   } catch (e) {
-    $('#aiMsg').textContent = e && e.code === 'not_granted' ? 'No has dado permiso para usar Claude desde esta página.' : e && e.code === 'limite' ? `Has usado los ${e.limite || 'guiones'} guiones de hoy. Mañana podrás escribir más.` : e && e.code === 'no_sesion' ? 'Tu sesión ha caducado. Vuelve a entrar con tu cuenta.' : e && e.code === 'rechazo' ? 'La IA no ha querido escribir sobre ese tema. Plantéalo de otra forma.' : e && (e.code === 'ocupado' || e.code === 'rate_limited') ? 'Has hecho muchas peticiones seguidas. Espera un momento y vuelve a probar.' : (aiCtl.signal.aborted ? 'Parado.' : 'No se pudo escribir el guion. Inténtalo de nuevo.');
+    $('#aiMsg').textContent = e && e.code === 'not_granted' ? 'No has dado permiso para usar Claude desde esta página.' : e && e.code === 'limite' ? (e.periodo === 'mes' ? `Has usado los ${e.limite} guiones de este mes. El día 1 tendrás más; mientras tanto puedes pegar tu propio guion.` : `Has usado los ${e.limite || ''} guiones de hoy. Mañana podrás escribir más.`) : e && e.code === 'no_sesion' ? 'Tu sesión ha caducado. Vuelve a entrar con tu cuenta.' : e && e.code === 'rechazo' ? 'La IA no ha querido escribir sobre ese tema. Plantéalo de otra forma.' : e && (e.code === 'ocupado' || e.code === 'rate_limited') ? 'Has hecho muchas peticiones seguidas. Espera un momento y vuelve a probar.' : (aiCtl.signal.aborted ? 'Parado.' : 'No se pudo escribir el guion. Inténtalo de nuevo.');
     if (e && e.text) { const sb = sacarBusquedas(e.text); $('#guion').value = sb.texto; P.guion = sb.texto; P.busqGuion = sb.info; save(); }
     if (e && e.partes) $('#aiMsg').textContent += ` Se ha guardado lo escrito (${e.partes} de ${partes} partes).`;
   } finally { $('#bAiGen').disabled = false; $('#bAiStop').hidden = true; aiCtl = null; }
@@ -2265,23 +2301,58 @@ $('#bAiGen').onclick = async () => {
 $('#bAiStop').onclick = () => aiCtl && aiCtl.abort();
 
 /* ---------- versión de prueba: vídeos de 1 minuto y enlace para comprar ---------- */
-const trialMin = () => { const t = window.TV_CONFIG && TV_CONFIG.prueba; return t && t.activa && !(window.claude && claude.use) ? (+t.minutos || 1) : 0; };
+/* «plan: completa» lo pone el dueño en Supabase (app_metadata): el usuario no puede cambiárselo. Ver COMO-VENDER.md */
+let planCompleto = false;
+const trialMin = () => { const t = window.TV_CONFIG && TV_CONFIG.prueba; return t && t.activa && !planCompleto && !(window.claude && claude.use) ? (+t.minutos || 1) : 0; };
 const compraURL = () => String((window.TV_CONFIG || {}).compraUrl || '').trim();
 const txtMin = m => m + (m === 1 ? ' minuto' : ' minutos');
 function abrirCompra(motivo) {
   $('#cpTxt').textContent = motivo || `Esta es la prueba gratuita: vídeos de hasta ${txtMin(trialMin() || 1)}. Los vídeos de prueba llevan una marca de agua. Si te ha gustado, consigue la versión completa.`;
-  const u = compraURL(); $('#cpGo').hidden = !u; $('#cpSoon').hidden = !!u; if (u) $('#cpGo').href = u;
+  const u = compraURL(), pr = String((window.TV_CONFIG || {}).precio || '').trim();
+  $('#cpPrecio').hidden = !pr; $('#cpImp').textContent = pr; $('#cpGo').hidden = $('#cpYa').hidden = $('#cpAcBox').hidden = !u; $('#cpSoon').hidden = !!u; $('#cpMsg').textContent = '';
   if (!$('#dCompra').open) $('#dCompra').showModal();
 }
+const MINUTOS = {};
 function aplicarPrueba() {
-  const m = trialMin(); if (!m) return;
-  ['#auMin', '#aiMin'].forEach(sel => { const o = $(sel); [...o.options].forEach(x => { if (+x.value > m) x.remove(); }); o.value = String(m); });
-  $('#bComprar').hidden = false; $('#bComprar').textContent = compraURL() ? 'Comprar Tramaviva' : 'Versión completa';
-  $('#trialNote').hidden = false; $('#trialNote').textContent = `Prueba gratis: vídeos de hasta ${txtMin(m)}. La versión completa llega a 30 minutos y no lleva marca de agua.`;
+  const m = trialMin();
+  ['#auMin', '#aiMin'].forEach(sel => {
+    const o = $(sel), v = o.value; MINUTOS[sel] = MINUTOS[sel] || o.innerHTML; o.innerHTML = MINUTOS[sel];
+    if (m) { [...o.options].forEach(x => { if (+x.value > m) x.remove(); }); o.value = String(m); } else if ([...o.options].some(x => x.value === v)) o.value = v;
+  });
+  $('#bComprar').hidden = $('#trialNote').hidden = !m; if (!m) { $('#trialCta').hidden = true; return; }
+  $('#bComprar').textContent = 'Versión completa';
+  $('#trialNote').textContent = `Prueba gratis: vídeos de hasta ${txtMin(m)}. La versión completa llega a 30 minutos y no lleva marca de agua.`;
   $('#trialCtaTxt').textContent = `Esto es la prueba gratuita (hasta ${txtMin(m)}). La versión completa llega a 30 minutos y no lleva marca de agua.`;
 }
+function ponerPlan(usuario) {
+  const c = !!(usuario && usuario.app_metadata && usuario.app_metadata.plan === 'completa'); if (c === planCompleto) return c;
+  planCompleto = c; aplicarPrueba(); if (sesion) setTimeout(refrescarCupo, 0); /* el cupo cambia con el plan */ if (P) { drawMonitor(); renderSummary(); } pintarPlan(); if (c) toast('Versión completa activa: vídeos de hasta 30 minutos y sin marca de agua.'); return c;
+}
+function pintarPlan() {
+  const g = String((window.TV_CONFIG || {}).gestionarUrl || '').trim();
+  $('#cuPlan').textContent = planCompleto ? 'Tienes la versión completa.' : 'Tienes la prueba gratuita.';
+  $('#cuSus').hidden = planCompleto || !trialMin(); $('#cuGest').hidden = !planCompleto || !g; if (g) $('#cuGest').href = g;
+}
+$('#cuSus').onclick = () => { $('#dAuth').close(); abrirCompra(); };
+/* pregunta al servidor si la cuenta ya tiene la versión completa */
+async function mirarPlan() { if (!supa || !sesion) return false; try { const { data } = await supa.auth.getUser(); return ponerPlan(data && data.user); } catch (e) { return false; } }
+$('#cpYa').onclick = async () => {
+  if (!sesion) { $('#dCompra').close(); abrirCuenta('entrar', 'Entra en la cuenta con la que te suscribiste.'); return; }
+  $('#cpMsg').textContent = 'Comprobando…'; $('#cpYa').disabled = true; await refrescarCupo(); const listo = await esperarPlan(); $('#cpYa').disabled = false;
+  if (listo) $('#dCompra').close(); else $('#cpMsg').textContent = 'Todavía no nos consta el pago. Si acabas de hacerlo, espera un minuto y vuelve a probar.';
+};
 $('#bComprar').onclick = () => abrirCompra();
 $('#bCtaComprar').onclick = () => abrirCompra();
+/* La compra va unida a la cuenta: Stripe recibe su identificador (no el correo) y avisa a la función «pago», que la activa */
+const pideCompra = v => { try { if (v) localStorage.setItem('tv-comprar', Date.now()); else localStorage.removeItem('tv-comprar'); } catch (e) { } };
+$('#cpGo').onclick = ev => {
+  if (!$('#cpAc').checked) { ev.preventDefault(); $('#cpMsg').textContent = 'Marca la casilla para aceptar las condiciones.'; $('#cpAc').focus(); return; }
+  if (!sesion) { ev.preventDefault(); pideCompra(true); $('#dCompra').close(); abrirCuenta('crear', 'Primero crea tu cuenta (o entra): la versión completa se activa en ella.'); return; }
+  const l = new URL(compraURL()); l.searchParams.set('client_reference_id', sesion.user.id); $('#cpGo').href = l.href;
+  $('#cpMsg').textContent = 'Cuando termines de pagar, vuelve aquí y pulsa «Ya he pagado».';
+};
+/* tras pagar, el aviso de Stripe tarda unos segundos: se pregunta varias veces */
+async function esperarPlan() { for (let k = 0; k < 8; k++) { if (await mirarPlan()) return true; await new Promise(r => setTimeout(r, 2500)); } return false; }
 $('#cpClose').onclick = () => $('#dCompra').close();
 aplicarPrueba();
 
@@ -2299,7 +2370,7 @@ async function guionWeb(prompt, { onText, signal } = {}) {
   let r;
   try { r = await fetch(funcUrl(), { method: 'POST', headers: { Authorization: 'Bearer ' + tok, apikey: window.TV_CONFIG.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }), signal }); }
   catch (e) { throw Object.assign(new Error('red'), { code: signal && signal.aborted ? 'parado' : 'red' }); }
-  if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) { } throw Object.assign(new Error(j.error || 'ia'), { code: r.status === 401 ? 'no_sesion' : (j.error || 'ia'), limite: j.limite }); }
+  if (!r.ok) { let j = {}; try { j = await r.json(); } catch (e) { } throw Object.assign(new Error(j.error || 'ia'), { code: r.status === 401 ? 'no_sesion' : (j.error || 'ia'), limite: j.limite, periodo: j.periodo }); }
   const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', text = '', fin = null;
   try {
     for (;;) {
@@ -2331,11 +2402,12 @@ function pintarCuenta() {
   $('#bCuenta').hidden = false; $('#bCuenta').textContent = quien ? 'Mi cuenta' : 'Entrar';
   $('#cuOut').hidden = !!sesion || nueva; $('#cuIn').hidden = !sesion || nueva; $('#cuQuien').textContent = quien || '';
   const quedan = cupoInfo ? Math.max(0, cupoInfo.limite - cupoInfo.usados) : null;
-  if (cupoInfo) $('#cuLim').textContent = cupoInfo.limite;
-  $('#cuCupo').textContent = quedan == null ? '' : `Hoy te ${quedan === 1 ? 'queda 1 guion' : `quedan ${quedan} guiones`} con IA de ${cupoInfo.limite}.`;
+  if (cupoInfo && cupoInfo.periodo !== 'mes') $('#cuLim').textContent = cupoInfo.limite;
+  const mes = !!(cupoInfo && cupoInfo.periodo === 'mes'); pintarPlan();
+  $('#cuCupo').textContent = quedan == null ? '' : `${mes ? 'Este mes' : 'Hoy'} te ${quedan === 1 ? 'queda 1 guion' : `quedan ${quedan} guiones`} con IA de ${cupoInfo.limite}.`;
   /* el aviso del cupo solo ocupa el hueco si no hay otro mensaje más importante */
   const msgLibre = el => !el.textContent || /^(Te qued|Entra con tu cuenta)/.test(el.textContent);
-  if (!sample && !aiCtl && msgLibre($('#aiMsg'))) $('#aiMsg').textContent = !sesion ? 'Entra con tu cuenta (botón «Entrar», arriba) para escribir guiones con IA.' : quedan == null ? '' : `Te ${quedan === 1 ? 'queda 1 guion' : `quedan ${quedan} guiones`} con IA hoy.`;
+  if (!sample && !aiCtl && msgLibre($('#aiMsg'))) $('#aiMsg').textContent = !sesion ? 'Entra con tu cuenta (botón «Entrar», arriba) para escribir guiones con IA.' : quedan == null ? '' : `Te ${quedan === 1 ? 'queda 1 guion' : `quedan ${quedan} guiones`} con IA ${mes ? 'este mes' : 'hoy'}.`;
   refreshAI(); if (P) autoInit();
 }
 function abrirCuenta(modo, aviso) {
@@ -2391,7 +2463,7 @@ $('#cuNuevaF').addEventListener('submit', async ev => {
   try { const { error } = await supa.auth.updateUser({ password: $('#cuNueva').value }); if (error) throw error; $('#cuNueva').value = ''; $('#cuNuevaF').hidden = true; pintarCuenta(); $('#cuMsg').textContent = 'Contraseña cambiada.'; }
   catch (e) { $('#cuMsg').textContent = errCuenta(e); }
 });
-$('#cuSalir').onclick = async () => { try { await supa.auth.signOut(); } catch (e) { } sesion = null; cupoInfo = null; pintarCuenta(); $('#dAuth').close(); toast('Has salido de tu cuenta.'); };
+$('#cuSalir').onclick = async () => { try { await supa.auth.signOut(); } catch (e) { } sesion = null; cupoInfo = null; ponerPlan(null); pintarCuenta(); $('#dAuth').close(); toast('Has salido de tu cuenta.'); };
 (async function iniciarCuentas() {
   if (!cuentasOn()) return;
   $('#bCuenta').hidden = false;
@@ -2399,21 +2471,29 @@ $('#cuSalir').onclick = async () => { try { await supa.auth.signOut(); } catch (
   catch (e) { $('#bCuenta').hidden = true; return; }
   supa = window.supabase.createClient(window.TV_CONFIG.supabaseUrl, window.TV_CONFIG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   supa.auth.onAuthStateChange((ev, s) => {
-    sesion = s; pintarCuenta();
+    sesion = s; ponerPlan(s && s.user); pintarCuenta();
     if (ev === 'PASSWORD_RECOVERY') abrirCuenta('nueva');
-    if (ev === 'SIGNED_IN') setTimeout(refrescarCupo, 0);
+    if (ev === 'SIGNED_IN') setTimeout(async () => {
+      await refrescarCupo(); const c = await mirarPlan(); let pide = 0; try { pide = +localStorage.getItem('tv-comprar') || 0; } catch (e) { }
+      if (pide) { pideCompra(false); if (!c && Date.now() - pide < 864e5) { $('#dAuth').close(); abrirCompra(); } }
+    }, 0);
   });
-  await tokenActual(); pintarCuenta(); if (sesion) refrescarCupo();
+  await tokenActual(); pintarCuenta(); if (sesion) { await refrescarCupo(); mirarPlan(); }
+  /* vuelve de pagar (?pagado=1) o viene del botón de la portada (?comprar=1) */
+  const q = new URLSearchParams(location.search);
+  if (q.has('pagado')) { history.replaceState(null, '', location.pathname); abrirCompra('Gracias. Estamos activando tu cuenta…'); $('#cpYa').click(); }
+  else if (q.has('comprar')) { history.replaceState(null, '', location.pathname); if (trialMin()) abrirCompra(); }
 })();
 
 /* ---------- Hazlo todo: del tema al vídeo sin pasos ---------- */
 let autoStop = false, temaURL = '';
 function autoInit() {
+  if (!$('#auVoz option[value=es]')) $('#auVoz').insertAdjacentHTML('afterbegin', VOCES.map(v => `<option value="${v.id}">${v.lang === 'en' ? 'Inglés' : 'Español'} · ${v.nom}</option>`).join(''));
   $('#auEst').innerHTML = Object.entries(STYLES).map(([k, st]) => `<option value="${k}">${esc(st.nombre)}</option>`).join('');
   const a = P.ajustes; $('#auEst').value = a.estilo || 'marca'; $('#auFmt').value = a.formato || 'h';
-  $('#auVoz').value = a.voz === 'ninguna' ? 'ninguna' : (a.vozLang === 'en' ? 'tv-en' : 'tv-es');
+  $('#auVoz').value = a.voz === 'ninguna' ? 'ninguna' : vVoz();
   $('#auMio').checked = !temaURL && !!P.guion.trim() && !P.demo; $('#auTema').disabled = $('#auMio').checked;
-  $('#auMio').disabled = false;
+  $('#auMio').disabled = false; lookSel();
   if (!sample && !cuentasOn()) { $('#auMio').checked = true; $('#auMio').disabled = true; $('#auTema').disabled = true; $('#auMsg').textContent = 'Sin IA en esta vista: se usará tu guion y tarjetas de color.'; }
   else if (!sample && !webGuion && !$('#auMsg').textContent) $('#auMsg').textContent = 'Entra con tu cuenta para que la IA escriba el guion, o usa el tuyo.';
   else if (!sample && webGuion && /^Entra con tu cuenta/.test($('#auMsg').textContent)) $('#auMsg').textContent = '';
@@ -2425,9 +2505,10 @@ $('#bAuto').onclick = async () => {
   const mio = $('#auMio').checked, tema = $('#auTema').value.trim();
   if (!mio && !tema) { $('#auMsg').textContent = 'Escribe de qué va el vídeo.'; $('#auTema').focus(); return; }
   if (mio && !P.guion.trim()) { $('#auMsg').textContent = 'El cuadro del guion está vacío.'; return; }
-  if (!mio && !sample && !webGuion) { abrirCuenta('entrar', 'Entra o crea tu cuenta para que la IA escriba el guion.'); $('#auMsg').textContent = 'Entra con tu cuenta para que la IA escriba el guion.'; return; }
-  const v = $('#auVoz').value, lang = v === 'tv-en' ? 'en' : 'es', a = P.ajustes;
-  a.voz = v === 'ninguna' ? 'ninguna' : 'tv'; a.vozLang = lang; a.estilo = $('#auEst').value; a.formato = $('#auFmt').value; a.autoIlus = true;
+  if (!mio && !sample && !webGuion) { abrirCuenta('crear', 'Crea tu cuenta gratis (o entra si ya la tienes) y la IA escribirá el guion.'); $('#auMsg').textContent = 'Entra con tu cuenta para que la IA escriba el guion.'; return; }
+  const v = $('#auVoz').value, quien = VOCES.find(x => x.id === v), lang = quien ? quien.lang : vLang(), a = P.ajustes;
+  if (quien) a.vozId = quien.id;
+  a.voz = v === 'ninguna' ? 'ninguna' : 'tv'; a.vozLang = lang; a.estilo = $('#auEst').value; a.formato = $('#auFmt').value; a.autoIlus = true; ponerLook($('#auLook').value);
   a.desglose = 'frases'; a.pjModo = 'siempre'; save();
   const pr = $('#auProg'), step = (f, t) => { setProg(pr, f, t); $('#auMsg').textContent = ''; };
   aiShort = $('#auPlan').value === 'short'; if (aiShort) { a.formato = 'v'; a.sfx = true; $('#auMin').value = '1'; save(); }
@@ -2602,6 +2683,7 @@ function syncVozUI() {
   $('#vozTV').hidden = a.voz !== 'tv'; $('#vozPropia').hidden = a.voz !== 'propia'; $('#vozEscenas').hidden = a.voz !== 'escenas';
   $$('input[name=trans]').forEach(r => r.checked = r.value === (a.trans || 'fundido'));
   $$('input[name=vozLang]').forEach(r => r.checked = r.value === vLang());
+  $('#vozQuien').innerHTML = VOCES.filter(v => v.lang === vLang()).map(v => `<label><input type="radio" name="vozId" value="${v.id}"${v.id === vVoz() ? ' checked' : ''}>${v.nom}</label>`).join('');
   const det = detectLang(P.guion);
   const mism = a.voz === 'tv' && det && det !== vLang();
   $('#langWarn').hidden = !mism;
@@ -2609,10 +2691,10 @@ function syncVozUI() {
   $('#audioInfo').textContent = P.narracion ? `Audio cargado: ${P.narracion.name || 'narración'} (${(P.narracion.size / 1048576).toFixed(1)} MB).` : 'Aún no has subido ningún audio.';
   $('#bench').classList.toggle('vert', a.formato === 'v');
   const [W, H] = dims(); const mon = $('#mon'); mon.width = W; mon.height = H;
-  syncMusUI(); if (typeof renderPerf === 'function') renderPerf(); if ($('#lookDet') && $('#lookDet').open) renderLooks();
+  syncMusUI(); if (typeof renderPerf === 'function') renderPerf(); if ($('#v-voz').classList.contains('on')) renderLooks();
 }
 /* ---------- perfiles de canal ---------- */
-const PERF_KEYS = ['voz', 'vozLang', 'rate', 'formato', 'subt', 'mov', 'capCard', 'estilo', 'trans', 'musica', 'musMood', 'musVol', 'musDuck', 'sfx', 'sfxVol', 'detonantes', 'album', 'collage', 'noticiero', 'canal', 'cineLook', 'retro', 'datos', 'autoIlus', 'logo', 'logoPos', 'logoTam', 'logoOp', 'subsAuto', 'subsTxt', 'thEst', 'thCol', 'vozClara', 'nivelar', 'canalTono', 'dibujo', 'infog'];
+const PERF_KEYS = ['voz', 'vozLang', 'vozId', 'rate', 'formato', 'subt', 'mov', 'capCard', 'estilo', 'trans', 'musica', 'musMood', 'musVol', 'musDuck', 'sfx', 'sfxVol', 'detonantes', 'album', 'collage', 'noticiero', 'canal', 'cineLook', 'retro', 'datos', 'autoIlus', 'logo', 'logoPos', 'logoTam', 'logoOp', 'subsAuto', 'subsTxt', 'thEst', 'thCol', 'vozClara', 'nivelar', 'canalTono', 'dibujo', 'infog'];
 const perfiles = () => { try { return JSON.parse(localStorage.getItem('tv-perfiles') || '{}'); } catch (e) { return {}; } };
 function perfilesSet(o) { try { localStorage.setItem('tv-perfiles', JSON.stringify(o)); return true; } catch (e) { toast('No cabe el perfil: prueba con un logo más pequeño.'); return false; } }
 function perfilActivo() { const n = localStorage.getItem('tv-perfil-act'), o = perfiles(); return n && o[n] ? o[n] : null; }
@@ -2655,9 +2737,21 @@ LOOKS.push(
   { id: 'pixel', nom: 'Pixel retro', desc: 'Videojuego de 16 bits', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'pixel' } },
   { id: 'archivo', nom: 'Collage de archivo', desc: 'Prensa antigua, sello e hilo rojo', aj: { cineLook: false, retro: '', album: false, noticiero: false, dibujo: 'archivo' } });
 LOOKS.forEach(l => { if (!('collage' in l.aj)) l.aj.collage = false; });
+const LOOKS_TOP = ['normal', 'cine', 'collage', 'album', 'noti', 'pizarra', 'archivo', 'vhs'];
+const looksVis = () => simple() ? LOOKS_TOP.map(id => LOOKS.find(l => l.id === id)) : LOOKS;
+/* look que tiene puesto el vídeo, o null si es una mezcla hecha a mano */
+const lookAct = () => LOOKS.find(l => Object.keys(l.aj).every(k => (P.ajustes[k] || false) === (l.aj[k] || false))) || null;
+/* selector de look de «Hazlo todo» */
+function lookSel() {
+  const act = lookAct(), v = looksVis(), l = act && !v.includes(act) ? [act, ...v] : v;
+  $('#auLook').innerHTML = (act ? '' : '<option value="">El que has montado tú</option>') + l.map(x => `<option value="${x.id}">${esc(x.nom)}</option>`).join('');
+  $('#auLook').value = act ? act.id : '';
+}
+function ponerLook(id) { const l = LOOKS.find(x => x.id === id); if (l) Object.assign(P.ajustes, l.aj); return l; }
 async function renderLooks() {
-  const g = $('#lookGal'), v = P.ajustes.formato === 'v', cw = v ? 180 : 320, ch = v ? 320 : 180;
-  g.innerHTML = LOOKS.map(l => `<button type="button" class="btn" data-look="${l.id}" style="display:block;padding:6px;text-align:left;height:auto;white-space:normal"><canvas width="${cw}" height="${ch}" style="width:100%;border-radius:8px;background:#000;display:block"></canvas><b style="display:block;margin-top:6px">${l.nom}</b><small style="color:var(--muted)">${l.desc}</small></button>`).join('');
+  if (!P) return;
+  const act = lookAct(), g = $('#lookGal'), v = P.ajustes.formato === 'v', cw = v ? 180 : 320, ch = v ? 320 : 180;
+  g.innerHTML = looksVis().map(l => `<button type="button" class="btn${l === act ? ' on' : ''}" aria-pressed="${l === act}" data-look="${l.id}" style="display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:6px;text-align:left;height:auto;white-space:normal"><canvas width="${cw}" height="${ch}" style="width:100%;border-radius:8px;background:#000;display:block"></canvas><b style="display:block;margin-top:6px">${l.nom}</b><small style="color:var(--muted)">${l.desc}</small></button>`).join('');
   await fontsReady(); const e = P.escenas[0] || { id: 'x', texto: 'Así se vería tu vídeo con este look.', cap: P.titulo || 'Tu vídeo', capIni: true, visual: { tipo: 'tarjeta' } };
   if (e.visual.tipo !== 'tarjeta') try { await prepVisual(e); } catch (er) { }
   const it = { e, i: 0, start: 0, dur: 6, speech: 5.5, final: true }; it.caps = captionChunks(e.texto, 5.5);
@@ -2665,8 +2759,8 @@ async function renderLooks() {
   try { $$('#lookGal [data-look]').forEach(b => { const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj, { subsAuto: false }); const c = b.querySelector('canvas'); drawAt(c.getContext('2d'), c.width, c.height, { items: [it] }, 2.2); }); }
   finally { Object.assign(P.ajustes, guard); }
 }
-$('#lookDet').addEventListener('toggle', () => { if ($('#lookDet').open) renderLooks(); });
-$('#lookGal').onclick = e => { const b = e.target.closest('[data-look]'); if (!b) return; const l = LOOKS.find(x => x.id === b.dataset.look); Object.assign(P.ajustes, l.aj); save(); syncVozUI(); drawStylePrev(); toast(`Look «${l.nom}» aplicado`); };
+$('#auLook').onchange = e => { if (ponerLook(e.target.value)) save(); };
+$('#lookGal').onclick = e => { const b = e.target.closest('[data-look]'); if (!b) return; const l = ponerLook(b.dataset.look); save(); syncVozUI(); lookSel(); drawStylePrev(); toast(`Look «${l.nom}» aplicado`); };
 /* ---------- aprende de un canal: títulos y miniaturas que pega el usuario ---------- */
 let acMins = [], acRec = null;
 const AC_LOOK = { pizarra: 'Pizarra blanca', tiza: 'Pizarra de tiza', acuarela: 'Acuarela', pixel: 'Pixel retro', archivo: 'Collage de archivo', normal: 'Limpio', cine: 'Documental de cine', vhs: 'Cinta VHS', s8: 'Super 8', noti: 'Noticiero', album: 'Álbum de viaje', collage: 'Collage explicativo' };
@@ -2881,6 +2975,7 @@ $('#bMusTest').onclick = async () => {
   } catch (e) { $('#musMsg').textContent = 'No se pudo reproducir la música.'; }
 };
 $$('input[name=vozLang]').forEach(r => r.onchange = () => { P.ajustes.vozLang = r.value; syncVozUI(); save(); });
+$('#vozQuien').addEventListener('change', e => { P.ajustes.vozId = e.target.value; save(); if (P.escenas.length) renderTimeline(); });
 $('#bLangFix').onclick = e => { P.ajustes.vozLang = e.currentTarget.dataset.l; syncVozUI(); save(); toast(P.ajustes.vozLang === 'en' ? 'Voz en inglés elegida' : 'Voz en español elegida'); };
 $$('input[name=voz]').forEach(r => r.onchange = () => { P.ajustes.voz = r.value; syncVozUI(); save(); });
 $$('input[name=fmt]').forEach(r => r.onchange = () => { P.ajustes.formato = r.value; syncVozUI(); drawStylePrev(); save(); });
@@ -2942,7 +3037,7 @@ $('#bVozTest').onclick = async () => {
     const ac = new AudioContext();
     await ensureVoice($('#vozProg')); $('#vozProg').hidden = true; $('#vozMsg').textContent = 'Generando…';
     const first = (P.escenas[0] && detectLang(P.escenas[0].texto) === vLang() && P.escenas[0].texto) || (vLang() === 'en' ? 'Hi, I am the Tramaviva voice. This is how your video will sound.' : 'Hola, soy la voz de Tramaviva. Así sonará tu vídeo.');
-    const v = await VozTV.synth(first.slice(0, 220), P.ajustes.rate, vLang());
+    const v = await VozTV.synth(first.slice(0, 220), P.ajustes.rate, vVoz());
     const buf = ac.createBuffer(1, v.pcm.length, v.sampleRate); buf.copyToChannel(v.pcm, 0);
     if (testSrc) try { testSrc.stop(); } catch (e) { }
     testSrc = ac.createBufferSource(); testSrc.buffer = buf; testSrc.connect(ac.destination); testSrc.start();
@@ -2974,9 +3069,9 @@ async function renderStrip() {
     <div>
       ${e.cap && e.capIni ? `<div class="cap">${esc(e.cap)}</div>` : ''}
       <textarea aria-label="Texto de la escena ${i + 1}">${esc(e.texto)}</textarea>
-      ${e.visual.tipo === 'tarjeta' ? `<div class="warnbox">${e.sinMaterial ? 'No se encontró material para esta frase. Cambia las palabras de «Buscar» o sube tu propio clip.' : 'Esta escena aún no tiene foto ni vídeo.'}</div>` : ''}
-      <div class="find"><span class="lbl">Buscar</span><input type="text" data-q aria-label="Palabras para buscar la escena ${i + 1}" value="${esc(e.busqueda || autoQ(e))}">${bankLinks(e.busqueda || autoQ(e))}</div>
-      ${e.visual.tipo === 'video' || e.visual.tipo === 'imagen' ? `<div class="find"><span class="lbl">Crédito</span><input type="text" class="cred" data-cred aria-label="Autor del clip de la escena ${i + 1}" placeholder="Autor · nombre del banco (déjalo vacío si el clip es tuyo)" value="${esc(e.credito || '')}"></div>` : ''}
+      ${e.visual.tipo === 'tarjeta' ? `<div class="warnbox">${e.sinMaterial ? 'No se encontró material para esta frase. Pulsa «Buscar vídeos y fotos» y prueba otras palabras, o sube tu propio clip.' : 'Esta escena aún no tiene foto ni vídeo.'}</div>` : ''}
+      <div class="find adv"><span class="lbl">Buscar</span><input type="text" data-q aria-label="Palabras para buscar la escena ${i + 1}" value="${esc(e.busqueda || autoQ(e))}">${bankLinks(e.busqueda || autoQ(e))}</div>
+      ${e.visual.tipo === 'video' || e.visual.tipo === 'imagen' ? `<div class="find adv"><span class="lbl">Crédito</span><input type="text" class="cred" data-cred aria-label="Autor del clip de la escena ${i + 1}" placeholder="Autor · nombre del banco (déjalo vacío si el clip es tuyo)" value="${esc(e.credito || '')}"></div>` : ''}
       ${P.ajustes.voz === 'escenas' ? `<div class="tools"><span class="vbadge ${vozState(e)}">${{ no: 'Sin voz', ok: 'Voz lista', old: 'Voz sin actualizar: cambiaste el texto' }[vozState(e)]}</span>
         <button type="button" data-act="rec"${recScene === i ? ' class="rec"' : ''}>${recScene === i ? 'Parar' : (e.voz ? 'Volver a grabar' : 'Grabar voz')}</button>
         <button type="button" data-act="vup">Subir audio</button>
@@ -2987,11 +3082,11 @@ async function renderStrip() {
         <button type="button" data-act="otra" title="${e.visual.tipo === 'tarjeta' ? 'Busca un clip para esta escena en los bancos' : 'Cambia el clip por otro del banco'}">${e.visual.tipo === 'tarjeta' ? 'Buscar clip automático' : 'Otra opción'}</button>
         <button type="button" data-act="ia" class="ai-b"${sample ? '' : ' hidden'}>Ilustrar con IA</button>
         ${e.visual.tipo !== 'tarjeta' ? '<button type="button" data-act="card">Quitar imagen</button>' : ''}
-        ${i ? `<select data-trans aria-label="Transición al entrar en la escena ${i + 1}"><option value="">Transición: la general</option>${['fundido', 'deslizar', 'barrido', 'zoom', 'corte'].map(x => `<option value="${x}"${e.trans === x ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select>` : ''}
-        <button type="button" data-act="up" aria-label="Subir escena"${i ? '' : ' disabled'}>↑</button>
-        <button type="button" data-act="down" aria-label="Bajar escena"${i < P.escenas.length - 1 ? '' : ' disabled'}>↓</button>
+        ${i ? `<select class="adv" data-trans aria-label="Transición al entrar en la escena ${i + 1}"><option value="">Transición: la general</option>${['fundido', 'deslizar', 'barrido', 'zoom', 'corte'].map(x => `<option value="${x}"${e.trans === x ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select>` : ''}
+        <button type="button" class="adv" data-act="up" aria-label="Subir escena"${i ? '' : ' disabled'}>↑</button>
+        <button type="button" class="adv" data-act="down" aria-label="Bajar escena"${i < P.escenas.length - 1 ? '' : ' disabled'}>↓</button>
         <button type="button" data-act="add" title="Añade una escena vacía justo después">+ Escena</button>
-        ${i < P.escenas.length - 1 ? '<button type="button" data-act="merge" title="Junta el texto con la escena siguiente">Unir con la siguiente</button>' : ''}
+        ${i < P.escenas.length - 1 ? '<button type="button" class="adv" data-act="merge" title="Junta el texto con la escena siguiente">Unir con la siguiente</button>' : ''}
         <button type="button" data-act="del" class="k">Borrar</button>
       </div>
     </div>
@@ -3012,12 +3107,12 @@ function drawMonitor(t = 0) {
 /* ---------- línea de tiempo ---------- */
 const tlX = { pxs: 24, L: null }, tlExact = new Map(), tlThumbs = new Map(), TLPAD = 10;
 let plOff = 0, tlIO = null;
-const tlKey = e => [e.texto, e.dur || 0, P.ajustes.rate, P.ajustes.voz, vLang()].join('|');
+const tlKey = e => [e.texto, e.dur || 0, P.ajustes.rate, P.ajustes.voz, vVoz()].join('|');
 function durOf(e) {
   const x = tlExact.get(e.id); if (x && x.k === tlKey(e)) return { d: x.d, n: x.n, ex: true };
   const a = P.ajustes, w = words(e.texto).length, voiced = a.voz === 'tv' || (a.voz === 'escenas' && e.voz && e.voz.blob); let n, ex = false;
   if (voiced) {
-    const c = a.voz === 'tv' ? vozCache.get(vLang() + '|' + a.rate + '|' + e.texto) : sceneVozCache.get(e.voz.blob);
+    const c = a.voz === 'tv' ? vozCache.get(vVoz() + '|' + a.rate + '|' + e.texto) : sceneVozCache.get(e.voz.blob);
     if (c) { n = c.pcm.length / c.sampleRate + PAD; ex = true; } else n = w / (2.7 * (a.rate || 1)) + PAD + 0.2;
   } else if (a.voz === 'propia') n = w / 2.6 + 0.5;
   else { const fixed = a.desglose === 'tiempo' && a.durTotal > 0 ? a.segEscena : 0; n = fixed || Math.max(3, w / 2.6 + 1); ex = true; }
@@ -3064,7 +3159,7 @@ function drawWave(cv, pcm, frac) {
 }
 function pcmOf(e) {
   const a = P.ajustes;
-  if (a.voz === 'tv') return vozCache.get(vLang() + '|' + a.rate + '|' + e.texto) || null;
+  if (a.voz === 'tv') return vozCache.get(vVoz() + '|' + a.rate + '|' + e.texto) || null;
   if (a.voz === 'escenas' && e.voz && e.voz.blob) return sceneVozCache.get(e.voz.blob) || null;
   return null;
 }
@@ -3293,7 +3388,9 @@ function propios(t) {
     else if (seq.length) { const nm = seq.join(' ').replace(/\s+(de|del|la|las|los|el|of|the|da|di|van|von)$/i, ''); out.push(nm);
       /* «castillo de Edimburgo»: con el sustantivo delante, el banco encuentra mucho mejor la foto */
       const a1 = st >= 2 ? cl(ws[st - 2]) : '', b1 = st >= 2 ? cl(ws[st - 1]) : '';
-      ext.push(a1.length > 3 && /^(de|del|of)$/i.test(b1) && !STOP.has(a1.toLowerCase()) ? `${a1.toLowerCase()} ${b1.toLowerCase()} ${nm}` : nm); }
+      /* delante tiene que haber un artículo: «el castillo de Edimburgo» sí, «el más alto de España» no */
+      const art = st < 3 || /^(el|la|los|las|un|una|al|del|the|su|este|esta)$/i.test(cl(ws[st - 3])) || /^\p{Lu}/u.test(a1);
+      ext.push(art && a1.length > 3 && /^(de|del|of)$/i.test(b1) && !STOP.has(a1.toLowerCase()) ? `${a1.toLowerCase()} ${b1.toLowerCase()} ${nm}` : nm); }
     seq = []; st = -1;
   };
   ws.forEach((w, k) => {
@@ -3443,7 +3540,9 @@ async function enTitulo(q) {
   try {
     const r = await fetch(`https://es.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=1&prop=langlinks&lllang=en&format=json&origin=*`);
     const d = await r.json(), pg = Object.values((d.query && d.query.pages) || {})[0], ll = pg && pg.langlinks && pg.langlinks[0];
-    if (ll && ll['*'] && norm(pg.title).split(/[^a-z0-9]+/).some(w => w.length > 3 && norm(q).includes(w))) out = ll['*'];
+    /* solo si el artículo es exactamente de eso: con una palabra en común, «impala running» acababa en «Running Man», un programa de televisión */
+    const pal = x => new Set(norm(x).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(del|las|los|the|and)$/.test(w))), A = pg ? pal(pg.title) : new Set(), B = pal(q);
+    if (ll && ll['*'] && B.size && A.size === B.size && [...A].every(w => B.has(w))) out = ll['*'];
   } catch (e) { }
   enCache.set(k, out); return out;
 }
@@ -3469,7 +3568,8 @@ async function libreSearch(src, tipo, q, lang, n) {
     const au = limpia(m.photographer || m.secondary_creator || ''), cr = au && !/^nasa/i.test(au) ? `${au} · NASA` : 'NASA';
     return { id: 'na' + m.nasa_id, tipo: tipo === 'videos' ? 'video' : 'imagen', thumb: th.replace(/^http:/, 'https:'), coleccion: it.href.replace(/^http:/, 'https:'), autor: au || 'NASA', credito: cr, page: 'https://images.nasa.gov/details/' + encodeURIComponent(m.nasa_id), alt: limpia(m.title) };
   }).filter(Boolean);
-  if (src === 'wikimedia') return Object.values((d.query && d.query.pages) || {}).map(pg => {
+  /* Wikimedia devuelve las páginas por número, no por relevancia: el orden bueno viene en «index» */
+  if (src === 'wikimedia') return Object.values((d.query && d.query.pages) || {}).sort((a, b) => (a.index || 999) - (b.index || 999)).map(pg => {
     const i = pg.imageinfo && pg.imageinfo[0]; if (!i || !i.thumburl || !/^image\/(jpeg|png|webp)$/.test(i.mime) || (i.thumbwidth || 0) < 700) return null;
     const m = i.extmetadata || {}, lic = limpia(m.LicenseShortName && m.LicenseShortName.value); if (!licOk(lic)) return null;
     const au = limpia(m.Artist && m.Artist.value).slice(0, 60) || 'Autor desconocido';

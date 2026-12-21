@@ -162,7 +162,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* carril de pasos */
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:40px;scrollbar-width:thin;scrollbar-color:rgba(143,243,232,.4) transparent}
-.rc{flex:0 0 clamp(270px,calc((100% - 48px) / 4),420px);scroll-snap-align:start;border-radius:26px;padding:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:12px;min-height:360px}
+.rc{flex:1 0 270px;scroll-snap-align:start;border-radius:26px;padding:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:12px;min-height:360px}
 .rc .n{font:900 64px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(143,243,232,.6)}
 .rc p{margin:0;color:var(--muted);font-size:16px}
 .rc .viz{margin-top:auto;border-radius:16px;background:#080b24;border:1px solid var(--line);padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:center}
@@ -249,7 +249,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
     <div class="center" id="crear">
       <span class="badge"><i></i>Prueba gratis · vídeos de 1 minuto</span>
       <h1><span class="chrome">De la idea</span><span class="l2">al vídeo.</span></h1>
-      <p class="lead">Guion con IA, voz, imágenes de bancos libres, música y subtítulos palabra a palabra. Retócalo en la línea de tiempo y sale un MP4 listo para subir. Todo en tu navegador.</p>
+      <p class="lead">Escribe un tema y Tramaviva hace el vídeo: guion, voz, imágenes, música y subtítulos. Tú lo revisas y lo subes a YouTube. Sin grabarte y sin instalar nada.</p>
       <form class="prompt" id="fHero" action="app.html" method="get">
         <label class="sr" for="tema" style="position:absolute;left:-9999px">Tema del vídeo</label>
         <input id="tema" name="tema" type="text" maxlength="160" placeholder="¿De qué va tu vídeo?" autocomplete="off">
@@ -286,13 +286,14 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
     <div class="big rv">
       <span class="eyebrow">Hecho con Tramaviva</span>
       <h2><span class="chrome">1–30<br>minutos</span></h2>
-      <p class="lead">Estos tres vídeos están hechos con Tramaviva de principio a fin: guion, voz en inglés, imágenes de bancos libres, música, rótulos de capítulo y subtítulos palabra a palabra. Dale al play. La prueba gratuita hace vídeos de 1 minuto; la versión completa, hasta 30.</p>
+      <p class="lead">Estos tres vídeos están montados con Tramaviva: voz en español, imágenes de bancos libres, música y subtítulos palabra a palabra, cada uno con un look distinto. Dale al play. La prueba gratuita hace vídeos de 1 minuto; la versión completa, hasta 30.</p>
       <div class="row2"><a class="btn go" href="app.html">Abrir Tramaviva</a><a class="btn" href="#pasos">Ver cómo funciona</a></div>
       <div class="mosaic">
-        <div class="tile spot vid" data-v="ejemplos/londres.mp4"><img src="ejemplos/londres.jpg" alt="Fotograma del vídeo «Londres, una ciudad de pueblos»" loading="lazy" decoding="async"><span class="tag">VIAJES</span><button type="button" class="play" aria-label="Ver el vídeo «Londres, una ciudad de pueblos» (2:28)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Guía de viaje · 2:28</b>Londres, una ciudad de pueblos</div></div>
-        <div class="tile spot vid" data-v="ejemplos/alhambra.mp4"><img src="ejemplos/alhambra.jpg" alt="Fotograma del vídeo «La historia de la Alhambra»" loading="lazy" decoding="async"><span class="tag">HISTORIA</span><button type="button" class="play" aria-label="Ver el vídeo «La historia de la Alhambra» (1:00)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Divulgación · 1:00</b>La historia de la Alhambra</div></div>
-        <div class="tile spot vid" data-v="ejemplos/animales.mp4"><img src="ejemplos/animales.jpg" alt="Fotograma del vídeo «Los animales más rápidos del mundo»" loading="lazy" decoding="async"><span class="tag">NATURALEZA</span><button type="button" class="play" aria-label="Ver el vídeo «Los animales más rápidos del mundo» (0:50)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Curiosidades · 0:50</b>Los animales más rápidos del mundo</div></div>
+        <div class="tile spot vid" data-v="ejemplos/londres.mp4"><img src="ejemplos/londres.jpg" alt="Fotograma del vídeo «Londres, una ciudad de pueblos»" loading="lazy" decoding="async"><span class="tag">VIAJES</span><button type="button" class="play" aria-label="Ver el vídeo «Londres, una ciudad de pueblos» (0:43)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Guía de viaje · 0:43</b>Londres, una ciudad de pueblos</div></div>
+        <div class="tile spot vid" data-v="ejemplos/alhambra.mp4"><img src="ejemplos/alhambra.jpg" alt="Fotograma del vídeo «La historia de la Alhambra»" loading="lazy" decoding="async"><span class="tag">HISTORIA</span><button type="button" class="play" aria-label="Ver el vídeo «La historia de la Alhambra» (0:43)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Divulgación · 0:43</b>La historia de la Alhambra</div></div>
+        <div class="tile spot vid" data-v="ejemplos/animales.mp4"><img src="ejemplos/animales.jpg" alt="Fotograma del vídeo «Los animales más rápidos del mundo»" loading="lazy" decoding="async"><span class="tag">NATURALEZA</span><button type="button" class="play" aria-label="Ver el vídeo «Los animales más rápidos del mundo» (0:40)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="cap"><b>Curiosidades · 0:40</b>Los animales más rápidos del mundo</div></div>
       </div>
+      <details style="margin-top:18px;font-size:14px;color:var(--muted)"><summary style="cursor:pointer">Créditos de las fotos de esta página</summary><p style="margin:8px 0"><b>Londres:</b> <a href="https://commons.wikimedia.org/?curid=3639626" target="_blank" rel="noopener">Diliff</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) · <a href="https://commons.wikimedia.org/?curid=1303944" target="_blank" rel="noopener">Autor desconocido</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=137332008" target="_blank" rel="noopener">Julian Herzog (Website)</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/?curid=155273494" target="_blank" rel="noopener">HyunJae Park</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=192764003" target="_blank" rel="noopener">APK</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/?curid=125736613" target="_blank" rel="noopener">Robert von Oliva (naruciakk)</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) · <a href="https://commons.wikimedia.org/?curid=1967567" target="_blank" rel="noopener">Georgia Pinaud, Lille, France.</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=167722933" target="_blank" rel="noopener">Julian Herzog (Website)</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/?curid=112975566" target="_blank" rel="noopener">R Boed</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>).</p><p style="margin:8px 0"><b>La Alhambra:</b> <a href="https://commons.wikimedia.org/?curid=11210881" target="_blank" rel="noopener">Jebulon</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=21952304" target="_blank" rel="noopener">Jebulon</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) · <a href="https://commons.wikimedia.org/?curid=14772520" target="_blank" rel="noopener">JunCTionS</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) · <a href="https://commons.wikimedia.org/?curid=22203159" target="_blank" rel="noopener">Jebulon</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) · <a href="https://commons.wikimedia.org/?curid=51841595" target="_blank" rel="noopener">Jebulon</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) · <a href="https://commons.wikimedia.org/?curid=21608979" target="_blank" rel="noopener">Jebulon</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) · <a href="https://commons.wikimedia.org/?curid=79563" target="_blank" rel="noopener">Francisco Pradilla y Ortiz</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=7983952" target="_blank" rel="noopener">Giorgiomonteforti</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=37312743" target="_blank" rel="noopener">Grand Parc - Bordeaux, France from France</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>).</p><p style="margin:8px 0"><b>Los animales más rápidos:</b> <a href="https://commons.wikimedia.org/?curid=122810551" target="_blank" rel="noopener">Alexander Klink</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/?curid=17150634" target="_blank" rel="noopener">William Warby</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) · <a href="https://commons.wikimedia.org/?curid=122808473" target="_blank" rel="noopener">Alexander Klink</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/?curid=160232028" target="_blank" rel="noopener">BLMUtah</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=132747479" target="_blank" rel="noopener">NOAA&#x27;s National Ocean Service</a> (dominio público) · <a href="https://commons.wikimedia.org/?curid=23003307" target="_blank" rel="noopener">Mike Baird</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) · <a href="https://commons.wikimedia.org/?curid=3300343" target="_blank" rel="noopener">J.M.Garg/Cactus26</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) · <a href="https://commons.wikimedia.org/?curid=104121506" target="_blank" rel="noopener">Kandukuru Nagarjun from Bangalore, India</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>).</p><p style="margin:8px 0">Fotos de Wikimedia Commons, recortadas y con efectos de color según el look.</p></details>
     </div>
   </div>
 </section>
@@ -302,7 +303,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="shead rv">
       <div><span class="eyebrow">Looks del vídeo</span><h2 style="margin-top:16px"><span class="chrome">Siete looks.</span><br>Un solo guion.</h2></div>
-      <p class="lead" style="margin:0;max-width:42ch">Actívalos con un clic en «Voz y estilo» y se aplican a todo el vídeo. Se pueden combinar: Noticiero con VHS, Documental con Datos animados.</p>
+      <p class="lead" style="margin:0;max-width:42ch">Eliges uno con un clic y se aplica a todo el vídeo. Si quieres afinar, en «Más opciones» se pueden combinar.</p>
     </div>
     <div class="wall" id="wall"></div>
   </div>
@@ -311,18 +312,14 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <!-- PASOS -->
 <section class="sec" id="pasos" style="padding-top:0">
   <div class="wrap">
-    <div class="rv"><span class="eyebrow">Cómo funciona</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Cinco pasos.<br><span class="chrome">Cero instalaciones.</span></h2></div>
+    <div class="rv"><span class="eyebrow">Cómo funciona</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Tres pasos.<br><span class="chrome">Cero instalaciones.</span></h2></div>
     <div class="rail">
-      <article class="rc rv"><span class="n">1</span><h3>Guion</h3><p>Escríbelo, pégalo o pide a la IA que lo escriba por capítulos. Tramaviva lo parte en escenas.</p>
+      <article class="rc rv"><span class="n">1</span><h3>Escribe el tema</h3><p>La IA escribe el guion por capítulos y Tramaviva lo parte en escenas. Si ya tienes el tuyo, lo pegas.</p>
         <div class="viz mono"><em>## Fuego y renacer</em><br>En 1666, un pequeño fuego arrasó Londres<span class="caret"></span></div></article>
-      <article class="rc rv"><span class="n">2</span><h3>Voz y estilo</h3><p>Voz IA en español o inglés, o la tuya. Subtítulos palabra a palabra o texto cinético, música que baja sola cuando se habla y looks como Documental, VHS o Noticiero.</p>
+      <article class="rc rv"><span class="n">2</span><h3>Elige look y voz</h3><p>Un clic para el look y otro para la voz, en español o inglés, o la tuya. La música y los subtítulos ya vienen puestos.</p>
         <div class="viz"><div class="wave" id="wave" aria-hidden="true"></div></div></article>
-      <article class="rc rv"><span class="n">3</span><h3>Escenas</h3><p>Rellena todas de un golpe con vídeos y fotos de Pexels, Pixabay, Wikimedia y la NASA, con el crédito de cada autor. Cambia las que quieras.</p>
+      <article class="rc rv"><span class="n">3</span><h3>Revisa y descarga</h3><p>Cambia las imágenes que no te gusten y descarga el MP4 con su título, descripción, etiquetas, subtítulos y miniatura.</p>
         <div class="viz"><div class="mini" id="mini" aria-hidden="true"></div></div></article>
-      <article class="rc rv"><span class="n">4</span><h3>Editor</h3><p>Línea de tiempo como en un editor de vídeo: alarga o acorta escenas, divide, clona, reordena, añade textos y ajusta zoom, filtro y velocidad. Reproduce, pausa y para cuando quieras.</p>
-        <div class="viz"><div class="tl" aria-hidden="true"><div><i style="background:#2EC4B6"></i><i style="background:#3a86ff;flex:1.6"></i><i style="background:#2EC4B6;flex:.7"></i><i style="background:#8FF3E8;flex:1.2"></i></div><div><i style="background:#FF8A3D;flex:3"></i><i style="background:#FFB06B"></i></div><div><i style="background:#9BA2C9;flex:2"></i><i style="background:transparent"></i><i style="background:#9BA2C9"></i></div><b></b></div></div></article>
-      <article class="rc rv"><span class="n">5</span><h3>Exportar</h3><p>El MP4 se crea en tu ordenador. Descarga también título, descripción con capítulos, etiquetas, .srt y miniatura.</p>
-        <div class="viz"><div class="mono" style="margin-bottom:10px">Montando el vídeo…</div><div class="bar2"><i></i></div><div class="mono" style="margin-top:10px"><em>MP4 · 2:28 · 17 MB</em></div></div></article>
     </div>
   </div>
 </section>
@@ -346,13 +343,13 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <!-- PRECIOS -->
 <section class="sec" id="precios" style="padding-top:0">
   <div class="wrap">
-    <div class="rv" style="text-align:center"><span class="eyebrow">Precios</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Prueba <span class="chrome">gratis.</span><br>Compra si te gusta.</h2></div>
+    <div class="rv" style="text-align:center"><span class="eyebrow">Precios</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Prueba <span class="chrome">gratis.</span><br>Suscríbete si te gusta.</h2></div>
     <div class="plans">
       <div class="plan main rv"><h3>Prueba gratis</h3><div class="price">0 €<small>sin tarjeta</small></div>
-        <ul><li>Vídeos de 1 minuto, con marca de agua</li><li>5 guiones con IA al día con tu cuenta</li><li>Voz IA en español e inglés, o la tuya</li><li>Vídeos de Pexels y Pixabay con tu clave gratuita</li><li>Música, subtítulos y paquete de YouTube</li></ul>
+        <ul><li>Vídeos de 1 minuto, con marca de agua</li><li>Guiones con IA cada día con tu cuenta gratis</li><li>4 voces con IA, en español (España y México) e inglés, o la tuya</li><li>Vídeos de Pexels y Pixabay con tu clave gratuita</li><li>Música, subtítulos y paquete de YouTube</li></ul>
         <a class="btn go" href="app.html">Probar gratis</a></div>
-      <div class="plan rv"><span class="soon" id="soonTag">Muy pronto</span><h3>Versión completa</h3><div class="price" style="font-size:34px">Hasta 30 minutos</div>
-        <ul><li>Vídeos de 1 a 30 minutos, sin marca de agua</li><li>Guion con IA escrito por partes para vídeos largos</li><li>Todo lo de la prueba</li></ul>
+      <div class="plan rv"><span class="soon" id="soonTag">Muy pronto</span><h3>Versión completa</h3><div class="price" id="precio" style="font-size:34px">Hasta 30 minutos</div><p id="porMes" hidden style="margin:-6px 0 0;color:var(--muted);font-size:15px">al mes, IVA incluido</p>
+        <ul><li>Vídeos de 1 a 30 minutos, sin marca de agua</li><li>60 guiones con IA al mes (un vídeo de 30 minutos gasta 3)</li><li>Todo lo de la prueba</li><li>Sin permanencia: te das de baja cuando quieras</li><li>14 días para probarla: si no te convence, te devolvemos el dinero</li></ul>
         <a class="btn go" id="comprar" href="#precios" aria-disabled="true" style="opacity:.55;pointer-events:none">Muy pronto</a></div>
     </div>
   </div>
@@ -363,9 +360,11 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="rv" style="text-align:center"><span class="eyebrow">Preguntas</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Antes de empezar.</h2></div>
     <div class="faq">
-      <details><summary>¿Tengo que instalar algo?</summary><p>No. Tramaviva funciona en el navegador. La primera vez que uses la voz IA se descarga una vez (unos 30 MB en español o 42 MB en inglés) y después va rápida.</p></details>
+      <details><summary>¿Tengo que instalar algo?</summary><p>No. Tramaviva funciona en el navegador. La primera vez que uses la voz IA se descarga una vez (unos 42 MB) y después va rápida.</p></details>
       <details><summary>¿Cuánto puede durar un vídeo?</summary><p>En la prueba gratuita, 1 minuto. En la versión completa, de 1 a 30 minutos: los guiones de más de 10 minutos la IA los escribe por partes, cada una continuando la anterior. Para vídeos muy largos, mejor con el ordenador enchufado y la pestaña visible.</p></details>
-      <details><summary>¿Para qué necesito una cuenta?</summary><p>Solo para que la IA escriba el guion: con tu cuenta gratuita tienes 5 guiones al día. Si escribes o pegas tu propio guion, no necesitas cuenta.</p></details>
+      <details><summary>¿Para qué necesito una cuenta?</summary><p>Solo para que la IA escriba el guion: con tu cuenta gratuita tienes varios guiones al día (en «Mi cuenta» ves cuántos te quedan). También para suscribirte a la versión completa. Si escribes o pegas tu propio guion, no necesitas cuenta.</p></details>
+      <details><summary>¿Cómo me doy de baja?</summary><p>En la app, en «Mi cuenta», pulsa «Gestionar mi suscripción». No hay permanencia: dejas de pagar desde el mes siguiente y conservas la versión completa hasta que acabe el mes que ya pagaste.</p></details>
+      <details><summary>¿Y si me suscribo y no me convence?</summary><p>Tienes 14 días desde que te suscribes. Escríbenos y te devolvemos íntegro el primer pago, sin preguntas. Los detalles están en las <a href="legal.html#devolucion">condiciones</a>.</p></details>
       <details><summary>¿De dónde salen los vídeos y las fotos?</summary><p>De bancos libres: Pexels y Pixabay (con tu clave gratuita), y Wikimedia Commons, Openverse y la NASA (sin clave). Tramaviva busca y coloca una imagen o un clip para cada escena, con el crédito del autor. También puedes subir tus propias fotos y vídeos.</p></details>
       <details><summary>¿Puedo retocar el vídeo antes de exportarlo?</summary><p>Sí. El paso «Editor» tiene una línea de tiempo con pistas de vídeo, voz, música y textos: cambia la duración de cada escena, divide, clona o borra, añade rótulos y ajusta zoom, filtro y velocidad. Lo que ves al reproducir es lo que sale en el MP4.</p></details>
       <details><summary>¿Puedo usar mi propia voz?</summary><p>Sí. Sube una grabación con todo el guion, o graba tu voz escena por escena dentro de Tramaviva.</p></details>
@@ -378,7 +377,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© 2026 Tramaviva</span>
-    <nav aria-label="Pie de página"><a href="app.html">Abrir la app</a><a href="#preguntas">Preguntas</a><a href="legal.html">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><span style="opacity:.6">Versión 29/11/2026</span><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a><a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a><a href="https://github.com/abundanceetprosperity-ctrl/tramaviva#créditos-y-licencias-de-terceros" target="_blank" rel="noopener">Créditos y licencias</a></nav>
+    <nav aria-label="Pie de página"><a href="app.html">Abrir la app</a><a href="#preguntas">Preguntas</a><a href="legal.html">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><span style="opacity:.6">Versión 22/12/2026</span><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a><a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a><a href="https://github.com/abundanceetprosperity-ctrl/tramaviva#créditos-y-licencias-de-terceros" target="_blank" rel="noopener">Créditos y licencias</a></nav>
   </div>
 </footer>
 
@@ -543,8 +542,9 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   }
 
   /* ---------- botón de compra: se activa cuando hay enlace de pago en config.js ---------- */
-  const cu = String((window.TV_CONFIG || {}).compraUrl || '').trim();
-  if (cu) { const b = $('#comprar'); b.href = cu; b.textContent = 'Comprar Tramaviva'; b.removeAttribute('aria-disabled'); b.style.opacity = ''; b.style.pointerEvents = ''; b.target = '_blank'; b.rel = 'noopener'; $('#soonTag').textContent = 'Disponible'; }
+  const cu = String((window.TV_CONFIG || {}).compraUrl || '').trim(), pr = String((window.TV_CONFIG || {}).precio || '').trim();
+  if (pr) { const e = $('#precio'); e.textContent = pr; e.style.fontSize = ''; $('#porMes').hidden = false; }
+  if (cu) { const b = $('#comprar'); b.href = 'app.html?comprar=1'; b.textContent = 'Suscribirme'; b.removeAttribute('aria-disabled'); b.style.opacity = ''; b.style.pointerEvents = ''; $('#soonTag').textContent = 'Disponible'; }
 
   /* ---------- aparición al hacer scroll ---------- */
   if (!quieto && 'IntersectionObserver' in window) {

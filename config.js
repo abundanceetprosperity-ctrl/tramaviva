@@ -10,7 +10,13 @@ window.TV_CONFIG = {
      Para quitar la limitación, pon activa: false. */
   prueba: { activa: true, minutos: 1 },
 
-  /* ENLACE PARA COMPRAR: pega aquí la dirección de tu página de pago (Stripe «Payment Link», Lemon Squeezy, Gumroad…).
+  /* ENLACE DE PAGO: pega aquí el «Payment Link» de Stripe de tu suscripción mensual (ver COMO-VENDER.md).
      Mientras esté vacío, los botones de compra dicen que se abrirá muy pronto. */
-  compraUrl: ''
+  compraUrl: '',
+
+  /* PRECIO AL MES, con IVA incluido, tal como lo pusiste en Stripe. Por ejemplo '19 €'. Vacío: no se enseña. */
+  precio: '19 €',
+
+  /* ENLACE PARA GESTIONAR LA SUSCRIPCIÓN: el del portal de clientes de Stripe. Ahí cada persona cambia su tarjeta o se da de baja. */
+  gestionarUrl: ''
 };

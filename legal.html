@@ -59,7 +59,7 @@ th{color:var(--muted);font-weight:600}
     <tr><td>Correo electrónico y contraseña (solo si creas una cuenta)</td><td>Darte acceso a tu cuenta y a la escritura de guiones con IA. La contraseña se guarda cifrada por nuestro proveedor de cuentas; nosotros no la vemos.</td><td>Ejecución del servicio que pides (art. 6.1.b RGPD)</td></tr>
     <tr><td>Número de guiones escritos cada día</td><td>Aplicar el límite diario de uso de la IA.</td><td>Ejecución del servicio</td></tr>
     <tr><td>El tema o las indicaciones que escribes para el guion</td><td>Enviarlos al proveedor de IA para que escriba el guion. No los guardamos en nuestros servidores.</td><td>Ejecución del servicio</td></tr>
-    <tr><td><span class="ph">[Datos de compra: nombre, correo, facturación, si vendes la versión completa]</span></td><td>Gestionar la compra y emitir la factura. El pago lo procesa <span class="ph">[PROVEEDOR DE PAGO]</span>; no vemos los datos de tu tarjeta.</td><td>Contrato y obligación legal (art. 6.1.b y 6.1.c RGPD)</td></tr>
+    <tr><td>Si te suscribes: nombre, correo, datos de facturación y estado de la suscripción</td><td>Cobrar la suscripción, activar tu cuenta y emitir la factura. El pago lo procesa Stripe, que recibe también el identificador de tu cuenta; no vemos los datos de tu tarjeta.</td><td>Contrato y obligación legal (art. 6.1.b y 6.1.c RGPD)</td></tr>
   </table>
 
   <h3>Lo que se queda en tu navegador</h3>
@@ -67,12 +67,12 @@ th{color:var(--muted);font-weight:600}
 
   <h3>Proveedores que intervienen</h3>
   <ul>
-    <li><b>Supabase</b>: cuentas de usuario y contador de uso. <span class="ph">[Indica la región del proyecto de Supabase, por ejemplo UE (Fráncfort)]</span>.</li>
+    <li><b>Supabase</b>: cuentas de usuario, contador de uso y estado de la suscripción. <span class="ph">[Indica la región del proyecto de Supabase, por ejemplo UE (Fráncfort)]</span>.</li>
     <li><b>Anthropic</b>: escribe el guion con IA a partir de tu tema. Puede implicar una transferencia internacional de datos a EE. UU., amparada en las garantías que ofrezca el proveedor <span class="ph">[revisar: cláusulas contractuales tipo o marco de privacidad UE-EE. UU.]</span>.</li>
     <li><b>GitHub Pages</b>: aloja esta web.</li>
     <li><b>jsDelivr</b>: sirve la biblioteca de cuentas de usuario. Al cargarla, tu navegador le comunica tu dirección IP. Las tipografías se sirven desde esta misma web, sin pasar por terceros.</li>
     <li><b>Bancos de imágenes</b> (Pexels, Pixabay, NASA, Wikimedia Commons, Openverse) y <b>Wikipedia</b>: cuando buscas imágenes, tu navegador les envía la búsqueda directamente.</li>
-    <li><span class="ph">[PROVEEDOR DE PAGO, si vendes la versión completa]</span>.</li>
+    <li><b>Stripe</b>: cobra la suscripción y gestiona las bajas, solo si te suscribes.</li>
   </ul>
 
   <h3>Cuánto tiempo los conservamos</h3>
@@ -89,14 +89,18 @@ th{color:var(--muted);font-weight:600}
   <h3>El servicio</h3>
   <p>Tramaviva te ayuda a escribir un guion, ponerle voz, imágenes, música y subtítulos, y montar el vídeo en tu navegador. La <b>prueba gratuita</b> permite vídeos de hasta <span class="ph">[1]</span> minuto con una marca de agua. La <b>versión completa</b> permite vídeos de hasta 30 minutos sin marca de agua.</p>
   <h3>Uso de la IA</h3>
-  <p>Con tu cuenta puedes pedir guiones a la IA, con un límite diario. <b>La IA puede equivocarse o inventar datos</b> (fechas, nombres, cifras). Revisa el guion antes de publicar el vídeo. Eres responsable del contenido que publiques.</p>
+  <p>Con tu cuenta puedes pedir guiones a la IA, con un límite de guiones. <b>La IA puede equivocarse o inventar datos</b> (fechas, nombres, cifras). Revisa el guion antes de publicar el vídeo. Eres responsable del contenido que publiques.</p>
   <h3>Imágenes, vídeos y música de terceros</h3>
   <p>Las fotos y los vídeos de los bancos tienen sus propias licencias. Tramaviva apunta el autor y la licencia en los créditos de cada escena y en la descripción de YouTube; si quitas esos créditos, eres responsable de cumplir la licencia de cada imagen. Las canciones que subas deben ser tuyas o tener permiso para publicarlas.</p>
   <h3>Uso prohibido</h3>
   <p>No puedes usar Tramaviva para crear contenido ilegal, que infrinja derechos de otras personas, que difame o que engañe haciéndose pasar por otra persona, ni para saltarte los límites de la prueba o de la IA.</p>
-  <h3>Compra de la versión completa</h3>
-  <p>Precio: <span class="ph">[PRECIO E IMPUESTOS]</span>. Forma de pago: <span class="ph">[PROVEEDOR]</span>. Qué incluye y durante cuánto tiempo: <span class="ph">[pago único / suscripción mensual o anual]</span>.</p>
-  <p><b>Derecho de desistimiento:</b> <span class="ph">[REVISAR CON UN ASESOR. En contenido digital, el derecho de desistimiento de 14 días puede perderse si el cliente da su consentimiento expreso para empezar a usarlo en el momento y reconoce que lo pierde (art. 103.m de la Ley General para la Defensa de los Consumidores). Si quieres aplicar esta excepción, el proceso de pago debe pedir ese consentimiento.]</span></p>
+  <h3 id="suscripcion">Suscripción mensual a la versión completa</h3>
+  <p><b>Qué incluye.</b> Vídeos de hasta 30 minutos sin marca de agua y hasta 60 guiones con IA al mes, con un máximo de 15 al día. Un guion de hasta 10 minutos cuenta como uno; los más largos se escriben por partes y cada parte cuenta como uno. El cupo se renueva el día 1 y no se acumula.</p>
+  <p><b>Precio y pago.</b> 19 € al mes, IVA incluido. El primer cobro se hace al suscribirte y los siguientes, cada mes, en la misma fecha. El pago lo procesa Stripe.</p>
+  <p><b>Renovación y baja.</b> La suscripción se renueva cada mes de forma automática hasta que te des de baja. No hay permanencia. Puedes darte de baja en cualquier momento desde «Mi cuenta» › «Gestionar mi suscripción», o escribiendo a <span class="ph">[CORREO]</span>. Conservas la versión completa hasta que acabe el mes ya pagado, y después tu cuenta vuelve a la prueba gratuita. Los vídeos y proyectos que hayas creado siguen siendo tuyos.</p>
+  <p><b>Si un cobro falla.</b> Stripe lo reintenta durante unos días, en los que conservas el acceso. Si no se consigue cobrar, tu cuenta vuelve a la prueba gratuita.</p>
+  <p><b>Cambios de precio.</b> Si el precio cambia, te avisaremos por correo con al menos <span class="ph">[30]</span> días de antelación, para que puedas darte de baja antes de que se aplique.</p>
+  <p id="devolucion"><b>Devolución en 14 días (derecho de desistimiento).</b> Durante los 14 días naturales siguientes a suscribirte puedes echarte atrás sin dar explicaciones y te devolvemos <b>íntegro el primer pago</b>, aunque ya hayas usado la versión completa. Basta con que escribas a <span class="ph">[CORREO]</span> desde el correo de tu cuenta diciendo que quieres la devolución. Te la hacemos en un máximo de 14 días desde que la pides, por el mismo medio con el que pagaste, y tu cuenta vuelve a la prueba gratuita. Los cobros de los meses siguientes no se devuelven, salvo que la ley diga otra cosa, pero puedes darte de baja cuando quieras.</p>
   <h3>Responsabilidad</h3>
   <p>Ponemos cuidado en que Tramaviva funcione bien, pero no garantizamos que funcione sin interrupciones ni que el resultado sirva para un fin concreto. El vídeo se crea en tu ordenador: su velocidad depende de tu equipo y tu navegador.</p>
   <h3>Ley aplicable</h3>
@@ -106,7 +110,7 @@ th{color:var(--muted);font-weight:600}
   <p>Tramaviva usa estos componentes de código abierto, que funcionan dentro de tu navegador:</p>
   <table>
     <tr><th>Componente</th><th>Para qué</th><th>Licencia</th></tr>
-    <tr><td><a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a>: voces «carlfm» (español) y «lessac» (inglés)</td><td>Voz sintética</td><td>MIT (código). Cada voz tiene además la licencia de sus datos de entrenamiento <span class="ph">[REVISAR la licencia de los datos de la voz «lessac» antes de vender]</span>.</td></tr>
+    <tr><td><a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a>: voces «carlfm» y «ald» (español), «ljspeech» y «bryce» (inglés)</td><td>Voz sintética</td><td>MIT (código). Las voces son de uso libre: <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/carlfm/medium/MODEL_CARD" target="_blank" rel="noopener">carlfm</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD" target="_blank" rel="noopener">ljspeech</a> y <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/bryce/medium/MODEL_CARD" target="_blank" rel="noopener">bryce</a>, dominio público; <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_MX/ald/medium/MODEL_CARD" target="_blank" rel="noopener">ald</a>, The Unlicense.</td></tr>
     <tr><td><a href="https://github.com/espeak-ng/espeak-ng" target="_blank" rel="noopener">eSpeak NG</a>, mediante <a href="https://github.com/rhasspy/piper-phonemize" target="_blank" rel="noopener">piper-phonemize</a></td><td>Pronunciación de la voz</td><td>GPL-3.0. Su código fuente completo está disponible en los enlaces anteriores. Puedes pedirnos una copia del código correspondiente a la versión que usa esta web en <span class="ph">[CORREO]</span>.</td></tr>
     <tr><td><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime Web</a></td><td>Ejecutar la voz en el navegador</td><td>MIT</td></tr>
     <tr><td><a href="https://github.com/Vanilagy/mp4-muxer" target="_blank" rel="noopener">mp4-muxer</a></td><td>Crear el archivo MP4</td><td>MIT</td></tr>

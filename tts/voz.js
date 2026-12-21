@@ -1,11 +1,14 @@
 /* Motor de voz de Tramaviva: Piper (voces neuronales) ejecutado en el navegador.
-   Voces: español (carlfm) e inglés de EE. UU. (lessac). Los pesos grandes vienen en int8 por canal
+   Voces, todas de uso libre y sin condiciones: español de España (carlfm) y de México (ald), e inglés de EE. UU., mujer (ljspeech) y hombre (bryce).
+   «lang» es el identificador de la voz: es, es-mx, en o en-h. Los pesos grandes vienen en int8 por canal
    y se reconstruyen en fp32 aquí, dentro del propio grafo; todo se carga desde los archivos propios de la página. */
 window.VozTV = (() => {
   const base = new URL('tts/', document.baseURI).href;
   const VOICES = {
-    es: { name: 'voz-es', size: 6400000 },
-    en: { name: 'voz-en', size: 19100000 }
+    es: { name: 'voz-es-carlfm', size: 19000000 },
+    'es-mx': { name: 'voz-es-ald', size: 19000000 },
+    en: { name: 'voz-en-lj', size: 19030790 },
+    'en-h': { name: 'voz-en-bryce', size: 19000000 }
   };
   const COMMON = 10595041 + 11944172 + 635212;
   let common = null, phonData = null, phonWasm = null;
@@ -20,7 +23,7 @@ window.VozTV = (() => {
 
   /* Los archivos grandes van partidos en trozos de 4 MB (archivo.part1, .part2…) para poder subirlos
      a GitHub desde la web. Si no hay trozos, se descarga el archivo entero, como antes. */
-  const PARTS = { 'ort-wasm-simd.wasm': 3, 'piper_phonemize.data.gz.b64.txt': 3, 'voz-en.w.b64.txt': 5, 'voz-es.w.b64.txt': 2 };
+  const PARTS = { 'ort-wasm-simd.wasm': 3, 'piper_phonemize.data.gz.b64.txt': 3, 'voz-en-lj.w.b64.txt': 5, 'voz-en-bryce.w.b64.txt': 5, 'voz-es-carlfm.w.b64.txt': 5, 'voz-es-ald.w.b64.txt': 5 };
   async function fetchBuf(url, tick) {
     const n = PARTS[url.split('/').pop()];
     if (n) {
@@ -137,7 +140,7 @@ window.VozTV = (() => {
     const valid = loaded[lang].valid || (loaded[lang].valid = new Set(Object.values(cfg.phoneme_id_map).flat()));
     let omitidas = 0;
     for (const raw of idsList) {
-      const ids = (raw || []).filter(i => valid.has(i));
+      const ids = juntaPares((raw || []).filter(i => valid.has(i)), cfg.pares);
       if (ids.length < 3) continue;
       const feeds = {
         input: new ort.Tensor('int64', BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
@@ -153,6 +156,17 @@ window.VozTV = (() => {
     const out = new Float32Array(len); let o = 0;
     for (const p of pcms) { out.set(p, o); o += p.length; }
     return { pcm: out, sampleRate: cfg.audio.sample_rate };
+  }
+
+  /* Las voces nuevas leen «ai», «ei»… como un solo sonido. Los ids van separados por ceros: a 0 i 0 -> ai 0 */
+  function juntaPares(ids, pares) {
+    if (!pares) return ids;
+    const out = [];
+    for (let i = 0; i < ids.length; i++) {
+      const p = ids[i + 1] === 0 && pares.find(x => x[0] === ids[i] && x[1] === ids[i + 2]);
+      if (p) { out.push(p[2]); i += 2; } else out.push(ids[i]);
+    }
+    return out;
   }
 
   function splitText(t) {
