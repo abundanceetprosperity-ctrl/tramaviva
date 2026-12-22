@@ -759,7 +759,7 @@ dialog.wide{max-width:min(920px,94vw)}
 </section>
 </main>
 <footer style="max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 40px;font-size:13px;color:var(--muted)">
-  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 22/12/2026</span></p>
+  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 22/12/2026 (2)</span></p>
   <details><summary style="cursor:pointer">Créditos y licencias</summary>
   <p>Voces: <a href="https://huggingface.co/rhasspy/piper-voices">modelos</a> «carlfm», «ljspeech» y «bryce» (dominio público) y «ald» (The Unlicense) de <a href="https://github.com/rhasspy/piper">Piper</a> (MIT), comprimidos a 8 bits para que quepan en la página. Pronunciación: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3) mediante <a href="https://github.com/rhasspy/piper-phonemize">piper-phonemize</a>. Motor: <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> (MIT). Vídeo: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a> (MIT). Paquetes: <a href="https://github.com/Stuk/jszip">JSZip</a> (MIT). Todo se ejecuta en tu navegador.</p>
   </details>
@@ -1384,7 +1384,7 @@ function colBorde(r, w, h, paso, amp) { const pts = [], x = -w / 2, y = -h / 2;
 function colPath(ctx, pts) { ctx.beginPath(); pts.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); }
 function colTextos(e) {
   const t = e.texto || '', an = t.match(/\b(1\d\d\d|20\d\d)\b/), pal = t.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 5).slice(0, 2);
-  const cap = (e.cap || '').trim(), etq = (cap && cap.split(/\s+/).length <= 4 ? cap : (pal.join(' ') || 'Expediente')).toUpperCase().slice(0, 24);
+  const cap = (e.cap || '').trim(), etq = (cap && cap.split(/\s+/).length <= 4 ? cap : (masLarga(propios(t)) || pal.join(' ') || 'Expediente')).toUpperCase().slice(0, 24);
   return { etq, sello: an ? an[1] : 'ARCHIVO' };
 }
 function colPrep(e, i, W, H) {
