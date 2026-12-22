@@ -4278,11 +4278,41 @@ $('#bPlay').onclick = async () => {
 };
 
 /* ---------- audio final ---------- */
-/* sube el audio a un volumen parejo (pico cerca de -0,5 dBFS) sin saturar */
-function nivelaAudio(ch) {
-  let pico = 0; for (let k = 0; k < ch.length; k++) { const v = Math.abs(ch[k]); if (v > pico) pico = v; }
-  if (pico < 1e-4) return; const g = Math.min(8, 0.94 / pico); if (g <= 1.02) return;
-  for (let k = 0; k < ch.length; k++) { const x = ch[k] * g; ch[k] = x > 0.985 ? 0.985 : x < -0.985 ? -0.985 : x; }
+/* sonoridad percibida (LUFS, norma BS.1770) de un canal que sonará igual por los dos altavoces */
+function sonoridad(ch, sr) {
+  const K1 = Math.tan(Math.PI * 1681.974450955533 / sr), Q1 = 0.7071752369554196, Vh = 1.584864701130855, Vb = Math.pow(Vh, 0.4996667741545416), n1 = 1 + K1 / Q1 + K1 * K1;
+  const b0 = (Vh + Vb * K1 / Q1 + K1 * K1) / n1, b1 = 2 * (K1 * K1 - Vh) / n1, b2 = (Vh - Vb * K1 / Q1 + K1 * K1) / n1, a1 = 2 * (K1 * K1 - 1) / n1, a2 = (1 - K1 / Q1 + K1 * K1) / n1;
+  const K2 = Math.tan(Math.PI * 38.13547087602444 / sr), Q2 = 0.5003270373238773, n2 = 1 + K2 / Q2 + K2 * K2, c1 = 2 * (K2 * K2 - 1) / n2, c2 = (1 - K2 / Q2 + K2 * K2) / n2;
+  const paso = Math.round(sr / 10), en = []; let z1 = 0, z2 = 0, w1 = 0, w2 = 0, s = 0, n = 0;
+  for (let k = 0; k < ch.length; k++) {
+    const x = ch[k], y = b0 * x + z1; z1 = b1 * x - a1 * y + z2; z2 = b2 * x - a2 * y;
+    const v = y + w1; w1 = -2 * y - c1 * v + w2; w2 = y - c2 * v;
+    s += v * v; if (++n === paso) { en.push(s / paso); s = 0; n = 0; }
+  }
+  /* bloques de 0,4 s; los silencios no cuentan */
+  const bl = []; for (let k = 3; k < en.length; k++) bl.push((en[k] + en[k - 1] + en[k - 2] + en[k - 3]) / 2);
+  const lufs = m => -0.691 + 10 * Math.log10(m), media = l => l.reduce((x, y) => x + y, 0) / l.length;
+  const vivos = bl.filter(m => m > 0 && lufs(m) > -70); if (!vivos.length) return -Infinity;
+  const corte = lufs(media(vivos)) - 10; return lufs(media(vivos.filter(m => lufs(m) > corte)));
+}
+/* limitador: baja con suavidad solo los picos que pasan del tope (se anticipa 5 ms y se recupera en unos 80 ms) */
+function limitaAudio(ch, sr, g, tope) {
+  const B = Math.max(16, Math.round(sr / 1000)), N = Math.ceil(ch.length / B), r = new Float32Array(N); let hay = false;
+  for (let b = 0; b < N; b++) { let p = 0; for (let k = b * B, f = Math.min(ch.length, k + B); k < f; k++) { const v = Math.abs(ch[k]); if (v > p) p = v; } p *= g; r[b] = p > tope ? tope / p : 1; if (r[b] < 1) hay = true; }
+  if (!hay && g === 1) return;
+  for (let b = N - 2; b >= 0; b--) r[b] = Math.min(r[b], r[b + 1] + 0.2 * (1 - r[b + 1]) + 0.002);
+  for (let b = 1; b < N; b++) r[b] = Math.min(r[b], r[b - 1] + 0.0125 * (1 - r[b - 1]) + 0.0002);
+  for (let b = 0; b < N; b++) {
+    const i = b * B, f = Math.min(ch.length, i + B), g0 = g * Math.min(r[b], b ? r[b - 1] : 1), dg = (g * Math.min(r[b], b < N - 1 ? r[b + 1] : 1) - g0) / B;
+    for (let k = i; k < f; k++) ch[k] *= g0 + dg * (k - i);
+  }
+}
+/* volumen final: el de referencia de YouTube (-14 LUFS), con los picos siempre por debajo de -2 dBFS para que no sature al comprimir */
+function nivelaAudio(ch, sr, nivelar) {
+  const TOPE = 0.79; let pico = 0; for (let k = 0; k < ch.length; k++) { const v = Math.abs(ch[k]); if (v > pico) pico = v; }
+  if (pico < 1e-4) return;
+  const L = nivelar ? sonoridad(ch, sr) : -Infinity, g = isFinite(L) ? Math.min(8, Math.pow(10, (-14 - L) / 20), 2 * TOPE / pico) : 1; /* nunca aprieta los picos más de 6 dB */
+  limitaAudio(ch, sr, g, TOPE);
 }
 /* efectos de sonido sintetizados: «whoosh» en las transiciones y «pop» al entrar un texto */
 /* ---------- efectos de sonido: todos se crean aquí, con osciladores y ruido (sin archivos ni licencias) ---------- */
@@ -4382,7 +4412,7 @@ async function mixAudio(tl, rate) {
   if (a.sfx) { any = addSfx(oac, tl) || any; }
   if (!any) return null;
   const out = await oac.startRendering(); const ch = out.getChannelData(0);
-  if (a.nivelar !== false) nivelaAudio(ch);
+  nivelaAudio(ch, rate, a.nivelar !== false);
   return ch;
 }
 
