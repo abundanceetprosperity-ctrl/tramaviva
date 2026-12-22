@@ -228,6 +228,21 @@ video{width:100%;border-radius:12px;background:#000;max-height:70vh}
 .ok{background:var(--soft);border:1px solid var(--cyan);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
 .ai{border-left:4px solid var(--cyan)}
 .empty{padding:28px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:14px}
+/* revisor de YouTube */
+.yr{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.yr p{margin:4px 0 0;font-size:15px;max-width:70ch}.yr b{font-size:16px}#ytRev a,#sumRev a{color:var(--cyan-ink);font-weight:600}#ytRev .yr a{white-space:nowrap;font-weight:400}
+.yr-i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:#0f766e}
+.yr.n2 .yr-i{background:#c02626}.yr.n1 .yr-i{background:#a35a00}
+.yr-t{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:0}.yr-t h2{margin:0}
+.yr-c{font-size:14px;font-weight:700;border-radius:99px;padding:3px 11px;border:1px solid currentColor}.yr-c.n2{color:light-dark(#b42318,#ff9d92)}.yr-c.n1{color:light-dark(#8a4b00,#ffc27a)}.yr-c.n0{color:var(--cyan-ink)}
+#ytRev details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:0}#ytRev details .yr:first-of-type{border-top:0}#ytRev summary{cursor:pointer;font-weight:600;padding:4px 0}
+#ytRev .yr details{border:0;padding:0;margin-top:8px}.yr-d .chk{align-items:flex-start;padding:6px 0;margin:0}.yr-d .chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--cyan)}
+.yr-g{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.rep{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.rep figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}.rep figure.ojo{border:2px solid var(--orange)}
+.rep canvas{width:100%;display:block;background:#000}.rep figcaption{padding:10px;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:8px;flex:1}.rep .nota{color:light-dark(#8a4b00,#ffc27a);font-weight:600}.rep .row{margin-top:auto;gap:6px}
+#dRepaso .pie{position:sticky;bottom:0;background:var(--panel);padding:12px 0 0;margin-top:14px;border-top:1px solid var(--line)}
+@media (max-width:620px){.yr{grid-template-columns:28px 1fr}.yr>.btn{grid-column:2;justify-self:start}.rep{grid-template-columns:1fr 1fr;gap:10px}}
 dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(13,15,28,.55)}
 .dlg{padding:22px}
@@ -715,7 +730,18 @@ dialog.wide{max-width:min(920px,94vw)}
       <p class="meta" id="sumTxt" style="font-size:15px"></p>
       <div class="warn" id="sumWarn" hidden></div>
       <div class="soft" id="sumSoft" hidden></div>
+      <p class="meta" id="sumRev" style="font-size:15px;margin:12px 0 0" hidden></p>
     </aside>
+  </div>
+
+  <h1 style="margin-top:34px" id="ytRevH">Revisor de YouTube</h1>
+  <p class="lead">YouTube no paga por vídeos genéricos, repetidos o hechos en serie. Tramaviva repasa el tuyo con sus normas delante y te dice qué conviene arreglar antes de subirlo.</p>
+  <div class="card" id="ytRev" role="region" aria-labelledby="ytRevH">
+    <div class="yr-t"><h2 id="yrTit" role="status">Revisando…</h2><span id="yrCuenta" class="row" style="gap:6px"></span></div>
+    <div id="yrLista" style="margin-top:12px"></div>
+    <details id="yrBien" hidden><summary id="yrBienT"></summary><div id="yrBienL"></div></details>
+    <div class="yr-g" id="yrGuia"></div>
+    <p class="hint">Es una ayuda, no una garantía: YouTube revisa el canal entero y decide si paga. Normas consultadas el 22/12/2026: <a href="https://support.google.com/youtube/answer/1311392?hl=es" target="_blank" rel="noopener">monetización</a>, <a href="https://support.google.com/youtube/answer/2801973?hl=es" target="_blank" rel="noopener">spam</a> y <a href="https://support.google.com/youtube/answer/14328491?hl=es" target="_blank" rel="noopener">uso de IA</a>.</p>
   </div>
 
   <h1 style="margin-top:34px">Paquete de publicación</h1>
@@ -759,7 +785,7 @@ dialog.wide{max-width:min(920px,94vw)}
 </section>
 </main>
 <footer style="max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 40px;font-size:13px;color:var(--muted)">
-  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 22/12/2026 (2)</span></p>
+  <p style="margin:0 0 8px"><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a> · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#licencias">Licencias</a> · <span style="opacity:.7">Versión 22/12/2026 (5)</span></p>
   <details><summary style="cursor:pointer">Créditos y licencias</summary>
   <p>Voces: <a href="https://huggingface.co/rhasspy/piper-voices">modelos</a> «carlfm», «ljspeech» y «bryce» (dominio público) y «ald» (The Unlicense) de <a href="https://github.com/rhasspy/piper">Piper</a> (MIT), comprimidos a 8 bits para que quepan en la página. Pronunciación: <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3) mediante <a href="https://github.com/rhasspy/piper-phonemize">piper-phonemize</a>. Motor: <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> (MIT). Vídeo: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a> (MIT). Paquetes: <a href="https://github.com/Stuk/jszip">JSZip</a> (MIT). Todo se ejecuta en tu navegador.</p>
   </details>
@@ -842,6 +868,12 @@ dialog.wide{max-width:min(920px,94vw)}
   <p class="meta" id="rlNota" style="margin:8px 0 0;min-height:1.4em"></p>
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="rlNo" type="button">Cancelar</button><button class="btn or" id="rlGo" type="button">Rellenar</button></div>
 </div></dialog>
+<dialog id="dRepaso" class="wide"><div class="dlg">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">¿Cada imagen enseña lo que dices?</h2><button class="btn sm" id="bRepX" type="button">Cerrar</button></div>
+  <p class="hint">Lee la frase y mira la imagen. Si no pega, pulsa «Otra» o búscala tú. Las que llevan borde naranja son las primeras que miraría.</p>
+  <div class="rep" id="repGrid"></div>
+  <div class="row pie" style="justify-content:flex-end"><button class="btn cy" id="bRepOk" type="button">Las he mirado todas: encajan</button></div>
+</div></dialog>
 <dialog id="dConfirm"><div class="dlg">
   <h2 id="cTitle">¿Seguro?</h2><p id="cText" class="lead"></p>
   <div class="row" style="justify-content:flex-end"><button class="btn" id="cNo" type="button">Cancelar</button><button class="btn or" id="cYes" type="button">Sí</button></div>
@@ -913,7 +945,7 @@ Preguntarte, repartir el estudio y explicarlo con tus palabras. Pruébalo esta s
 
 const defAjustes = () => ({ voz: 'tv', rate: 1, formato: 'h', subt: 'karaoke', mov: true, capCard: true, estilo: 'marca', banco: 'videos', autoIlus: true, desglose: 'frases', durTotal: 0, segEscena: 5, pjModo: 'siempre', vozLang: 'es', trans: 'fundido', musica: 'gen', musMood: 'calma', musVol: 0.5, musDuck: true, creditos: true, vozClara: true, nivelar: true, sfx: true, sfxVol: 0.8 });
 const newProject = (titulo = 'Vídeo sin título', guion = '') => ({ id: uid(), titulo, guion, ajustes: defAjustes(), narracion: null, escenas: [], yt: { titulo: '', descripcion: '', etiquetas: '', miniEscena: 0, miniTexto: '' }, demo: false, actualizado: Date.now() });
-let P = null; let saveTimer;
+let P = null; let saveTimer, yrT;
 /* ---------- deshacer / rehacer ---------- */
 function cloneKeepBlobs(v) {
   if (v == null || typeof v !== 'object') return v;
@@ -946,7 +978,7 @@ async function histRestore(state) {
 async function undo() { if (undoStack.length < 2) return; redoStack.push(undoStack.pop()); await histRestore(undoStack[undoStack.length - 1]); toast('Deshecho'); }
 async function redo() { if (!redoStack.length) return; const st = redoStack.pop(); undoStack.push(st); await histRestore(st); toast('Rehecho'); }
 function save(now) {
-  clearTimeout(saveTimer); $('#saved').textContent = 'Guardando…';
+  clearTimeout(saveTimer); $('#saved').textContent = 'Guardando…'; if ($('#v-exportar').classList.contains('on')) pideYT();
   const go = async () => { if (!histLock) histPush(); P.actualizado = Date.now(); await DB.put(P); $('#saved').textContent = 'Guardado'; };
   if (now) return go(); saveTimer = setTimeout(go, 600);
 }
@@ -1015,10 +1047,20 @@ const targetScenes = () => Math.max(1, Math.round((P.ajustes.durTotal || 0) / (P
 function rebuildScenes(keepVisuals = true) {
   const old = new Map(P.escenas.map(e => [e.texto, e]));
   const parts = P.ajustes.desglose === 'tiempo' && P.ajustes.durTotal > 0 ? parseByTime(P.guion, targetScenes()) : parseScript(P.guion);
+  /* una frase retocada, ampliada o partida conserva la imagen que tenía; la voz grabada y los datos animados no, porque dependen del texto exacto */
+  const clave = t => new Set(normBq(t).split(' ').filter(w => w.length > 3)), nuevas = new Set(parts.map(s => s.texto));
+  const libres = keepVisuals ? P.escenas.filter(e => !nuevas.has(e.texto) && e.visual.tipo !== 'tarjeta').map(e => ({ e, k: clave(e.texto) })) : [];
+  const parecida = t => {
+    if (!libres.length) return null; const k = clave(t); let m = -1, mr = 0;
+    libres.forEach((x, i) => { let n = 0; for (const w of k) if (x.k.has(w)) n++; const q = n / Math.min(k.size, x.k.size); if (n >= 3 && q >= 0.6 && q > mr) { m = i; mr = q; } });
+    return m < 0 ? null : libres.splice(m, 1)[0].e;
+  };
+  P.guionToca = false;
   P.escenas = parts.map(s => {
-    const o = keepVisuals && old.get(s.texto);
-    const n = { id: o ? o.id : uid(), texto: s.texto, cap: s.cap, capIni: s.capIni, visual: o ? o.visual : { tipo: 'tarjeta' }, prompt: o ? o.prompt : '' };
-    if (o && isFinite(o.t0)) { n.t0 = o.t0; n.t1 = o.t1; } if (o && o.det) n.det = o.det; return n;
+    const o = keepVisuals && old.get(s.texto), c = !o && parecida(s.texto);
+    const n = { id: o ? o.id : uid(), texto: s.texto, cap: s.cap, capIni: s.capIni, visual: o ? o.visual : c ? c.visual : { tipo: 'tarjeta' }, prompt: o ? o.prompt : '' };
+    if (c) for (const k of ['credito', 'bancoId', 'bancoSrc', 'banco', 'nano']) if (c[k] != null) n[k] = c[k];
+    if (o && isFinite(o.t0)) { n.t0 = o.t0; n.t1 = o.t1; } if (o) for (const k of ['det', 'credito', 'bancoId', 'bancoSrc', 'banco', 'nano', 'busqueda', 'busquedaIA', 'voz']) if (o[k] != null) n[k] = o[k]; return n;
   });
   aplicarBusquedas();
 }
@@ -2155,7 +2197,7 @@ function show(v) {
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (v === 'escenas' || v === 'editor') { if (!P.escenas.length && P.guion.trim()) { rebuildScenes(); save(); } renderStrip(); }
   if (v === 'voz') { syncVozUI(); drawStylePrev(); }
-  if (v === 'exportar') { renderSummary(); fillPkgDefaults(); }
+  if (v === 'exportar') { if (!P.escenas.length && P.guion.trim()) { rebuildScenes(); save(); } renderSummary(); fillPkgDefaults(); revisarYT(); }
   window.scrollTo({ top: 0 });
 }
 $$('.steps button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -2180,7 +2222,7 @@ function gStats() {
   const min = n / 175; $('#gStats').textContent = `${n} palabras · ${caps} capítulos · ≈ ${min < 1 ? Math.max(1, Math.round(min * 60)) + ' s' : min.toFixed(1).replace('.', ',') + ' min'} de vídeo`;
   $('#sampleNote').hidden = !P.demo;
 }
-$('#guion').addEventListener('input', e => { P.guion = e.target.value; P.demo = false; gStats(); desgInfo(); save(); });
+$('#guion').addEventListener('input', e => { P.guion = e.target.value; P.guionToca = true; P.demo = false; gStats(); desgInfo(); save(); });
 const parseMMSS = v => { const m = String(v).trim().match(/^(?:(\d+):)?(\d+)(?::(\d+))?$/); if (!m) return 0; return m[3] != null ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (m[1] != null ? (+m[1]) * 60 + (+m[2]) : +m[2]); };
 function desgInfo() {
   const a = P.ajustes, t = a.desglose === 'tiempo';
@@ -2289,12 +2331,12 @@ $('#bAiGen').onclick = async () => {
       $('#guion').value = limpiaTags(hecho);
     }
     const r = { text: hecho };
-    const sb = sacarBusquedas(r.text); P.guion = sb.texto; P.busqGuion = sb.info; $('#guion').value = P.guion; P.demo = false;
+    const sb = sacarBusquedas(r.text); P.guionToca = true; P.guion = P.guionIA = sb.texto; P.busqGuion = sb.info; $('#guion').value = P.guion; P.demo = false;
     P.titulo = tema.charAt(0).toUpperCase() + tema.slice(1, 90); $('#ptitle').value = P.titulo; P.yt = { titulo: '', descripcion: '', etiquetas: '', miniEscena: 0, miniTexto: '' };
     P.ajustes.lang = $('#aiLang').value; if (P.ajustes.lang === 'en' || P.ajustes.lang === 'es') P.ajustes.vozLang = P.ajustes.lang; $('#aiMsg').textContent = 'Listo. Revísalo y cámbialo a tu gusto.'; gStats(); save();
   } catch (e) {
     $('#aiMsg').textContent = e && e.code === 'not_granted' ? 'No has dado permiso para usar Claude desde esta página.' : e && e.code === 'limite' ? (e.periodo === 'mes' ? `Has usado los ${e.limite} guiones de este mes. El día 1 tendrás más; mientras tanto puedes pegar tu propio guion.` : `Has usado los ${e.limite || ''} guiones de hoy. Mañana podrás escribir más.`) : e && e.code === 'no_sesion' ? 'Tu sesión ha caducado. Vuelve a entrar con tu cuenta.' : e && e.code === 'rechazo' ? 'La IA no ha querido escribir sobre ese tema. Plantéalo de otra forma.' : e && (e.code === 'ocupado' || e.code === 'rate_limited') ? 'Has hecho muchas peticiones seguidas. Espera un momento y vuelve a probar.' : (aiCtl.signal.aborted ? 'Parado.' : 'No se pudo escribir el guion. Inténtalo de nuevo.');
-    if (e && e.text) { const sb = sacarBusquedas(e.text); $('#guion').value = sb.texto; P.guion = sb.texto; P.busqGuion = sb.info; save(); }
+    if (e && e.text) { const sb = sacarBusquedas(e.text); $('#guion').value = sb.texto; P.guionToca = true; P.guion = P.guionIA = sb.texto; P.busqGuion = sb.info; save(); }
     if (e && e.partes) $('#aiMsg').textContent += ` Se ha guardado lo escrito (${e.partes} de ${partes} partes).`;
   } finally { $('#bAiGen').disabled = false; $('#bAiStop').hidden = true; aiCtl = null; }
 };
@@ -2536,7 +2578,7 @@ $('#bAuto').onclick = async () => {
     if (autoStop) throw new Error('parado');
     if (!lastVideo || lastVideo === prevVid) throw new Error($('#rInfo').textContent || 'No se pudo crear el vídeo.');
     let nrev = 0; try { nrev = (await reviewScenes(false)).filter(r => r.length).length; } catch (e) { }
-    $('#auMsg').textContent = 'Vídeo listo.' + (nrev ? ` Hay ${nrev} escenas que conviene revisar: en Escenas, pulsa «Revisar el montaje».` : ''); toast('Vídeo listo. Puedes descargarlo o cambiar escenas y volver a crearlo.');
+    $('#auMsg').textContent = 'Vídeo listo.' + (nrev ? ` Hay ${nrev} escenas que conviene revisar: en Escenas, pulsa «Revisar el montaje».` : '') + ' Antes de subirlo, mira el revisor de YouTube en Exportar.'; toast('Vídeo listo. Puedes descargarlo o cambiar escenas y volver a crearlo.');
   } catch (e) {
     pr.hidden = true; const m = e && e.message === 'parado' ? 'Parado. Lo que ya estaba hecho se ha guardado.' : (e && e.message || 'Algo falló.');
     $('#auMsg').textContent = m; toast(m);
@@ -3627,7 +3669,8 @@ async function bankFetch(it, src) {
 }
 async function placeBank(i, it, src, render = true) {
   const f = await bankFetch(it, src), e = P.escenas[i]; if (!e) return;
-  e.credito = it.credito || `${it.autor || 'Autor sin nombre'} · ${bankName(src)}`; e.bancoId = it.id; e.bancoSrc = src; e.sinMaterial = false;
+  e.credito = it.credito || `${it.autor || 'Autor sin nombre'} · ${bankName(src)}`; e.bancoId = it.id; e.bancoSrc = src; e.sinMaterial = false; e.nano = false;
+  e.banco = { q: it.q || '', pide: it.pide || it.q || '', alt: it.alt || (String(it.page || '').match(/\/video\/([a-z-]+)-\d+/) || ['', ''])[1].replace(/-/g, ' '), en: !!it.en };
   if (render) setImage(i, f); else e.visual = { tipo: it.tipo === 'video' ? 'video' : 'imagen', blob: f, ver: Date.now() + i };
 }
 let bankTarget = -1, bankRes = [], bankBusy = false;
@@ -3664,7 +3707,7 @@ function fallbackQueries(q, e) {
   return [...new Set(out.map(x => x.trim().toLowerCase()).filter(Boolean))].slice(0, 6);
 }
 async function searchWithFallback(src, tipo, q, lang, e, n) {
-  for (const qq of fallbackQueries(q, e)) { const res = await bankSearch(src, tipo, qq, lang, n); if (res.length) return { res, q: qq }; }
+  for (const qq of fallbackQueries(q, e)) { const res = await bankSearch(src, tipo, qq, lang, n); if (res.length) { res.forEach(x => { x.q = qq; x.pide = q; x.en = lang === 'en' || LIBRES.has(src); }); return { res, q: qq }; } }
   return { res: [], q };
 }
 let bankSeq = 0;
@@ -4081,7 +4124,7 @@ $('#revList').addEventListener('click', async ev => {
   if (b.dataset.r === 'ia') { b.disabled = true; b.textContent = 'Dibujando…'; await illustrate([i]); runReview(false); }
 });
 
-$('#bRebuild').onclick = async () => { if (await ask('¿Rehacer las escenas?', 'Se vuelve a partir el guion. Las escenas cuyo texto no cambie conservan su imagen.', 'Rehacer')) { rebuildScenes(); selScene = 0; save(); renderStrip(); } };
+$('#bRebuild').onclick = async () => { if (await ask('¿Rehacer las escenas?', 'Se vuelve a partir el guion. Las escenas cuyo texto no cambie, o cambie poco, conservan su imagen.', 'Rehacer')) { rebuildScenes(); selScene = 0; save(); renderStrip(); } };
 $('#bAiAll').onclick = () => illustrate(P.escenas.map((e, i) => i).filter(i => { const v = P.escenas[i].visual; return v.tipo === 'tarjeta' || (v.tipo === 'ia' && needsRedo(v)); }));
 const needsRedo = v => (v.estilo || 'marca') !== P.ajustes.estilo || (!!P.personaje && v.pjVer !== P.personajeVer);
 function cleanSVG(s) {
@@ -4591,7 +4634,7 @@ function creditsTxt() {
   const l = P.escenas.map((e, i) => e.credito && e.credito.trim() && (e.visual.tipo === 'video' || e.visual.tipo === 'imagen') ? `Escena ${i + 1}: ${e.credito.trim()}` : '').filter(Boolean);
   return l.length ? '\n\nCréditos de imágenes y vídeos:\n' + l.join('\n') : '';
 }
-const introCut = t => t.split('\n\nCapítulos:')[0].split('\n\nCréditos de imágenes')[0];
+const introCut = t => t.split('\n\nCapítulos:')[0].split('\n\nCréditos de imágenes')[0].split('\n\n(Crea el vídeo o pulsa')[0];
 function introFrom() { const s = (P.escenas[0] && P.escenas[0].texto) || P.guion.split(/\n/)[0] || ''; return s.trim(); }
 function buildPackage(tl, force) {
   const y = P.yt; const ch = chaptersFrom(tl);
@@ -4612,7 +4655,8 @@ function chapterCheck(tl, ch) {
 }
 function fillPkgDefaults() {
   const y = P.yt; if (!y.titulo) y.titulo = (P.titulo || '').slice(0, 100); if (!y.etiquetas) y.etiquetas = tagsFrom();
-  if (!y.descripcion) y.descripcion = introFrom() + (lastTL ? '' : '\n\n(Crea el vídeo o pulsa «Recalcular capítulos» para añadir los capítulos con sus minutos.)');
+  /* mientras no haya capítulos, la descripción es provisional y se rehace con los créditos de las imágenes de ahora */
+  if (!y.descripcion || y.descripcion.includes('\n\n(Crea el vídeo o pulsa')) y.descripcion = (y.intro || introFrom()) + (lastTL ? '' : '\n\n(Crea el vídeo o pulsa «Recalcular capítulos» para añadir los capítulos con sus minutos.)') + creditsTxt();
   if (!y.miniTexto) y.miniTexto = (P.titulo || '').slice(0, 60);
   fillPkg();
 }
@@ -4717,6 +4761,189 @@ $('#bDlZip').onclick = async () => {
   } catch (e) { toast('No se pudo preparar el paquete.'); }
   b.disabled = false; b.textContent = 'Descargar paquete (.zip)';
 };
+
+/* ---------- revisor de YouTube: qué conviene corregir antes de subir el vídeo ----------
+   Normas en las que se basa (ayuda oficial, leída el 22/12/2026):
+   · 1311392 monetización: nada «producido en masa, genérico o repetitivo»; pide la perspectiva del creador; personajes de IA que dan consejos de salud, dinero, leyes o política, fuera.
+   · 2801973 spam: pone como ejemplo repetir la misma música y las mismas imágenes en muchos vídeos con guiones de IA.
+   · 14328491 uso de IA: hay que avisar si el contenido realista está hecho o alterado con IA.
+   · 9884579 capítulos: tres como mínimo, desde 0:00 y de 10 segundos o más.
+   Todo se comprueba en el navegador, sin IA y sin enviar nada. */
+const YT = n => `https://support.google.com/youtube/answer/${n}?hl=es`;
+const NIVEL = ['Bien', 'Para mirar', 'Para arreglar'];
+const huella = t => { let h = 5381; for (let k = 0; k < t.length; k++) h = (h * 33 ^ t.charCodeAt(k)) >>> 0; return h.toString(36); };
+const tejas = t => { const w = normBq(t).split(' ').filter(Boolean), s = new Set(); for (let k = 0; k + 5 <= w.length; k++) s.add(w.slice(k, k + 5).join(' ')); return s; };
+const comparte = (A, B) => { if (!A.size) return 0; let n = 0; for (const x of A) if (B.has(x)) n++; return n / A.size; };
+const textoDe = p => (p.escenas || []).map(e => e.texto).join('\n') || p.guion || '';
+const conFoto = e => !!e.visual && (e.visual.tipo === 'imagen' || e.visual.tipo === 'video') && !!e.visual.blob;
+const delBanco = e => conFoto(e) && !!e.bancoId && String(e.visual.blob.name || '').includes(e.bancoId);
+/* identifica una foto o un clip: por su id del banco o por su peso y tres trozos de su contenido (dos fotos distintas pueden pesar lo mismo) */
+const huellas = new WeakMap();
+async function claveMedio(e) {
+  if (!conFoto(e)) return ''; if (delBanco(e)) return e.bancoId; const b = e.visual.blob; if (huellas.has(b)) return huellas.get(b);
+  let s = ''; try { const u = new Uint8Array(await new Blob([0, 0.5, 0.9].map(f => b.slice(Math.floor(b.size * f), Math.floor(b.size * f) + 2048))).arrayBuffer()); for (let k = 0; k < u.length; k++) s += String.fromCharCode(u[k]); } catch (er) { s = Math.random() + ''; }
+  const k = b.size + ':' + huella(s); huellas.set(b, k); return k;
+}
+const claveMusica = p => { const a = Object.assign(defAjustes(), p.ajustes || {}); return a.musica === 'gen' ? 'gen:' + (a.musMood || 'calma') : a.musica === 'propia' && p.musica ? 'propia:' + p.musica.size : ''; };
+const lista = l => l.length > 12 ? l.slice(0, 12).join(', ') + ` y ${l.length - 12} más` : l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : String(l[0]);
+const enEscenas = l => (l.length === 1 ? 'la escena ' : 'las escenas ') + lista(l.map(i => i + 1));
+/* ¿se nota una persona detrás? opiniones y vivencias, en español y en inglés */
+const PROPIO_ES = /\b(yo|creo que|pienso que|opino|en mi opinion|para mi|a mi|conmigo|me parece|me (sorprend|gust|encant|llam|qued|impresion|pas|emocion|cost)\w*|mi (experiencia|opinion|consejo|punto de vista|favorit[oa]|primer[oa]?)|lo que mas me|te recomiendo|os recomiendo|yo me|he (visto|probado|estado|leido|vivido|aprendido|comprobado|visitado)|cuando (fui|estuve|vi|era)|si fuera tu)\b/;
+const PROPIO_EN = /\bI(['’](m|ve|d|ll))?\s+(think|believe|love|loved|found|visited|tried|was|am|would|recommend|remember|felt|feel|prefer|saw|went|learned|learnt|never|still)\b|\b[Ii]n my (opinion|view|experience)\b|\b[Mm]y (favou?rite|own|take|first|advice)\b|\b[Pp]ersonally\b|\b(surprised|amazed) me\b/;
+const DELICADO = {
+  salud: /\b(enfermedad\w*|sintoma\w*|tratamiento\w*|medicament\w*|dosis|diagnostic\w*|cancer|diabetes|ansiedad|depresion|vitamina\w*|suplement\w*|adelgaz\w*|colesterol|hipertension|remedio\w*|disease\w*|symptom\w*|treatment\w*|medication\w*|diagnos\w*|anxiety|depression|supplement\w*|weight loss)\b/g,
+  dinero: /\b(invertir|inversion\w*|inversor\w*|bolsa de valores|acciones en bolsa|criptomoneda\w*|bitcoin|hipoteca\w*|prestamo\w*|rentabilidad|fondos? indexados?|dividendos?|hacerte rico|invest|investing|investment\w*|stocks|crypto\w*|mortgage\w*|loans?|dividends?|wealth)\b/g,
+  leyes: /\b(abogad[oa]s?|demandar|demanda judicial|denunciar|indemnizacion\w*|clausula\w*|herencia|despido improcedente|lawyer\w*|lawsuit\w*|sue|legal advice)\b/g,
+  política: /\b(elecciones|partido politico|partidos politicos|votar|candidat[oa]s?|campana electoral|elections?|political part\w+|voters?|candidates?)\b/g
+};
+const EXPERTO = /\b(soy|como) (tu |un |una )?(medic[oa]|doctora?|psicolog[oa]|nutricionista|abogad[oa]|asesora? (financier[oa]|fiscal|legal)|economista)\b|\b(i am|im|as) (a|an|your) (doctor|physician|lawyer|attorney|therapist|nutritionist|financial advis\w+)\b/;
+const DATO = /\d|\b(el|la|los|las) (mas|menos|primer[oa]?|primer[oa]s|unic[oa]s?|mayor|menor)\b|\b(siglo|siglos|mil|miles|millon|millones|cien|cientos|mitad|doble|triple|por ciento|record)\b|\b(first|most|largest|biggest|fastest|oldest|tallest|only|century|centuries|million|millions|billion|thousand|thousands|hundred|percent)\b/;
+/* pistas de que una imagen de los bancos puede no pegar con la frase */
+function sospecha(e) {
+  const b = e.banco; if (!b || !delBanco(e)) return '';
+  if (normBq(b.q) !== normBq(b.pide)) return `No había nada para «${b.pide}» y se puso algo de «${b.q}».`;
+  const al = normBq(b.alt), w = normBq(b.q).split(' ').filter(x => x.length > 3);
+  if (al && b.en && w.length && !w.some(x => al.includes(x.slice(0, 5)))) return `Se titula «${b.alt.slice(0, 60)}» y no menciona «${b.q}».`;
+  return '';
+}
+const firmaImg = () => huella(P.escenas.map(e => e.texto + '|' + e.visual.tipo + (e.visual.ver || 0)).join('\n'));
+const revYT = () => P.revYT || (P.revYT = { img: '', datos: {} });
+async function puntosYT() {
+  const a = P.ajustes, E = P.escenas, y = P.yt || {}, out = [], guion = textoDe(P), mias = tejas(guion), nPal = words(guion).length;
+  const pon = (n, tit, txt, doc, btn, extra) => out.push({ n, tit, txt, doc, btn, extra });
+  const todos = (await DB.all()).filter(p => p.id !== P.id && !p.demo && (p.escenas || []).length >= 3).sort((x, z) => z.actualizado - x.actualizado);
+  const parecidos = todos.map(p => ({ p, r: comparte(mias, tejas(textoDe(p))) })).sort((x, z) => z.r - x.r);
+  const otros = parecidos.filter(x => x.r < 0.8).map(x => x.p).sort((x, z) => z.actualizado - x.actualizado), nom = p => `«${esc((p.titulo || 'Sin título').slice(0, 70))}»`;
+
+  /* 1 · guion: sin pasar a las escenas, repetido, tal cual de la IA o sin nada propio */
+  if (P.guionToca && P.guion.trim()) pon(2, 'Has cambiado el guion y el vídeo aún no lleva el cambio', 'Actualiza las escenas para que se oiga y se vea lo nuevo. Las que no cambian conservan su imagen.', 0, ['rehacer', 'Actualizar']);
+  const pe = parecidos[0], pct = pe ? Math.round(pe.r * 100) : 0;
+  if (pe && pe.r >= 0.8) pon(1, 'Tienes otro proyecto casi igual', `Se parece un ${pct} % a ${nom(pe.p)}. Si es una copia del mismo vídeo, no pasa nada. Si piensas subir los dos, cambia uno.`, 1311392, ['guion', 'Ir al guion']);
+  else if (pe && pe.r >= 0.12) pon(pe.r >= 0.3 ? 2 : 1, 'Repites texto de otro vídeo tuyo', `Un ${pct} % de este guion ya está en ${nom(pe.p)}. Repetir la entrada y la despedida está permitido; el resto tiene que ser distinto.`, 1311392, ['guion', 'Ir al guion']);
+  else if (todos.length) pon(0, 'El guion no repite otros tuyos', `Comparado con ${todos.length === 1 ? 'tu otro proyecto' : `tus otros ${todos.length} proyectos`} de este navegador.`);
+  const propio = PROPIO_ES.test(normBq(guion)) || PROPIO_EN.test(guion), igualIA = P.guionIA && nPal > 20 ? comparte(mias, tejas(P.guionIA)) : 0;
+  const idea = 'Añade algo que solo puedas decir tú: qué te sorprendió, qué opinas, qué has visto o qué harías.';
+  if (igualIA > 0.97) pon(2, 'El guion está tal cual lo escribió la IA', `YouTube pide que se note tu punto de vista y no paga por textos de IA sin nada propio. ${idea}`, 1311392, ['guion', 'Ir al guion']);
+  else if (!propio && nPal > 20) pon(1, 'No se nota que el vídeo es tuyo', `No he visto ninguna opinión ni vivencia en el guion. ${idea} Con dos o tres frases ya cambia.`, 1311392, ['guion', 'Ir al guion']);
+  else if (propio) pon(0, 'Hay algo tuyo en el guion', 'He encontrado frases con tu opinión o tu experiencia.');
+
+  /* 2 · imágenes */
+  const sin = E.map((e, i) => i).filter(i => E[i].visual.tipo === 'tarjeta'), con = E.filter(e => e.visual.tipo !== 'tarjeta');
+  if (sin.length) pon(sin.length >= E.length / 3 ? 2 : 1, sin.length === E.length ? 'El vídeo no tiene imágenes' : `Faltan imágenes en ${sin.length} de ${E.length} escenas`, `${sin.length === E.length ? 'Solo se verán tarjetas de color' : 'Se verá una tarjeta de color en ' + enEscenas(sin)}. YouTube no paga por pases de texto que aportan poco.`, 1311392, ['escena:' + sin[0], 'Poner imágenes']);
+  if (con.some(conFoto)) {
+    const ojo = E.filter(sospecha).length;
+    if (revYT().img === firmaImg()) pon(0, 'Has comprobado que las imágenes encajan', 'Si cambias alguna, te lo volveré a preguntar.', 0, ['repaso', 'Ver otra vez']);
+    else pon(1, 'Mira que cada imagen enseñe lo que dices', `${ojo ? `Hay ${ojo === 1 ? 'una que conviene mirar primero' : ojo + ' que conviene mirar primero'}. ` : ''}Es lo que más delata un vídeo hecho en serie, y solo lo puedes juzgar tú. Se tarda un minuto.`, 1311392, ['repaso', 'Repasar imágenes']);
+  }
+  const claves = []; for (const e of E) claves.push(await claveMedio(e));
+  const dentro = {}; claves.forEach((k, i) => { if (k) (dentro[k] = dentro[k] || []).push(i); });
+  const rep = Object.values(dentro).filter(g => g.length > 1);
+  if (rep.length) pon(1, 'Hay imágenes repetidas en el vídeo', `Sale lo mismo en ${rep.slice(0, 4).map(enEscenas).join('; ')}. En «Escenas», pulsa «Otra opción» en una de ellas.`, 0, ['escena:' + rep[0][1], 'Cambiarla']);
+  /* de los otros proyectos solo se leen los archivos que pesan igual que alguno de este */
+  const pesos = new Set(E.filter(conFoto).map(e => e.visual.blob.size)), fuera = new Map(); for (const p of otros) for (const e of p.escenas) { if (!conFoto(e) || !(delBanco(e) || pesos.has(e.visual.blob.size))) continue; const k = await claveMedio(e); if (k && !fuera.has(k)) fuera.set(k, p); }
+  const ya = E.map((e, i) => i).filter(i => fuera.has(claves[i]));
+  if (ya.length >= 3 && ya.length >= con.length / 4) pon(ya.length >= con.length * 0.6 ? 2 : 1, 'Usas las mismas imágenes que en otro vídeo', `${ya.length} escenas llevan imágenes que ya están en ${nom(fuera.get(claves[ya[0]]))}: ${enEscenas(ya)}.`, 2801973, ['escena:' + ya[0], 'Cambiarlas']);
+  else if (con.length && !rep.length) pon(0, 'No repites imágenes', todos.length ? 'Ni dentro del vídeo ni de otros proyectos.' : 'Cada escena lleva una distinta.');
+  const largas = E.map((e, i) => i).filter(i => E[i].visual.tipo !== 'video' && durOf(E[i]).d > 14);
+  if (largas.length) pon(1, 'Alguna imagen se queda quieta mucho rato', `Pasa de 14 segundos en ${enEscenas(largas)}. Divide la escena en el Editor o pon un clip de vídeo.`, 0, ['escena:' + largas[0], 'Ir a la escena']);
+
+  /* 3 · voz y música */
+  if (a.voz === 'ninguna') pon(2, 'El vídeo no tiene narración', 'YouTube no paga por pases de imágenes sin una historia o una explicación.', 1311392, ['voz', 'Elegir voz']);
+  else if (a.voz === 'propia' && P.narracion) pon(0, 'Narras con tu propia voz', 'Es lo que más aleja un vídeo de lo genérico.');
+  const mus = claveMusica(P), ult = otros.slice(0, 4), igualMus = mus ? ult.filter(p => claveMusica(p) === mus).length : 0;
+  if (igualMus >= 2) pon(1, 'Llevas la misma música en varios vídeos', `${igualMus === ult.length ? `Tus últimos ${igualMus} vídeos` : `${igualMus} de tus últimos ${ult.length} vídeos`} llevan la misma que este. YouTube pone como ejemplo de contenido hecho en serie los canales que repiten música e imágenes. Cambia el ambiente o sube tu canción.`, 2801973, ['musica', 'Cambiar la música']);
+  else if (mus && ult.length >= 2) pon(0, 'La música no se repite demasiado', `Comparada con tus últimos ${ult.length} vídeos.`);
+
+  /* 4 · datos, temas delicados y créditos */
+  const datos = E.map((e, i) => ({ i, t: e.texto, h: huella(normBq(e.texto)) })).filter(x => x.t.split(/(?<=[.!?…])\s+/).some(f => /\d/.test(f) || (DATO.test(normBq(f)) && !PROPIO_ES.test(normBq(f)) && !PROPIO_EN.test(f)))), hechos = datos.filter(x => revYT().datos[x.h]).length;
+  if (datos.length) {
+    const det = `<details class="yr-d" data-ab="datos"><summary>Ver ${datos.length === 1 ? 'el dato' : `los ${datos.length} datos`}</summary>${datos.map(x => `<label class="chk"><input type="checkbox" data-dato="${x.h}"${revYT().datos[x.h] ? ' checked' : ''}><span>${esc(x.t)} <a href="https://www.google.com/search?q=${encodeURIComponent(x.t.slice(0, 180))}" target="_blank" rel="noopener">Buscar</a></span></label>`).join('')}</details>`;
+    if (hechos === datos.length) pon(0, 'Has comprobado todos los datos', datos.length === 1 ? 'Hay 1.' : `Son ${datos.length}.`, 0, null, det);
+    else pon(1, `Comprueba los datos: ${hechos} de ${datos.length}`, 'La IA se equivoca con cifras, fechas y récords. Busca cada uno en una fuente seria y márcalo.', 0, null, det);
+  }
+  const ng = normBq(guion); let tema = '', nt = 0; for (const k in DELICADO) { const m = ng.match(DELICADO[k]) || []; if (m.length >= 3 && new Set(m).size >= 2 && m.length > nt) { tema = k; nt = m.length; } }
+  if (EXPERTO.test(ng) && a.voz === 'tv') pon(2, 'La voz de IA se presenta como un experto', 'YouTube no deja ganar dinero a canales donde una voz o un personaje de IA hace de médico, abogado o asesor. Quita esa frase o narra con tu voz.', 1311392, ['guion', 'Ir al guion']);
+  else if (tema && a.voz === 'tv') pon(1, `Parece que hablas de ${tema}`, 'Con una voz de IA, cuenta hechos y di de dónde salen. No des consejos como si fueras un experto: YouTube no deja ganar dinero con eso.', 1311392, ['guion', 'Ir al guion']);
+  const obliga = E.map((e, i) => i).filter(i => conFoto(E[i]) && /\bCC BY\b/i.test(E[i].credito || '')), sinC = E.map((e, i) => i).filter(i => conFoto(E[i]) && !(E[i].credito || '').trim());
+  const desc = String(y.descripcion || ''), falta = l => l.filter(i => !desc.includes(E[i].credito.trim())), oFalta = falta(obliga), cFalta = falta(E.map((e, i) => i).filter(i => conFoto(E[i]) && (E[i].credito || '').trim()));
+  if (oFalta.length) pon(2, 'Faltan créditos obligatorios en la descripción', `La licencia de ${enEscenas(oFalta)} (CC BY) obliga a citar al autor.`, 0, ['creditos', 'Ponerlos']);
+  else if (cFalta.length && a.creditos !== false) pon(1, 'La descripción no tiene todos los créditos', `Falta el de ${enEscenas(cFalta)}. Seguramente cambiaste la imagen después de preparar la descripción.`, 0, ['creditos', 'Ponerlos']);
+  if (sinC.length) pon(1, 'Hay imágenes sin crédito', `No sé de quién ${sinC.length === 1 ? 'es la imagen' : 'son las imágenes'} de ${enEscenas(sinC)}. Si ${sinC.length === 1 ? 'es tuya' : 'son tuyas'}, no hagas nada. Si no, escribe el autor y comprueba que puedes ${sinC.length === 1 ? 'usarla' : 'usarlas'}.`, 0, ['escena:' + sinC[0], 'Ir a la escena']);
+  else if (con.some(conFoto) && !oFalta.length && !(cFalta.length && a.creditos !== false)) pon(0, 'Créditos en su sitio', a.creditos === false ? 'Ninguna imagen obliga a citar a su autor.' : 'Están en la descripción.');
+
+  /* 5 · ficha: título, capítulos, miniatura y duración */
+  const tit = (y.titulo || P.titulo || '').trim(), cTit = topWords(tit, 6).map(normBq), largo = E.reduce((s, e) => s + durOf(e).d, 0);
+  if (!tit || tit === 'Vídeo sin título') pon(2, 'Falta el título', 'Escribe qué va a aprender o descubrir quien lo vea.', 0, ['titulo', 'Escribirlo']);
+  else if (cTit.length && nPal > 20 && !cTit.some(w => ng.includes(w.slice(0, 6)))) pon(1, 'El título no aparece en el guion', `«${esc(tit)}»: ninguna de sus palabras importantes se menciona en el vídeo. Un título que promete otra cosa echa a la gente.`, 0, ['titulo', 'Cambiar el título']);
+  else if (tit.length > 70) pon(1, 'El título es largo', `Tiene ${tit.length} letras y en el móvil se corta. Pon lo importante al principio.`, 0, ['titulo', 'Acortarlo']);
+  else pon(0, 'El título va con el vídeo', `«${esc(tit)}»`);
+  if (a.formato === 'v') { if (largo > 180) pon(1, 'Es demasiado largo para un Short', `Dura unos ${fmtTime(largo)} y los Shorts llegan a 3:00. Se publicaría como vídeo normal, en vertical.`, 0, ['guion', 'Acortar el guion']); }
+  else {
+    const ini = []; let t = 0; for (const e of E) { if (e.capIni && e.cap) ini.push(t); t += durOf(e).d; } if (ini.length && ini[0] > 0.5) ini.unshift(0);
+    const corto = ini.some((x, k) => (k + 1 < ini.length ? ini[k + 1] : t) - x < 10);
+    if (ini.length && (ini.length < 3 || corto)) pon(1, 'YouTube no mostrará los capítulos', ini.length < 3 ? `Hay ${ini.length} y hacen falta 3 como mínimo.` : 'Alguno dura menos de 10 segundos. Junta los cortos.', 9884579, ['guion', 'Ir al guion']);
+    else if (!ini.length && largo > 180) pon(1, 'El vídeo no tiene capítulos', 'En un vídeo de más de 3 minutos ayudan a encontrar cada parte. Añade líneas que empiecen por ## en el guion.', 9884579, ['guion', 'Ir al guion']);
+    else if (ini.length) pon(0, 'Los capítulos cumplen las normas', `Son ${ini.length}, desde 0:00 y de más de 10 segundos.`);
+  }
+  const th = E[Math.min(y.miniEscena || firstImg(), E.length - 1)];
+  if (th && th.visual.tipo === 'tarjeta' && con.length) pon(1, 'La miniatura no lleva imagen', 'Elige como fondo una escena que tenga foto o vídeo.', 0, ['miniatura', 'Elegirla']);
+  return out;
+}
+function guiaYT() {
+  const a = P.ajustes, nano = P.escenas.filter(e => e.nano && conFoto(e)).length;
+  const que = nano ? `Marca <b>Sí</b> si alguna de las ${nano} imágenes hechas con IA parece una foto real. Si se ve que son dibujos, no hace falta.` : 'Marca <b>Sí</b> si has subido imágenes o clips hechos con IA que parezcan reales. Con fotos y clips de los bancos, no hace falta.';
+  return `<b>Al subirlo, en YouTube Studio → Atributos → «Uso de IA»:</b> ${que}${a.voz === 'tv' ? ' Las normas no dicen nada claro de las voces de narración como esta; si dudas, marca Sí.' : ''} YouTube asegura que avisar, por sí solo, no quita alcance ni ingresos.`;
+}
+let yrTurno = 0;
+async function revisarYT() {
+  const mi = ++yrTurno; if (!P || !P.escenas.length) { $('#yrTit').textContent = 'Escribe el guion y aquí verás la revisión'; $('#yrCuenta').innerHTML = $('#yrLista').innerHTML = ''; $('#yrBien').hidden = true; $('#yrGuia').hidden = true; $('#sumRev').hidden = true; return []; }
+  const pts = await puntosYT(); if (mi !== yrTurno) return pts;
+  const n = [0, 1, 2].map(k => pts.filter(x => x.n === k)), cosas = k => k === 1 ? '1 cosa' : k + ' cosas';
+  const abiertos = new Set($$('#ytRev details[data-ab][open]').map(d => d.dataset.ab)), foco = document.activeElement && document.activeElement.dataset.dato;
+  const fila = x => `<div class="yr n${x.n}"><span class="yr-i" role="img" aria-label="${NIVEL[x.n]}">${x.n ? '!' : '✓'}</span><div><b>${x.tit}</b><p>${x.txt || ''}${x.doc ? ` <a href="${YT(x.doc)}" target="_blank" rel="noopener">Ver la norma</a>` : ''}</p>${x.extra || ''}</div>${x.btn ? `<button class="btn sm" type="button" data-yr="${x.btn[0]}">${x.btn[1]}</button>` : '<span></span>'}</div>`;
+  const tit = n[2].length ? `Arregla ${cosas(n[2].length)} antes de subirlo` : n[1].length ? `Casi listo: mira ${cosas(n[1].length)}` : 'Listo para subir';
+  $('#yrTit').textContent = tit; $('#yrGuia').hidden = false; $('#yrGuia').innerHTML = guiaYT();
+  $('#yrCuenta').innerHTML = [2, 1, 0].filter(k => n[k].length).map(k => `<span class="yr-c n${k}">${n[k].length} ${NIVEL[k].toLowerCase()}</span>`).join('');
+  $('#yrLista').innerHTML = [...n[2], ...n[1]].map(fila).join('');
+  $('#yrBien').hidden = !n[0].length; $('#yrBienT').textContent = `Ver lo que está bien (${n[0].length})`; $('#yrBienL').innerHTML = n[0].map(fila).join('');
+  $$('#ytRev details[data-ab]').forEach(d => { if (abiertos.has(d.dataset.ab)) { d.open = true; if (d.closest('#yrBien')) $('#yrBien').open = true; } });
+  if (foco) { const f = $(`#ytRev [data-dato="${foco}"]`); if (f) f.focus(); }
+  $('#sumRev').hidden = false; $('#sumRev').innerHTML = `<b>Revisor de YouTube:</b> ${tit.charAt(0).toLowerCase() + tit.slice(1)}. <a href="#ytRevH">Ver</a>`;
+  return pts;
+}
+function pideYT() { clearTimeout(yrT); yrT = setTimeout(revisarYT, 250); }
+async function irYT(que) {
+  const [k, i] = que.split(':'), a = s => { const el = $(s); if (el) { el.scrollIntoView({ block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); } };
+  if (k === 'guion') { show('guion'); a('#guion'); }
+  if (k === 'voz') { show('voz'); }
+  if (k === 'musica') { show('voz'); a(P.ajustes.musica === 'gen' ? '#musMood' : '#musCard'); }
+  if (k === 'escena') { selScene = +i; show('escenas'); await renderStrip(); const s = $$('#strip .scene')[+i]; if (s) s.scrollIntoView({ block: 'center' }); }
+  if (k === 'titulo') a('#ytTitle');
+  if (k === 'miniatura') a('#thScene');
+  if (k === 'creditos') { $('#ytCred').checked = true; $('#ytCred').onchange({ target: $('#ytCred') }); }
+  if (k === 'repaso') abreRepaso();
+  if (k === 'rehacer') { rebuildScenes(); selScene = 0; lastTL = null; save(); renderSummary(); fillPkgDefaults(); await revisarYT(); toast('Escenas actualizadas'); }
+}
+$('#ytRev').addEventListener('click', ev => { const b = ev.target.closest('[data-yr]'); if (b) irYT(b.dataset.yr); });
+$('#ytRev').addEventListener('change', ev => { const h = ev.target.dataset && ev.target.dataset.dato; if (!h) return; if (ev.target.checked) revYT().datos[h] = 1; else delete revYT().datos[h]; save(); });
+/* repaso: todas las imágenes con su frase, primero las dudosas */
+async function pintaRepaso(i) { const f = $(`#repGrid figure[data-i="${i}"]`), e = P.escenas[i]; if (!f || !e) return; await prepVisual(e); thumbFor(e, i, f.querySelector('canvas')); const s = sospecha(e); f.classList.toggle('ojo', !!s); f.querySelector('.nota').textContent = s; f.querySelector('.nota').hidden = !s; }
+async function abreRepaso() {
+  const ids = P.escenas.map((e, i) => i).filter(i => P.escenas[i].visual.tipo !== 'tarjeta'), orden = [...ids.filter(i => sospecha(P.escenas[i])), ...ids.filter(i => !sospecha(P.escenas[i]))];
+  $('#repGrid').innerHTML = orden.map(i => `<figure data-i="${i}"><canvas width="256" height="${isV() ? 455 : 144}" role="img" aria-label="Imagen de la escena ${i + 1}"></canvas><figcaption><span><b>${i + 1}.</b> ${esc(P.escenas[i].texto)}</span><span class="nota" hidden></span><span class="row"><button class="btn sm" type="button" data-rep="otra">Otra</button><button class="btn sm" type="button" data-rep="buscar">Buscar</button></span></figcaption></figure>`).join('');
+  $('#dRepaso').showModal(); $('#dRepaso').scrollTop = 0;
+  for (const i of orden) { if (!$('#dRepaso').open) break; await pintaRepaso(i); }
+}
+$('#repGrid').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-rep]'); if (!b) return; const i = +b.closest('figure').dataset.i;
+  if (b.dataset.rep === 'buscar') { openBank(i); return; }
+  await otraOpcion(i, b); await pintaRepaso(i);
+  if (P.escenas[i].sinMaterial) { const nt = b.closest('figure').querySelector('.nota'); nt.hidden = false; nt.textContent = 'No hay más opciones para esta frase: prueba «Buscar» con otras palabras.'; }
+});
+$('#dBank').addEventListener('close', () => { if ($('#dRepaso').open && bankTarget >= 0) pintaRepaso(bankTarget); });
+$('#bRepX').onclick = () => $('#dRepaso').close();
+$('#bRepOk').onclick = () => { revYT().img = firmaImg(); save(); $('#dRepaso').close(); toast('Anotado: las imágenes encajan'); };
+$('#dRepaso').addEventListener('close', pideYT);
 
 /* ---------- proyectos ---------- */
 async function openProject(p) {
