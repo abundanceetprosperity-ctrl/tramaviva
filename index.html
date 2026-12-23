@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tramaviva</title>
-<meta name="description" content="De la idea al vídeo: guion con IA, voz, imágenes de bancos libres, música, subtítulos y un editor con línea de tiempo. Prueba gratis con vídeos de 1 minuto; la versión completa llega a 30.">
+<meta name="description" content="De la idea al vídeo: guion con IA, voz, imágenes de bancos libres, música, subtítulos y un revisor que te avisa antes de subirlo a YouTube. Prueba gratis con vídeos de 1 minuto; la versión completa llega a 30.">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta property="og:type" content="website">
@@ -57,7 +57,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pill a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .pill a.new{color:#2a1200;background:var(--cyan2);font-weight:700}
 .top .btn{min-height:44px;padding:0 20px;font-size:15px}
-@media(max-width:900px){.pill{display:none}.top .btn{margin-left:auto}}
+.pill a{white-space:nowrap}
+@media(max-width:1120px){.pill{display:none}.top .btn{margin-left:auto}}
 @media(max-width:440px){.ancho{display:none}}
 
 /* portada */
@@ -120,7 +121,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tile .cap b{display:block;font:700 11px var(--mono);letter-spacing:.08em;color:var(--cyan2);margin-bottom:3px;text-transform:uppercase}
 
 /* cifras que ruedan */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts{display:grid;overflow-x:clip;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fact{padding:clamp(24px,4vw,46px) 18px;border-left:1px solid var(--line);text-align:center}
 .fact:first-child{border-left:0}
 .fact>span{display:block;color:var(--muted);font-size:15px;margin-top:10px}
@@ -212,6 +213,46 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 
+/* por qué Tramaviva */
+.dif{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:40px}
+.rv-ej{margin:0;border-radius:26px;border:1px solid rgba(46,196,182,.45);background:linear-gradient(180deg,rgba(46,196,182,.12),rgba(255,255,255,.02));padding:clamp(18px,2.4vw,28px)}
+.rv-ej .t{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 6px;font:800 clamp(18px,1.7vw,22px)/1.25 var(--body)}
+.rv-ej .t small{font:700 12px/1 var(--mono);color:var(--cyan2);border:1px solid var(--line);border-radius:7px;padding:6px 9px}
+.rv-ej ul{list-style:none;margin:0;padding:0}
+.rv-ej li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:15px 0;border-top:1px solid var(--line)}
+.rv-ej li:first-child{border-top:0}
+.rv-ej i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--body);color:#fff;background:#0f766e}
+.rv-ej .n2 i{background:#c02626}.rv-ej .n1 i{background:#a35a00}
+.rv-ej b{display:block;font-size:17px;line-height:1.35}
+.rv-ej li p{margin:4px 0 0;color:#c3c8e6;font-size:15.5px;line-height:1.5}
+.rv-ej figcaption{margin-top:12px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.5}
+.pun{display:grid;gap:26px;padding-top:6px}
+.pun h3{margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.2}
+.pun p{margin:8px 0 0;color:var(--muted);font-size:17px;line-height:1.55}
+.cmp{width:100%;border-collapse:collapse;margin-top:clamp(40px,5vw,64px);text-align:left}
+.cmp caption{text-align:left;font:800 clamp(20px,1.9vw,25px)/1.2 var(--body);padding-bottom:14px}
+.cmp th,.cmp td{padding:17px 18px;border-top:1px solid var(--line);vertical-align:top;font-size:16.5px;line-height:1.5}
+.cmp thead th{border-top:0;font:700 13px/1.3 var(--mono);color:var(--muted)}
+.cmp thead th:first-child{padding-left:0}
+.cmp tbody th{font-weight:700;width:25%;padding-left:0}
+.cmp td{color:var(--muted);width:35%}
+.cmp .yo{background:rgba(46,196,182,.1);color:var(--ink);width:40%}
+.cmp thead .yo{color:var(--cyan2);border-radius:16px 16px 0 0}
+.cmp tbody tr:last-child .yo{border-radius:0 0 16px 16px}
+.nota{margin:16px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:80ch}
+@media(max-width:860px){.dif{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .cmp,.cmp caption,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cmp tr{border-top:1px solid var(--line);padding:18px 0}
+  .cmp th,.cmp td{border:0;padding:0}.cmp tbody th{font-size:18px}
+  .cmp td{margin-top:10px;padding:12px 14px;border-radius:14px!important;background:rgba(255,255,255,.03)}
+  .cmp td::before{content:attr(data-c);display:block;font:700 12px/1.3 var(--mono);color:var(--muted);margin-bottom:5px}
+  .cmp td.yo::before{color:var(--cyan2)}
+}
+
+@media(max-width:400px){main h2{font-size:min(34px,8.3vw)!important}main .big h2{font-size:10.8vw!important}}
+
 /* aparición: visible por defecto; solo se anima si hay JS y movimiento */
 .rv{transition:opacity .8s ease,transform .8s ease}
 .js .rv.wait{opacity:0;transform:translateY(28px)}
@@ -229,7 +270,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
       Tramaviva
     </a>
     <nav class="pill" aria-label="Secciones">
-      <a class="new" href="#crear">Prueba gratis</a><a href="#cine">Escenas</a><a href="#estilos">Estilos</a><a href="#pasos">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <a class="new" href="#crear">Prueba gratis</a><a href="#cine">Ejemplos</a><a href="#diferente">Por qué</a><a href="#estilos">Estilos</a><a href="#pasos">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn go" href="app.html">Abrir<span class="ancho">&nbsp;Tramaviva</span></a>
   </div>
@@ -253,7 +294,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
     <div class="center" id="crear">
       <span class="badge"><i></i>Prueba gratis · vídeos de 1 minuto</span>
       <h1><span class="chrome">De la idea</span><span class="l2">al vídeo.</span></h1>
-      <p class="lead">Escribe un tema y Tramaviva hace el vídeo: guion, voz, imágenes, música y subtítulos. Tú lo revisas y lo subes a YouTube. Sin grabarte y sin instalar nada.</p>
+      <p class="lead">Escribe un tema y Tramaviva hace el vídeo: guion, voz, imágenes reales, música y subtítulos. Antes de subirlo a YouTube, te avisa de lo que conviene cambiar. Sin grabarte y sin instalar nada.</p>
       <form class="prompt" id="fHero" action="app.html" method="get">
         <label class="sr" for="tema" style="position:absolute;left:-9999px">Tema del vídeo</label>
         <input id="tema" name="tema" type="text" maxlength="160" placeholder="¿De qué va tu vídeo?" autocomplete="off">
@@ -273,8 +314,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="facts">
       <div class="fact"><div class="odo" data-to="30" role="img" aria-label="30"></div><span>minutos por vídeo en la versión completa</span></div>
-      <div class="fact"><div class="odo" data-to="7" role="img" aria-label="7"></div><span>looks que se pueden combinar</span></div>
-      <div class="fact"><div class="odo" data-to="5" role="img" aria-label="5"></div><span>transiciones entre escenas</span></div>
+      <div class="fact"><div class="odo" data-to="12" role="img" aria-label="12"></div><span>looks para cambiar todo el vídeo</span></div>
+      <div class="fact"><div class="odo" data-to="5" role="img" aria-label="5"></div><span>bancos de fotos y vídeos reales</span></div>
       <div class="fact"><div class="odo" data-to="2" role="img" aria-label="2"></div><span>formatos: horizontal y vertical</span></div>
     </div>
   </div>
@@ -306,12 +347,50 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<!-- POR QUÉ TRAMAVIVA: comparación hecha el 23/12/2026 con lo que publican diez servicios; si cambia algo, volver a comprobarla -->
+<section class="sec" id="diferente" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><span class="eyebrow">Por qué Tramaviva</span><h2 style="margin-top:16px">Revísalo<br><span class="chrome">antes de subirlo.</span></h2></div>
+      <p class="lead" style="margin:0;max-width:44ch">YouTube no paga por vídeos repetidos o hechos en serie. Tramaviva compara cada vídeo con los otros que tienes en la app y te dice qué cambiar.</p>
+    </div>
+    <div class="dif">
+      <figure class="rv-ej rv">
+        <p class="t">Arregla 1 cosa antes de subirlo <small>Ejemplo</small></p>
+        <ul>
+          <li class="n2"><i aria-hidden="true">!</i><div><b>Repites texto de otro vídeo tuyo</b><p>Un 34 % de este guion ya está en «Qué ver en Roma». Repetir la entrada y la despedida está permitido; el resto tiene que ser distinto.</p></div></li>
+          <li class="n1"><i aria-hidden="true">!</i><div><b>Llevas la misma música en varios vídeos</b><p>Tus últimos 3 vídeos llevan la misma que este. Cambia el ambiente o sube tu canción.</p></div></li>
+          <li class="n1"><i aria-hidden="true">!</i><div><b>Comprueba los datos: 2 de 9</b><p>La IA se equivoca con cifras, fechas y récords. Busca cada uno en una fuente seria y márcalo.</p></div></li>
+          <li><i aria-hidden="true">✓</i><div><b>Créditos en su sitio</b><p>Están en la descripción.</p></div></li>
+        </ul>
+        <figcaption>El revisor es una ayuda y no una garantía: quien decide si un canal gana dinero es YouTube.</figcaption>
+      </figure>
+      <div class="pun">
+        <div class="rv"><h3>Haz todos los vídeos que quieras</h3><p>El vídeo lo crea tu ordenador, así que no hay créditos ni minutos que se gasten. Si algo no te gusta, lo cambias y lo vuelves a crear.</p></div>
+        <div class="rv"><h3>Tus archivos se quedan contigo</h3><p>Tus fotos, tu voz y tus proyectos se guardan en tu navegador. No tienes que subirlos a nuestros servidores.</p></div>
+        <div class="rv"><h3>Imágenes reales, con su autor</h3><p>Busca en Pexels, Pixabay, Wikimedia Commons, Openverse y la NASA, y escribe los créditos en la descripción de YouTube.</p></div>
+      </div>
+    </div>
+    <table class="cmp rv">
+      <caption>Comparado con otras webs de vídeo</caption>
+      <thead><tr><th scope="col">Qué comparamos</th><th scope="col" class="yo">Tramaviva</th><th scope="col">Otras webs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vídeos al mes</th><td class="yo" data-c="Tramaviva">Sin límite. Solo tienen cupo los guiones que escribe la IA.</td><td data-c="Otras webs">Un cupo de créditos, minutos o publicaciones.</td></tr>
+        <tr><th scope="row">Revisión antes de subirlo a YouTube</th><td class="yo" data-c="Tramaviva">Compara guion, imágenes y música con tus otros vídeos, y mira datos y créditos.</td><td data-c="Otras webs">Ninguna de las consultadas la anuncia.</td></tr>
+        <tr><th scope="row">Fotos de archivo (Wikimedia Commons)</th><td class="yo" data-c="Tramaviva">Sí, con el crédito del autor.</td><td data-c="Otras webs">En algunas.</td></tr>
+        <tr><th scope="row">Clips y presentadores creados con IA</th><td class="yo" data-c="Tramaviva">No. Usa fotos y clips reales, o los tuyos.</td><td data-c="Otras webs">En varias.</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">«Otras webs» son diez servicios que crean vídeos. Miramos lo que anuncian en sus páginas el 23/12/2026 y puede haber cambiado desde entonces.</p>
+  </div>
+</section>
+
 <!-- ESTILOS -->
 <section class="sec" id="estilos" style="padding-top:0">
   <div class="wrap">
     <div class="shead rv">
-      <div><span class="eyebrow">Looks del vídeo</span><h2 style="margin-top:16px"><span class="chrome">Siete looks.</span><br>Un solo guion.</h2></div>
-      <p class="lead" style="margin:0;max-width:42ch">Eliges uno con un clic y se aplica a todo el vídeo. Si quieres afinar, en «Más opciones» se pueden combinar.</p>
+      <div><span class="eyebrow">Looks del vídeo</span><h2 style="margin-top:16px"><span class="chrome">Doce looks.</span><br>Un solo guion.</h2></div>
+      <p class="lead" style="margin:0;max-width:42ch">Eliges uno con un clic y se aplica a todo el vídeo. Aquí ves cinco, además de los datos animados y el texto cinético. En «Más opciones» están los doce y se pueden combinar.</p>
     </div>
     <div class="wall" id="wall"></div>
   </div>
@@ -354,10 +433,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
     <div class="rv" style="text-align:center"><span class="eyebrow">Precios</span><h2 style="margin-top:16px;font-size:clamp(34px,5.6vw,72px);font-weight:900;text-transform:uppercase">Prueba <span class="chrome">gratis.</span><br>Suscríbete si te gusta.</h2></div>
     <div class="plans">
       <div class="plan main rv"><h3>Prueba gratis</h3><div class="price">0 €<small>sin tarjeta</small></div>
-        <ul><li>Vídeos de 1 minuto, con marca de agua</li><li>Guiones con IA cada día con tu cuenta gratis</li><li>4 voces con IA, en español (España y México) e inglés, o la tuya</li><li>Vídeos de Pexels y Pixabay con tu clave gratuita</li><li>Música, subtítulos y paquete de YouTube</li></ul>
+        <ul><li>Vídeos de 1 minuto en 1080p, con marca de agua</li><li>Guiones con IA cada día con tu cuenta gratis</li><li>4 voces con IA, en español (España y México) e inglés, o la tuya</li><li>Vídeos de Pexels y Pixabay con tu clave gratuita</li><li>Música, subtítulos y revisor de YouTube</li></ul>
         <a class="btn go" href="app.html">Probar gratis</a></div>
       <div class="plan rv"><span class="soon" id="soonTag">Muy pronto</span><h3>Versión completa</h3><div class="price" id="precio" style="font-size:34px">Hasta 30 minutos</div><p id="porMes" hidden style="margin:-6px 0 0;color:var(--muted);font-size:15px">al mes, IVA incluido</p>
-        <ul><li>Vídeos de 1 a 30 minutos, sin marca de agua</li><li>60 guiones con IA al mes (un vídeo de 30 minutos gasta 3)</li><li>Todo lo de la prueba</li><li>Sin permanencia: te das de baja cuando quieras</li><li>14 días para probarla: si no te convence, te devolvemos el dinero</li></ul>
+        <ul><li>Vídeos de 1 a 30 minutos en 1080p, sin marca de agua</li><li>Todos los vídeos que quieras, sin créditos</li><li>60 guiones con IA al mes (un vídeo de 30 minutos gasta 3)</li><li>Todo lo de la prueba</li><li>Sin permanencia: te das de baja cuando quieras</li><li>14 días para probarla: si no te convence, te devolvemos el dinero</li></ul>
         <a class="btn go" id="comprar" href="#precios" aria-disabled="true" style="opacity:.55;pointer-events:none">Muy pronto</a></div>
     </div>
   </div>
@@ -370,6 +449,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
     <div class="faq">
       <details><summary>¿Tengo que instalar algo?</summary><p>No. Tramaviva funciona en el navegador. La primera vez que uses la voz IA se descarga una vez (unos 42 MB) y después va rápida.</p></details>
       <details><summary>¿Cuánto puede durar un vídeo?</summary><p>En la prueba gratuita, 1 minuto. En la versión completa, de 1 a 30 minutos: los guiones de más de 10 minutos la IA los escribe por partes, cada una continuando la anterior. Para vídeos muy largos, mejor con el ordenador enchufado y la pestaña visible.</p></details>
+      <details><summary>¿De verdad no hay límite de vídeos?</summary><p>Sí: ni en la prueba ni en la versión completa hay un cupo de vídeos, porque los crea tu ordenador. Lo que tiene cupo son los guiones que escribe la IA: varios al día en la prueba y 60 al mes en la versión completa. Si el guion lo escribes tú, no gasta nada.</p></details>
       <details><summary>¿Para qué necesito una cuenta?</summary><p>Solo para que la IA escriba el guion: con tu cuenta gratuita tienes varios guiones al día (en «Mi cuenta» ves cuántos te quedan). También para suscribirte a la versión completa. Si escribes o pegas tu propio guion, no necesitas cuenta.</p></details>
       <details><summary>¿Cómo me doy de baja?</summary><p>En la app, en «Mi cuenta», pulsa «Gestionar mi suscripción». No hay permanencia: dejas de pagar desde el mes siguiente y conservas la versión completa hasta que acabe el mes que ya pagaste.</p></details>
       <details><summary>¿Y si me suscribo y no me convence?</summary><p>Tienes 14 días desde que te suscribes. Escríbenos y te devolvemos íntegro el primer pago, sin preguntas. Los detalles están en las <a href="legal.html#devolucion">condiciones</a>.</p></details>
@@ -386,7 +466,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© 2026 Tramaviva</span>
-    <nav aria-label="Pie de página"><a href="app.html">Abrir la app</a><a href="#preguntas">Preguntas</a><a href="legal.html">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><span style="opacity:.6">Versión 22/12/2026 (5)</span><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a><a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a><a href="https://github.com/abundanceetprosperity-ctrl/tramaviva#créditos-y-licencias-de-terceros" target="_blank" rel="noopener">Créditos y licencias</a></nav>
+    <nav aria-label="Pie de página"><a href="app.html">Abrir la app</a><a href="#preguntas">Preguntas</a><a href="legal.html">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><span style="opacity:.6">Versión 23/12/2026</span><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a><a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a><a href="https://github.com/abundanceetprosperity-ctrl/tramaviva#créditos-y-licencias-de-terceros" target="_blank" rel="noopener">Créditos y licencias</a></nav>
   </div>
 </footer>
 
